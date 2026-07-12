@@ -193,7 +193,7 @@ The `doctor` pass is an internal control step, not a user-facing heading require
 - requested output contract
 - mode: `normal` or `campaign`
 - gates required: `root_cause`, `quality`, `coverage`, `safety`, `transition`, or `none`
-- failure risks such as `context_overload`, `budget_pressure`, `route_collision`, `evidence_gap`, `symptom_fix`, `source_coverage_gap`, `feedback_fragmented`, `reviewer_overcompliance`, `journal_overreach`, `journal_score_gap`, `citation_thin`, `coverage_uneven`, `citation_dense`, `parameter_guessing`, `parameter_provenance_gap`, `supplement_drift`, `methods_reproducibility_gap`, `internal_trace_leak`, `heading_style_drift`, `equation_format_drift`, `campaign_drift`, `checkpoint_stale`, or `merge_conflict`
+- failure risks such as `context_overload`, `budget_pressure`, `route_collision`, `evidence_gap`, `symptom_fix`, `source_coverage_gap`, `feedback_fragmented`, `reviewer_overcompliance`, `journal_overreach`, `journal_score_gap`, `citation_thin`, `coverage_uneven`, `citation_dense`, `parameter_guessing`, `parameter_provenance_gap`, `supplement_drift`, `methods_reproducibility_gap`, `internal_trace_leak`, `heading_style_drift`, `equation_format_drift`, `journal_figure_text_drift`, `campaign_drift`, `checkpoint_stale`, or `merge_conflict`
 - research-credibility risks such as `validation_class_confusion`, `claim_boundary_gap`, `denominator_missing`, `uncertainty_propagation_gap`, `central_result_missing`, `story_spine_missing`, `story_degraded_to_qc_report`, `confidence_architecture_missing`, `limitation_triage_gap`, `prediction_observation_confusion`, `temporal_alignment_gap`, `figure_table_claim_gap`, `scope_boundary_gap`, or `contradiction_guard_failure`
 
 Use `templates/research_task_packet.md` when the work needs a compact control object.
@@ -329,6 +329,7 @@ When the task becomes tangled, recover with the smallest reliable move:
 - `journal_score_gap`: produce or refresh the canonical target-journal scorecard in place, identify blocking caps, compute the score gap, and turn the top score-limiting dimensions into the next Codex Goal-compatible repair loop.
 - `citation_thin`: build a reference coverage map and insertion plan before doing more journal-specific polish.
 - `figure_accounting_drift`: reconcile the statistical basis across figure panels, captions, source data, methods, and headline text before styling or journal retargeting.
+- `journal_figure_text_drift`: for ordinary journal artwork, remove the embedded global title and any caption-like footer; migrate the brief title, panel explanations, caveats, methods, and attribution into a separate figure legend, preserve interpretation-essential labels, reclaim the canvas, and rerender. Allow in-art headlines only when the target format explicitly needs them, such as a graphical abstract.
 - `coverage_uneven`: identify the unsupported claim buckets, insert the missing literature, and only then resume manuscript-level rewriting.
 - `citation_dense`: reduce redundant citation stacks, keep anchor citations in main-text claims, and migrate completeness citations to Methods, SI, or a coverage map.
 - `parameter_guessing`: stop manuscript drafting, list every numeric assumption or parameter, and replace self-estimated values with literature-backed values, user-data derivations, or explicit placeholders.
@@ -360,6 +361,7 @@ Before finalizing, check these invariants:
 - strong result labels such as robust, validated, compelling, ready, strong, or high-confidence pass traceability, denominator/effect-size, uncertainty-propagation, validation-strength, contradiction, and scope-honesty gates
 - story rewrites preserve a visible story spine before sentence polishing
 - key figures/tables can carry the supported claim within the five-second central-result test or are explicitly marked as needing redesign/demotion
+- ordinary journal artwork has no embedded global title or caption-like footer unless the target venue or output format explicitly requires one; the separate figure legend retains the brief title, panel explanations, methods, caveats, and attribution, while the artwork keeps only interpretation-essential labels
 - scores include score cap reasons and do not reward polish, package completeness, clean metadata, or internal reproducibility when central claim evidence remains weak
 - target-journal scorecard outputs include evidence basis, score confidence, blocking caps, gap to target, and rescore conditions, and do not present the score as an acceptance probability
 - target-journal scores follow the strict band calibration: the band meaning, main reasons, blockers to the next band, and concrete fixes to climb are reported with the number, fluent prose earns no credit outside the writing axis, fatal flaws cap below 60, major unresolved flaws cap below 80, and uncertain scores round down

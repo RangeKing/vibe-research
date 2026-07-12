@@ -9,6 +9,7 @@ Use this reference when **figures, panels, or captions** must support the manusc
 - Five-second central-result test
 - High-impact figure argument gate
 - Main-figure scoring rubric
+- Journal-artwork text contract
 - Production layout contract
 - Geospatial Panels And Color Scales
 - Captions
@@ -20,7 +21,7 @@ Use this reference when **figures, panels, or captions** must support the manusc
 
 - Each figure should have **one primary message** the reader can state in one sentence.
 - Panels (a–d) should be **ordered** to match the argument, not lab notebook order.
-- The **title** (if used) and **caption** should state what is shown and what conclusion is **not** implied.
+- The manuscript **figure legend** should state what is shown and what conclusion is **not** implied. For ordinary journal figures, keep that title and explanation outside the artwork itself.
 
 ## Figure contract
 
@@ -93,20 +94,43 @@ Rules:
 - Any figure with a direct claim contradiction caps the manuscript at 55.
 - A figure cannot pass only by being visually clean.
 
+## Journal-artwork text contract
+
+Default to a clean artwork file and a separate manuscript figure legend. This matches the common production model used by Nature Portfolio, PLOS, Elsevier, Wiley, and Taylor & Francis: the legend carries the brief figure title and explanation, while the artwork carries only the text needed to decode the visual.
+
+For ordinary main, Extended Data, and Supplementary figures:
+
+1. Do not place the figure's global title or narrative headline inside the artwork. Put the brief title at the start of the separate figure legend.
+2. Do not bake a caption, prose paragraph, methods note, claim-boundary statement, source note, or long caveat into the top or bottom margin. A caption-like footer is manuscript text, not chart content.
+3. Keep only interpretation-essential text inside the artwork: panel labels; axes, ticks, units and scale bars; concise legends or keys; short group/category labels; `n`, statistical markers and compact data-linked annotations; and labels required to understand a schematic.
+4. Use panel headings only when they function as short categorical identifiers. Avoid sentence-length panel claims that duplicate the Results or figure legend.
+5. Move explanatory material in this order: brief figure title, panel-by-panel description, symbol/abbreviation definitions, statistical or methodological details, caveats/claim boundaries, and source attribution into the separate legend or Methods/Supplementary Information as appropriate.
+6. Do not preserve an embedded title or footer by shrinking it. Remove it from the artwork, migrate its information, reclaim the canvas, and enlarge the actual data region if useful.
+
+Exceptions must be explicit. A graphical abstract, table-of-contents graphic, conference slide, protocol diagram, or journal-mandated schematic may intentionally use an in-art headline or more explanatory labels. Even then, keep the wording brief and compositional rather than embedding a manuscript caption. A figure and caption may appear together in an initial-submission Word/PDF, but the caption should remain editable manuscript text below the figure rather than pixels or vector text baked into the artwork file.
+
+Audit all three surfaces before delivery:
+
+- **Source**: inspect `suptitle`, high-position `fig.text`, low-position `fig.text`/`figtext`, manually drawn SVG text, and text boxes. Run `scripts/figure_code_smoke_check.py` on plotting code.
+- **Rendered artwork**: inspect the top and bottom margins for an embedded global title or caption-like footer, and confirm that removal did not leave a large blank band.
+- **Manuscript/package**: confirm that every removed title, panel explanation, definition, caveat, and attribution still appears in the separate caption or the correct Methods/Supplementary location.
+
+Official production examples behind this default include the [Nature formatting guide](https://www.nature.com/nature/for-authors/formatting-guide), [PLOS figure guidance](https://journals.plos.org/plosmedicine/s/figures), [Elsevier artwork guidance](https://www.elsevier.com/en-gb/subject/next/guide-for-authors), [Wiley figure preparation guidance](https://authorservices.wiley.com/asset/photos/electronic_artwork_guidelines.pdf), and [Taylor & Francis artwork guidance](https://authorservices.taylorandfrancis.com/publishing-your-research/making-your-submission/submit-electronic-artwork/). Always let a named target journal's current instructions override the generic default.
+
 ## Production layout contract
 
 When creating or editing figure files, treat visual legibility as part of the scientific contract. A figure that clips labels, overlaps text, or wastes most of its canvas is not ready even if the data are correct.
 
 Use this workflow before delivery:
 
-1. Sketch the panel grid first: figure size, panel bounds, reserved margins, legend zones, and caption/footnote zones.
-2. Give every text element a container. Titles, panel labels, legends, axis labels, annotations, and footnotes should have a known maximum width and line count before coordinates are finalized.
+1. Sketch the panel grid first: figure size, panel bounds, reserved margins, and legend zones. Keep caption and footnote prose in the separate manuscript legend rather than reserving an artwork footer.
+2. Give every in-art text element a container. Panel labels, short panel headers, legends, axis labels, and data-linked annotations should have a known maximum width and line count before coordinates are finalized.
 3. Prefer plotting libraries with layout engines (`constrained_layout`, `tight_layout`, `GridSpec`, faceting, or equivalent) for standard charts. If hand-writing SVG, build reusable helpers such as `wrap_text`, `text_box`, `panel_frame`, and `legend_rows` instead of emitting long single-line `<text>` nodes.
-4. Treat each panel rectangle as a hard text boundary. Except for the global figure title, every text node should belong to a panel, plot area, legend box, or footnote box. Do not place text by fixed x increments when the label width is unknown; compute the label's container width first, wrap or shorten it, then place it.
-5. Keep text-density budgets explicit: figure title <= 70 characters, panel titles <= 45 characters, legend labels <= 32 characters or wrapped, footnotes <= 2 lines per panel, and no single rendered text line wider than its panel.
+4. Treat each panel rectangle as a hard text boundary. Every text node should belong to a panel, plot area, legend box, or essential annotation box. Global figure titles and caption-like footer nodes do not belong to ordinary journal artwork. Do not place text by fixed x increments when the label width is unknown; compute the label's container width first, wrap or shorten it, then place it.
+5. Keep text-density budgets explicit: short panel headers <= 45 characters, legend labels <= 32 characters or wrapped, data-linked annotations as brief as the evidence allows, and no single rendered text line wider than its panel.
 6. Balance whitespace by resizing panels or simplifying content. Do not solve overflow by shrinking all fonts below legible size; shorten labels, wrap them, move detail to captions, or split the figure.
-7. Render the final figure to a raster preview and inspect it at the target aspect ratio. Verify that no right/bottom edge is clipped, panel titles fit, axis tick labels do not collide, legends remain inside their zones, source-data caveats are readable, and the plotted content is not stranded on one side of the canvas.
-8. Run smoke checks on the delivered visual format before delivery. For SVGs with direct text nodes, run `scripts/svg_layout_smoke_check.py`. For PNG previews or final raster figures, run `scripts/figure_whitespace_smoke_check.py` to detect large side margins, content bounding-box imbalance, and wasted canvas; add `--check-bottom-text` when footer or x-axis collision is suspected. For plotting code, run `scripts/figure_code_smoke_check.py` when source files are available. For heatmaps or maps with semantic color scales, run `scripts/figure_scale_smoke_check.py` against the plotted source-data column. Treat the scripts as smoke tests: passing them does not replace visual inspection, but failing them means layout risk remains.
+7. Render the final figure to a raster preview and inspect it at the target aspect ratio. Verify that no right/bottom edge is clipped, panel headers fit, axis tick labels do not collide, legends remain inside their zones, no global title or caption-like footer is embedded, and the plotted content is not stranded on one side of the canvas.
+8. Run smoke checks on the delivered visual format before delivery. For SVGs with direct text nodes, run `scripts/svg_layout_smoke_check.py`. For PNG previews or final raster figures, run `scripts/figure_whitespace_smoke_check.py` to detect large side margins, content bounding-box imbalance, and wasted canvas; add `--check-bottom-text` when footer text or x-axis collision is suspected. For plotting code, run `scripts/figure_code_smoke_check.py` when source files are available; it flags embedded figure titles and caption-like footers by default. For heatmaps or maps with semantic color scales, run `scripts/figure_scale_smoke_check.py` against the plotted source-data column. Treat the scripts as smoke tests: passing them does not replace visual inspection, but failing them means layout risk remains.
 
 ## Geospatial Panels And Color Scales
 
@@ -114,9 +138,11 @@ Use this workflow before delivery:
 - In multi-panel map figures, set the panel grid around the map aspect rather than forcing the map into a generic subplot rectangle. Use `aspect="equal"`, `set_box_aspect`, map projections, or a layout with fewer columns when needed.
 - For semantic risk palettes such as green-yellow-red, verify the source-data range uses the promised color semantics. If all plotted values occupy only the yellow-red part of a 1-5 scale, do not leave an unused green legend implying observed low-risk cells. Either calibrate the displayed norm to the observed range and label it, use a sequential palette, or annotate the observed range on the colorbar.
 - If a fixed absolute scale is scientifically required, still report the observed min-max and check whether unused colorbar segments dominate the visual. A fixed scale is not a license to ship a misleading legend.
-- Reserve real space for footnotes, caveats, and source-data notes. Do not place `fig.text` at the bottom of a figure under `constrained_layout` unless bottom margin or a footer row has been explicitly reserved. Notes must not overlap x tick labels, axis titles, panel labels, or colorbars.
+- Do not place footnotes, caveats, source-data notes, or panel-by-panel prose in a bottom `fig.text` footer. Move them to the separate figure legend. If a compact data-linked annotation is indispensable inside one panel, place it near the relevant mark with an explicit container; it must not overlap x tick labels, axis titles, panel labels, or colorbars.
 
 ## Captions
+
+Write the caption as separate manuscript text, not as part of the image file. Begin with a brief figure title, then cover:
 
 - **What**: experimental setup, sample, n, units, scale bars, statistical test names (not just “p < 0.05” without context).
 - **How to read**: color keys, abbreviations, and any cropping or normalization.
