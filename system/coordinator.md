@@ -89,10 +89,12 @@ When Codex Goal context is present:
 1. Treat the external goal as an input constraint: target journal or tier, content type, target score or heuristic bar, artifact basis, and stop condition.
 2. Load `references/target-journal-scorecard.md` and use `templates/target_journal_scorecard.md` for the measurement artifact. In a project directory, refresh the canonical `target_journal_scorecard.md` in place rather than creating numbered scorecard files.
 3. Score only what was actually inspected. Mark evidence basis, confidence, content-type identity, and any editorial viability benchmark before giving numbers.
-4. Score strictly against the calibrated bands: 0-59 not submission-ready, 60-69 barely submission-ready, 70-79 uncertain editorial handling, 80-89 likely review with many comments, 90-99 very strong and rare, 100 effectively reserved. Fatal flaws cap below 60, major unresolved flaws cap below 80, fluent prose earns no credit outside the writing axis, and uncertain scores round down.
+4. Score strictly against the calibrated bands: 0-59 not submission-ready, 60-69 barely submission-ready, 70-79 uncertain editorial handling, 80-89 likely review, 90-99 very strong and rare, and 100 effectively reserved. Give the user an action label: below 60 暂不投稿, G60 最低投稿线, G70 高风险投稿, G80 建议正式投稿, G90 投稿准备充分, or G100 理论满分. State that the label is a readiness judgment, not an acceptance forecast. Treat G100 as the calibration ceiling. Fatal flaws cap below 60, major unresolved flaws cap below 80, fluent prose earns no credit outside the writing axis, and uncertain scores round down.
 5. Apply blocking caps for unsupported claims, invented support, overclaiming, content-type identity mismatch, internal inconsistency, weak novelty, parameter provenance gaps, Methods/SI reproducibility gaps, figure/SI drift, reference inadequacy, weak discussion, internal trace leakage, equation-format drift, or missing submission-package statements.
-6. Convert the score gap into a repair loop: top blocker, required evidence or author input, expected score impact, verification command or audit, and rescore condition. Always report the band meaning, main reasons, blockers to the next band, and the fixes needed to climb.
-7. Save the current score, score gap, blockers, and next repair objective into the task packet or checkpoint when continuation is likely.
+6. Load `references/goal-progress-scoring.md` and freeze `templates/goal_progress_ledger.md`: target gate, baseline axis sum, effective score, active caps, artifact identity, rubric/benchmark, repair items, and acceptance tests.
+7. Report the measurement vector: axis sum, effective capped score, current/next gate, distance vector, and verified Goal progress. Keep task completion separate from readiness progress.
+8. Convert the score gap into a weighted repair loop: `5 mandatory_gate`, `3 score_moving_evidence`, or `1 package_or_communication`, each with required evidence, acceptance test, verification, and rescore condition.
+9. Save score, cap, gate, progress, blockers, and the next proof into the task packet or checkpoint when continuation is likely.
 
 Do not optimize for the score by strengthening unsupported claims. If the score gap reflects journal overreach, recommend retargeting, narrowing the claim, or changing the manuscript type.
 
@@ -230,6 +232,7 @@ When campaign state exists, prefer this order:
 - If the problem is "Write or rewrite the text", use `draft`.
 - If the problem is "Where should this go?", use `journal`.
 - If the problem is "How far is this from the target journal?", use `assess -> journal` with the target-journal scorecard unless the user only wants venue selection.
+- If the problem is "Score this against a named journal" or "use this published paper as the standard", pair the target-journal scorecard with `target_reference_benchmark.md`; preserve user-specified comparators or select the most relevant same-content-type paper from the target journal.
 - If the problem is "Make this text cleaner without changing the scientific position", use `polish`.
 - If the problem is "We received comments or a decision letter", use `revise`.
 
@@ -261,6 +264,10 @@ If the user presents 3 or more competing directions, structures, or strategy opt
 - `reviewer_overcompliance`: verify the feedback against the evidence and journal context; revise only the correct parts and push back or narrow claims when the requested change is wrong.
 - `journal_overreach`: separate current fit from aspirational fit.
 - `journal_score_gap`: generate or refresh the canonical target-journal scorecard in place, apply caps, identify the top score-limiting dimensions, and checkpoint the next Codex Goal-compatible repair loop.
+- `score_progress_conflation`: separate axis sum, effective capped score, gate, operational task completion, and verified Goal progress before reporting the state.
+- `goal_progress_gaming`: freeze weighted acceptance tests, cap progress at 80% while a mandatory next-gate item is open, and require the target effective score plus gate contract before declaring completion.
+- `reference_benchmark_missing`: build `target_reference_benchmark.md` from user-specified papers or a ranked target-journal search before finalizing named-journal scoring; if no defensible article is accessible, retain the general rubric and apply no invented benchmark-specific penalties.
+- `reference_benchmark_mismatch`: lower benchmark confidence when journal, content type, method/evidence profile, or access does not match; keep a user-required comparator but select a better same-type article in automatic mode.
 - `citation_thin`: stop polishing, build a coverage map, insert the missing literature, then resume venue-specific revision.
 - `campaign_drift`: recover the latest checkpoint, restate the frontier, and reject irrelevant historical residue.
 - `checkpoint_stale`: compare the checkpoint with the newest artifact, preserve only the latest trustworthy state, and record discarded assumptions.

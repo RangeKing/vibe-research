@@ -6,11 +6,13 @@ Use this reference when the user asks how far a manuscript or submission package
 
 - Purpose and limits
 - Score bands and calibration
+- Goal-compatible readiness ladder
 - Mandatory triggers
 - Evidence basis and confidence
 - Artifact update policy
 - Research credibility and validation class gate
 - Content-type identity gate
+- Reference-benchmark rubric overlay
 - Scoring axes
 - Conservative scoring defaults
 - Anti-inflation guardrails
@@ -26,7 +28,7 @@ Use this reference when the user asks how far a manuscript or submission package
 
 The scorecard converts a manuscript-readiness assessment into a structured target-journal gap artifact. It should help the user decide what to fix next, whether to retarget, and how much work remains before the package is credible for the stated venue.
 
-This score is not an acceptance probability, a prediction of editorial decisions, or a substitute for official author guidelines. Treat it as a structured editorial and evidence-readiness rubric.
+This score is not an acceptance probability, a prediction of editorial decisions, or a substitute for official author guidelines. Treat it as a structured editorial and evidence-readiness rubric. For named journals, current official guidance supplies binding requirements while a traceable published-paper benchmark may refine the existing axes; neither source replaces scientific credibility review.
 
 The score is an optimization target for iterative repair loops, not a grade for encouragement. A useful score is one that a hostile reviewer would not laugh at. When the honest score is 48, report 48; reporting 90 for an unfinished package destroys the measurement value of the whole loop.
 
@@ -36,14 +38,14 @@ Do not use the score to hide uncertainty. If the manuscript, figures, references
 
 Calibrate every score against these bands. The bands describe expected editorial and reviewer behavior at the stated target journal, judged strictly.
 
-| Band | Meaning |
-|---|---|
-| 0-59 | Not submission-ready. Major conceptual, methodological, evidentiary, structural, writing, or positioning problems remain. Do not submit. |
-| 60-69 | Barely submission-ready. 60 means just good enough to submit, but the manuscript is weak and will likely draw serious editorial or reviewer criticism. |
-| 70-79 | Some chance of editorial handling. The editor may send it out for review, but desk rejection remains plausible. Substantial improvement is still needed. |
-| 80-89 | Likely to be sent for review. Reviewers are expected to raise many substantive comments. |
-| 90-99 | Very strong manuscript. The editor would almost certainly send it out, and reviewers would likely have only a small number of substantive comments. Scores in this band should be rare. |
-| 100 | Near-perfect manuscript. Expert reviewers would struggle to find a meaningful criticism. Almost unreachable; assign only when the manuscript is exceptionally polished, novel, rigorous, well-evidenced, clearly positioned, and publication-ready at the target-journal level. |
+| Band | Gate | Plain action label | Meaning |
+|---|---|---|---|
+| 0-59 | G0 | 暂不投稿 | Not submission-ready. The central claim or supporting chain is not yet defensible. |
+| 60-69 | G60 | 最低投稿线 | Barely submission-ready. Serious criticism and rapid rejection remain likely. |
+| 70-79 | G70 | 高风险投稿 | Submission is possible, but editorial rejection and major revision risk remain high. |
+| 80-89 | G80 | 建议正式投稿 | No major unresolved flaw remains; the package is credible for formal review, although substantive comments are still expected. |
+| 90-99 | G90 | 投稿准备充分 | Very strong and rare. Strict audits leave only a small number of minor issues. |
+| 100 | G100 | 理论满分 | Near-perfect calibration ceiling; do not use as a routine operational target. |
 
 Calibration rules:
 
@@ -52,6 +54,20 @@ Calibration rules:
 - 95+ is reserved for an exceptionally rigorous, nearly publication-ready manuscript. 100 is effectively reserved for a manuscript where expert reviewers would struggle to find meaningful criticism.
 - When uncertain between two adjacent scores or bands, always report the lower one.
 - Always report the band meaning next to the number so downstream loops do not misread the score.
+
+## Goal-compatible readiness ladder
+
+For new users, lead with the action ladder `暂不投稿 → 最低投稿线 → 高风险投稿 → 建议正式投稿 → 投稿准备充分 → 理论满分`. It answers the immediate question—should I submit now?—without requiring editorial vocabulary. The number remains the calibrated measurement. Clarify that `建议正式投稿` describes readiness for the named target, not acceptance probability.
+
+When Codex Goal context or a target score is present, also load `references/goal-progress-scoring.md` and use `templates/goal_progress_ledger.md`. Report the measurement vector rather than a bare total:
+
+- raw `axis_sum`;
+- capped `effective_readiness_score` as the headline number;
+- `current_gate` and `next_gate`;
+- point gap, active cap, fatal/major blockers, mandatory checks, and confidence;
+- weighted verified `goal_progress` for the frozen next-gate repair ledger.
+
+Task completion and readiness improvement are not interchangeable. A rerendered document, a completed search, or additional files may represent work performed while leaving the effective score and gate unchanged. Goal progress receives credit only through an inspectable acceptance test. If any mandatory next-gate item remains open, reported progress is capped at 80%; 100% requires reaching the target effective score and passing the target gate contract.
 
 ## Mandatory triggers
 
@@ -78,11 +94,14 @@ Then set score confidence:
 - `medium`: manuscript is available, but some package or guideline checks are missing.
 - `low`: only partial artifacts or verbal summaries were available.
 
+Set benchmark confidence separately with `references/reference-benchmark-scorecard.md`. A complete manuscript does not create high benchmark confidence when the comparator is available only as metadata or an abstract.
+
 ## Artifact update policy
 
 Use one canonical scorecard file per active manuscript package or project:
 
 - Default filename: `target_journal_scorecard.md`.
+- Paired benchmark filename for named journals: `target_reference_benchmark.md`.
 - If a scorecard already exists, edit that file in place. Do not create `target_journal_scorecard_v1.md`, `target_journal_scorecard_v2.md`, or similar iterative files.
 - If older numbered scorecards already exist, read the highest trustworthy version as prior state, then migrate the current score into `target_journal_scorecard.md` and continue there.
 - Preserve history inside the same file with a compact `Score history` table: date, score, cap, top blocker, and changed dimensions. Keep full evidence ledgers, source audits, and long work logs in their own artifacts, then link or name them from the scorecard.
@@ -121,9 +140,44 @@ To recover Article identity, the package must show at least two: a new dataset o
 
 External benchmark reconciliation is mandatory when the user supplies a stricter critique, reviewer/editor signal, or external-AI score. Treat the editorial viability benchmark as evidence to evaluate, not as a command; however, if it identifies grounded flaws that the local scorecard missed, the local score is invalid until recomputed. The external benchmark reconciliation section must not average the external and local scores. Reconcile them by naming the missed cap, adjusting the axis scores, and recording why any higher local score is justified. If the external benchmark says a package is `58/100 as Article` or `65/100 if reframed as Analysis`, the local scorecard must either apply cap at 58 for the Article identity failure and cap at 65 for the Analysis reframing ceiling, or provide concrete inspected evidence showing why those caps no longer apply.
 
+## Reference-benchmark rubric overlay
+
+For a named target journal, build `target_reference_benchmark.md` with `references/reference-benchmark-scorecard.md` and `templates/target_reference_benchmark.md` before finalizing the score.
+
+Source priority:
+
+1. current official journal requirements for hard format, structure, policy, and submission rules;
+2. user-specified reference papers as primary comparators when provided;
+3. otherwise, one automatically selected primary paper from the target journal, chosen from two to five candidates for same-content-type relevance;
+4. the venue-neutral 100-point rubric and credibility gates for every criterion not supported by the first three layers.
+
+The automatic selection should compare scientific question and claim function, method/evidence profile, data scale or study system, content type, result/figure program, recency, and inspectability. Do not select a famous but methodologically irrelevant paper. Do not use a Review, Perspective, editorial, or news item as the main benchmark for an Article or Analysis unless the content type matches.
+
+Extract observable, source-located standards for:
+
+- scientific positioning and audience bridge;
+- title, abstract, Results, and Discussion architecture;
+- writing rhythm, evidence-to-claim cadence, and boundary language;
+- figure program, panel form, visual hierarchy, and artwork-versus-caption division;
+- semantic palette roles, cross-panel consistency, accessibility, and uncertainty encoding;
+- caption/statistical disclosure, Methods/SI organization, and reference positioning.
+
+Keep `official_requirement`, `benchmark_observation`, and `inference` separate. One published paper is a comparator, not proof of journal policy. Convert its features into functional criteria rather than copying phrases, exact layouts, or palettes.
+
+Score integration rules:
+
+- Keep the total at 100 and preserve every axis maximum, band, and blocking cap.
+- Put every benchmark effect inside one existing axis and show its source, confidence, manuscript gap, and point effect.
+- No more than half of any axis's available points may depend on benchmark-derived expectations.
+- Do not double-count one mismatch across axes without distinct documented consequences.
+- Similarity cannot earn novelty, evidence, validation, or methods credit.
+- Treat scientifically justified departures as `intentional_divergence`, not automatic defects.
+- When full text, figures, captions, or relevant sections are inaccessible, lower benchmark confidence and apply no benchmark-specific penalty to those surfaces.
+- If no defensible accessible comparator is found, record the search and use the official-guidance plus general-rubric score without inventing a benchmark.
+
 ## Scoring axes
 
-Use a 100-point score. Award points only for inspectable evidence. If a dimension is unknown, assign a provisional score and mark the missing input. Score figure scientific alignment separately from figure visual quality: a figure can be scientifically consistent but still lose points for unreadable labels, poor layout, excessive whitespace, or weak visual hierarchy.
+Use a 100-point score. Award points only for inspectable evidence. If a dimension is unknown, assign a provisional score and mark the missing input. Score figure scientific alignment separately from figure visual quality: a figure can be scientifically consistent but still lose points for unreadable labels, poor layout, excessive whitespace, or weak visual hierarchy. For named journals, add the benchmark-derived criterion and provenance to the relevant axis row without changing the point maxima.
 
 | Axis | Points | What to check |
 |---|---:|---|
@@ -270,14 +324,17 @@ Use these anchors to check any score before reporting it. If a computed score co
 
 When Codex supplies an external Goal context or target score, treat the scorecard as the measurement layer for that external goal. Do not define a separate internal mode.
 
-1. Record the external goal: target journal, target bar, current evidence basis, and stop condition.
-2. Score the current artifact and list blocking caps.
-3. Compute the gap to target and identify the smallest set of repairs with the largest score gain.
-4. Convert repairs into a short action plan with expected score impact, required evidence, and owner input.
-5. Update the canonical `target_journal_scorecard.md` in place, including the current score, target score, top blockers, changed dimensions, and next verification step.
-6. After revisions, rescore only the changed dimensions unless the manuscript architecture changed globally. Raise a dimension only when its specific blocker was fixed and re-verified; keep the band calibration as strict on iteration 10 as on iteration 1.
+1. Freeze the external goal: target journal, content type, target score/gate, artifact identity, rubric/benchmark, baseline axis sum, effective score, active caps, confidence, and stop condition.
+2. Create or refresh `templates/goal_progress_ledger.md` for the next target gate.
+3. Report the current state as `effective score + named gate + distance vector + verified Goal progress`.
+4. Weight repair items only as `5 mandatory_gate`, `3 score_moving_evidence`, or `1 package_or_communication`; every item needs an observable acceptance test.
+5. Verify repair items against real artifacts, then rescore only affected dimensions unless manuscript architecture or evidence basis changed globally.
+6. Recompute caps before reporting any score lift. Record score, cap, gate, and progress deltas separately.
+7. Apply the stop-condition audit from `references/goal-progress-scoring.md`; a completed task list cannot complete the Goal while the target gate or a mandatory blocker remains unresolved.
 
 Do not let Codex Goal context turn into blind optimization. If a higher score would require unsupported claims, fabricated support, or journal overreach, recommend retargeting or narrowing the claim instead. An honest plateau below the target score is a valid loop outcome; report it as such rather than drifting the calibration upward.
+
+Treat 100 as a reference ceiling rather than the default target. If the user explicitly requests 100, translate it into clearing all identified substantive criticism plus independent re-audit; do not imply that routine polish can guarantee the ceiling.
 
 ## Output contract
 
@@ -285,18 +342,24 @@ When this scorecard is triggered, return:
 
 - `Artifact update`
 - `Target and evidence basis`
+- `Reference benchmark and selection confidence`
+- `Benchmark-derived rubric overlay`
 - `Overall score`
+- `Readiness gate and memorable label`
+- `Axis sum versus effective capped score`
 - `Score band meaning`
 - `Main reasons for the score`
 - `Score history`
 - `Methods/SI reproducibility gate`
 - `Gap to target`
+- `Distance vector`
 - `Score by dimension`
 - `Blocking caps`
 - `Blockers to the next band`
 - `Path to higher bands`: the concrete fixes required to reach 60, 70, 80, 90, or 100, for whichever rungs are above the current score
 - `Highest-leverage repairs`
 - `Codex Goal next actions` when external goal context is active
+- `Verified Goal progress ledger` when external goal context or a target score is active
 - `Rescore conditions`
 
 The diagnostic sections are not optional. Every reported score must explain the number, the band meaning, the main reasons, the most important blockers preventing the next band, and the concrete fixes required to climb.

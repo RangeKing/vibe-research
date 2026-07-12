@@ -7,13 +7,17 @@
 - Reference adequacy: Adequate / Thin / Uneven / Unknown
 
 ## Target-journal scorecard
-- Current score:
+- Axis sum:
+- Effective readiness score:
+- Current gate and label:
+- Target gate:
 - Score band meaning:
-- Target bar:
-- Gap to target:
+- Distance vector:
+- Verified Goal progress, when active:
 - Score confidence:
 - Blocking cap:
 - Blockers to next band:
+- Next proof:
 - Highest-leverage repair:
 
 ## Five-axis assessment

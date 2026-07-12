@@ -194,13 +194,17 @@ Use campaign mode when the work should continue across turns, phases, or failure
 Use this when Codex Goal context, a target score, a score request, a publication gap, or distance to a target journal is present.
 
 - Do not create a separate slash route. Use `assess` for the artifact diagnosis and `journal` for target fit, then merge through `templates/target_journal_scorecard.md`.
+- For every named-journal scorecard, pair `templates/target_journal_scorecard.md` with `templates/target_reference_benchmark.md`. Use user-specified references when present; otherwise search the target journal and select the most relevant same-content-type article through the ranking protocol in `references/reference-benchmark-scorecard.md`.
 - When local project files are available, update `target_journal_scorecard.md` in place. If legacy `target_journal_scorecard_vN.md` files exist, read the latest trustworthy one, migrate the current state into the canonical file, and stop extending the numbered sequence.
 - Set failure risk `journal_score_gap` when the score gap is the main bottleneck.
 - If a target journal is named but no manuscript artifact is available, deliver a provisional scorecard with low confidence and cap the score.
 - If the user asks to improve the score, convert the top score-limiting dimensions into a Codex Goal-compatible repair loop and checkpoint the rescore conditions.
+- Load `references/goal-progress-scoring.md` and create or refresh `templates/goal_progress_ledger.md`. Freeze the baseline, target gate, active caps, and acceptance checks; then track axis sum, effective capped score, gate, distance vector, and verified Goal progress as separate measures.
 - If the score gap is driven by evidence, methods, Methods/SI reproducibility, parameter provenance, figures, SI, references or package blockers, fix those before `draft` or `polish`.
 - Treat word counts, file presence, source-table presence, figure existence and path scans as package-cleanliness checks only. They cannot justify a score at or above 90/100 without the Methods/SI reproducibility gate.
 - Enforce the strict band calibration from `references/target-journal-scorecard.md` on every scoring pass: fatal flaws cap below 60, major unresolved flaws cap below 80, 90+ requires only minor reviewer-level issues, and the report must include band meaning, main reasons, blockers to the next band, and fixes to climb.
+- Use the action ladder `暂不投稿 → 最低投稿线 → 高风险投稿 → 建议正式投稿 → 投稿准备充分 → 理论满分`; the label describes readiness, not acceptance probability, and G100 is a calibration ceiling. Do not report Goal completion from task counts: any open mandatory next-gate criterion caps verified progress at 80%, and 100% requires the target effective score and gate contract.
+- Keep benchmark provenance in `target_reference_benchmark.md`; separate official requirements, benchmark observations, and inference. The overlay refines existing axes only, does not change the 100-point total, and causes no benchmark-specific penalty when full text, figures, captions, or other relevant surfaces are inaccessible.
 
 ## Many-hands rules
 

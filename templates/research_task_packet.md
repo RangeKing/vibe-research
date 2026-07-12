@@ -22,9 +22,17 @@ task:
   target_score:
     bar: ""
     source: heuristic | user_defined | journal_specific | unknown
-    current_score: ""
+    axis_sum: ""
+    effective_readiness_score: ""
+    active_cap: ""
+    current_gate: evidence_repair | defensible | coherent | reviewable | competitive | reference_ceiling | unknown
+    target_gate: defensible | coherent | reviewable | competitive | reference_ceiling | unknown
     current_band: not_submission_ready | barely_submission_ready | uncertain_editorial_handling | likely_review | very_strong | near_perfect | unknown
     journal_score_gap: ""
+    fatal_blockers: ""
+    major_blockers: ""
+    mandatory_checks: ""
+    verified_goal_progress: ""
   bottleneck: ""
   inputs:
     artifacts:
@@ -96,6 +104,10 @@ task:
       - ""
     dimensions_to_rescore:
       - ""
+    goal_progress_ledger: none | goal_progress_ledger
+    next_gate_acceptance_tests:
+      - ""
+    next_proof: ""
   deliverable: ""
   merge_target: none | coordinator_synthesis | checkpoint_update | memory_update
   acceptance_checks:

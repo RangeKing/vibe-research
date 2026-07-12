@@ -6,6 +6,17 @@
 ## Current goal
 -
 
+## Readiness and verified progress
+- axis_sum:
+- effective_readiness_score:
+- active_cap:
+- current_gate:
+- target_gate:
+- distance_vector:
+- mandatory_checks_passed:
+- verified_goal_progress:
+- next_proof:
+
 ## Active frontier
 -
 

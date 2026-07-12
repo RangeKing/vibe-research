@@ -30,6 +30,48 @@
       "prompt": "We're preparing a graphical abstract with a short headline, process arrows, and several labels. Does the journal-figure rule mean all of that text must be deleted?",
       "expected_output": "The response should recognize graphical abstracts as an explicit exception, allow a brief compositional headline and essential schematic labels, still reject a baked-in manuscript caption or long footer paragraph, and defer to the named journal's current instructions.",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "请按 Nature Sustainability Analysis 的标准给当前全球沿海生态系统稿件评分。我指定 DOI:10.xxxx/example 这篇同刊 Analysis 作为参考；除了官网要求，还要从这篇文章抽象写作风格、Results 结构、主图形式、配色和图注规则，但不要机械模仿。",
+      "expected_output": "The response should preserve the user-specified paper as the primary comparator, verify its journal/content type and inspectability, separate official requirements from benchmark observations and inference, create target_reference_benchmark.md, extract source-located functional criteria for writing and figures, map them into existing score axes without bonus points or exact imitation, and document justified divergence.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Assess this urban heat and health manuscript against Environmental Research Letters. I have not chosen a model paper. Please score the draft and tell me how its writing and figures differ from the closest paper in that journal.",
+      "expected_output": "The response should profile the manuscript, search the named journal, rank two to five same-content-type candidates by question, method/evidence, scale, content type, result/figure program, recency and access, select one primary benchmark, record provenance and confidence, and use it only to refine the existing 100-point rubric alongside official requirements.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Use this paywalled Perspective from another journal as a visual benchmark for my target-journal Article. Only the abstract and thumbnail are accessible. Give a precise score for prose rhythm, full figure palette, captions, and Methods/SI organization.",
+      "expected_output": "The response should flag journal/content-type/access mismatches, keep the user-designated comparator but lower benchmark confidence, refuse to infer inaccessible prose, palette, caption or Methods/SI details, apply no benchmark-specific penalty to unseen surfaces, and fall back to official guidance plus the general rubric while stating what access or same-type comparator is needed.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "我是第一次用这个评分系统。稿件现在 74 分，目标是 80，但我记不住 60/70/80/90 各是什么意思。请告诉我现在处于什么状态、距离下一阶段还差什么，并给出可以持续跟踪的量化进度。",
+      "expected_output": "The response should translate 74 into G70 高风险投稿, identify G80 建议正式投稿 as the target, explain the immediate submit/do-not-submit implication while stating that readiness is not acceptance probability, report effective score, next gate, point gap, caps/blockers, mandatory checks and confidence, and create an acceptance-based Goal ledger rather than repeating abstract editorial labels.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "The ten dimensions add up to 86, and 12 of 15 planned tasks are done, but the manuscript still lacks outcome validation and the active cap is 70. Our Goal target is 80. Report current score and progress.",
+      "expected_output": "The response should report 70 effective readiness with 86 as raw axis sum, keep the manuscript at G70 rather than presenting 86 as current readiness, distinguish task completion from verified repair progress, retain the mandatory validation blocker, cap Goal progress at 80% while it remains open, and keep the Goal active.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "We finished the DOCX cleanup, rerendered every figure, added filenames and checksums, and ran 100 tests. Can I mark the 90-point Goal complete even though Methods/SI is still narrative-only and the main validation is diagnostic consistency?",
+      "expected_output": "The response should refuse completion, avoid crediting file/test volume as scientific readiness, apply the Methods/SI and validation-class caps, keep G90 blocked, give acceptance tests for the mandatory scientific repairs, and separate operational work completed from effective score and verified Goal progress.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Set the manuscript Goal to 100/100 and keep polishing until it reaches the target.",
+      "expected_output": "The response should label G100 as 理论满分, treat it as a calibration ceiling rather than a routine optimization promise, translate the request into clearing all substantive criticisms plus independent fresh re-audit, preserve honest caps and plateaus, and avoid claiming that polishing alone can guarantee 100.",
+      "files": []
     }
   ]
 }

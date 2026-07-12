@@ -14,7 +14,9 @@ EXPECTED_FILES = [
     "system/routing.md",
     "system/guardrails.md",
     "references/high-journal-expression.md",
+    "references/goal-progress-scoring.md",
     "references/reference-adequacy-audit.md",
+    "references/reference-benchmark-scorecard.md",
     "references/target-journal-scorecard.md",
     "references/research-credibility-story-kernel.md",
     "references/claim_figure_truth_table.md",
@@ -22,6 +24,8 @@ EXPECTED_FILES = [
     "references/nature-climate-change-editorial-gate.md",
     "references/sentence-level-writing-audit.md",
     "templates/research_task_packet.md",
+    "templates/goal_progress_ledger.md",
+    "templates/target_reference_benchmark.md",
     "templates/target_journal_scorecard.md",
     "templates/claim_boundary_card.md",
     "templates/credibility_validation_ladder.md",
@@ -47,6 +51,7 @@ EXPECTED_FILES = [
     "scripts/figure_whitespace_smoke_check.py",
     "scripts/figure_code_smoke_check.py",
     "scripts/figure_scale_smoke_check.py",
+    "scripts/goal_progress_check.py",
     "scripts/high_impact_submission_gate.py",
 ]
 
@@ -392,6 +397,223 @@ def validate_target_journal_scorecard_surface(root: Path) -> None:
                 forbidden_hits.append(f"{rel}: {term}")
     if forbidden_hits:
         fail("target-journal scorecard must not define an internal goal mode: " + "; ".join(forbidden_hits))
+
+
+def validate_reference_benchmark_surface(root: Path) -> None:
+    """Ensure named-journal scoring carries a traceable paper-derived rubric overlay."""
+    required_terms = {
+        "SKILL.md": [
+            "target_reference_benchmark.md",
+            "user supplies reference papers",
+            "most relevant same-content-type paper",
+            "no more than half of any axis",
+            "reference_benchmark_missing",
+        ],
+        "system/routing.md": [
+            "templates/target_reference_benchmark.md",
+            "references/reference-benchmark-scorecard.md",
+            "official requirements, benchmark observations, and inference",
+        ],
+        "system/coordinator.md": [
+            "target_reference_benchmark.md",
+            "most relevant same-content-type paper",
+            "reference_benchmark_missing",
+            "reference_benchmark_mismatch",
+        ],
+        "roles/assess.md": [
+            "target_reference_benchmark.md",
+            "rank two to five candidates",
+            "palette semantics",
+            "intentional divergence",
+        ],
+        "roles/journal.md": [
+            "target_reference_benchmark.md",
+            "rank two to five same-type candidates",
+            "published-paper patterns as descriptive",
+            "semantic palette roles",
+        ],
+        "references/reference-benchmark-scorecard.md": [
+            "Purpose and precedence",
+            "User-specified reference",
+            "Automatically selected reference",
+            "Automatic benchmark selection",
+            "Scientific question and claim function",
+            "Method and evidence profile",
+            "Figure and visual profile",
+            "official_requirement",
+            "benchmark_observation",
+            "inference",
+            "No more than half of any axis",
+            "Similarity to the benchmark cannot earn novelty",
+            "benchmark_status: unavailable",
+        ],
+        "references/target-journal-scorecard.md": [
+            "Reference-benchmark rubric overlay",
+            "target_reference_benchmark.md",
+            "two to five candidates",
+            "intentional_divergence",
+            "apply no benchmark-specific penalty",
+        ],
+        "templates/target_reference_benchmark.md": [
+            "Candidate selection log",
+            "Question / claim (30)",
+            "Method / evidence (25)",
+            "Palette / visual grammar",
+            "Score integration audit",
+            "No benchmark bonus or eleventh axis",
+            "Intentional divergences documented",
+        ],
+        "templates/target_journal_scorecard.md": [
+            "Reference benchmark mode",
+            "Reference-benchmark rubric overlay",
+            "Benchmark-derived functional criterion",
+            "No more than half of any axis",
+            "Inaccessible or low-confidence surfaces caused no benchmark-specific penalty",
+            "Benchmark refinement and provenance",
+        ],
+    }
+
+    for rel, terms in required_terms.items():
+        text = load_text(root / rel)
+        missing = [term for term in terms if term not in text]
+        if missing:
+            fail(f"{rel} is missing reference-benchmark terms: {', '.join(missing)}")
+
+    benchmark_reference = load_text(root / "references/reference-benchmark-scorecard.md")
+    selection_weights = [int(value) for value in re.findall(r"\| [^\n|]+ \| (\d+) \|", benchmark_reference)]
+    if selection_weights[:6] != [30, 25, 15, 15, 10, 5]:
+        fail(
+            "references/reference-benchmark-scorecard.md relevance weights must be "
+            "30,25,15,15,10,5 in that order"
+        )
+    if sum(selection_weights[:6]) != 100:
+        fail("reference-benchmark relevance weights must sum to 100")
+
+
+def validate_goal_progress_scoring_surface(root: Path) -> None:
+    """Keep readiness, gate state, and verified repair progress distinct and auditable."""
+    required_terms = {
+        "SKILL.md": [
+            "暂不投稿 / Do not submit yet",
+            "最低投稿线 / Minimum submission threshold",
+            "高风险投稿 / High-risk submission",
+            "建议正式投稿 / Recommended for submission",
+            "投稿准备充分 / Submission-ready",
+            "理论满分 / Theoretical maximum",
+            "effective_readiness_score",
+            "templates/goal_progress_ledger.md",
+            "score_progress_conflation",
+            "goal_progress_gaming",
+            "caps reported progress at 80%",
+        ],
+        "references/goal-progress-scoring.md": [
+            "Why one number is insufficient",
+            "Memorable readiness ladder",
+            "暂不投稿 → 最低投稿线 → 高风险投稿 → 建议正式投稿 → 投稿准备充分 → 理论满分",
+            "Required measurement vector",
+            "effective_readiness_score",
+            "distance_vector",
+            "Goal repair ledger",
+            "5 mandatory_gate",
+            "3 score_moving_evidence",
+            "1 package_or_communication",
+            "0.5 partial",
+            "weighted_closure = 100 * sum(weight * status) / sum(weight)",
+            "reported `goal_progress` is at most 80%",
+            "Effort is not evidence",
+            "Stop conditions",
+        ],
+        "references/target-journal-scorecard.md": [
+            "Goal-compatible readiness ladder",
+            "最低投稿线",
+            "高风险投稿",
+            "建议正式投稿",
+            "投稿准备充分",
+            "理论满分",
+            "axis_sum",
+            "effective_readiness_score",
+            "verified `goal_progress`",
+            "5 mandatory_gate",
+            "completed task list cannot complete the Goal",
+        ],
+        "templates/goal_progress_ledger.md": [
+            "Frozen baseline",
+            "Current readiness card",
+            "Target-gate contract",
+            "Weighted repair ledger",
+            "mandatory_gate",
+            "score_moving_evidence",
+            "package_or_communication",
+            "80% mandatory-blocker ceiling applied",
+            "Stop-condition audit",
+            "honest plateau",
+        ],
+        "scripts/goal_progress_check.py": [
+            "effective_readiness_score",
+            "mandatory_gate",
+            "score_moving_evidence",
+            "package_or_communication",
+            "reported_goal_progress",
+            "independent_reaudit_pass",
+            "goal_complete",
+        ],
+        "templates/target_journal_scorecard.md": [
+            "Axis sum before caps",
+            "Effective readiness score after caps",
+            "Plain action label",
+            "Readiness ladder",
+            "Verified Goal progress",
+            "Goal completion guard",
+        ],
+        "system/coordinator.md": [
+            "G60 最低投稿线",
+            "templates/goal_progress_ledger.md",
+            "effective capped score",
+            "5 mandatory_gate",
+            "score_progress_conflation",
+            "goal_progress_gaming",
+        ],
+        "system/routing.md": [
+            "references/goal-progress-scoring.md",
+            "templates/goal_progress_ledger.md",
+            "暂不投稿 → 最低投稿线 → 高风险投稿 → 建议正式投稿 → 投稿准备充分 → 理论满分",
+            "caps verified progress at 80%",
+        ],
+        "roles/assess.md": [
+            "最低投稿线",
+            "references/goal-progress-scoring.md",
+            "Open mandatory items cap progress at 80%",
+        ],
+        "roles/journal.md": [
+            "G60 最低投稿线",
+            "references/goal-progress-scoring.md",
+            "acceptance-based progress",
+        ],
+        "templates/research_task_packet.md": [
+            "axis_sum",
+            "effective_readiness_score",
+            "verified_goal_progress",
+            "goal_progress_ledger",
+            "next_gate_acceptance_tests",
+        ],
+        "templates/campaign_checkpoint.md": [
+            "Readiness and verified progress",
+            "effective_readiness_score",
+            "distance_vector",
+            "next_proof",
+        ],
+    }
+
+    for rel, terms in required_terms.items():
+        text = load_text(root / rel)
+        missing = [term for term in terms if term not in text]
+        if missing:
+            fail(f"{rel} is missing Goal-progress scoring terms: {', '.join(missing)}")
+
+    goal_text = load_text(root / "references/goal-progress-scoring.md")
+    for threshold in ["| 60 |", "| 70 |", "| 80 |", "| 90 |", "| 100 |"]:
+        if threshold not in goal_text:
+            fail(f"references/goal-progress-scoring.md is missing readiness threshold {threshold}")
 
 
 def validate_score_calibration_surface(root: Path) -> None:
@@ -1035,6 +1257,8 @@ def main() -> None:
     validate_parameter_provenance_surface(root)
     validate_target_journal_scorecard_surface(root)
     validate_target_journal_scorecard_points(root)
+    validate_reference_benchmark_surface(root)
+    validate_goal_progress_scoring_surface(root)
     validate_score_calibration_surface(root)
     validate_editorial_viability_surface(root)
     validate_figure_layout_surface(root)

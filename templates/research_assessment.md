@@ -67,13 +67,17 @@
 - What would not raise the score:
 
 ## Target-journal scorecard
-- Current score:
+- Axis sum:
+- Effective readiness score:
+- Current gate and label:
+- Target gate:
 - Score band meaning:
-- Target bar:
-- Gap to target:
+- Distance vector:
+- Verified Goal progress, when active:
 - Score confidence:
 - Blocking caps:
 - Blockers to next band:
+- Next proof:
 - Next rescore condition:
 
 ## Best next move

@@ -12,6 +12,13 @@
 - Evidence basis: Complete package / Manuscript only / Partial artifact / Verbal summary
 - Score confidence: High / Medium / Low
 - Official guidance checked: Yes / No / Not available
+- Reference benchmark mode: user-specified / auto-selected / mixed / unavailable / not applicable
+- Reference benchmark artifact: target_reference_benchmark.md / unavailable / not applicable
+- Primary benchmark citation / DOI / URL:
+- Target-journal match: Yes / No / Not applicable
+- Content-type match: Yes / No / Not applicable
+- Benchmark access: full text + figures / full text only / abstract + figures / abstract or metadata only / unavailable
+- Benchmark confidence: High / Medium / Low / Not applicable
 - This score is not an acceptance probability: yes
 - Current evidence inspected: 5-10 bullets max; link or name detailed audits instead of pasting a work log
 - Meaningful change since prior score:
@@ -35,6 +42,35 @@
   - Why a higher local score is justified, if claimed:
 - Score implication:
 
+## Reference-benchmark rubric overlay
+- Precedence applied: official requirements > general scientific credibility and caps > benchmark observations > inference
+- User-specified references preserved when provided: Yes / No / Not applicable
+- Automatic mode candidate count: 2-5 / Not applicable
+- Primary benchmark selection rationale:
+- `official_requirement`, `benchmark_observation`, and `inference` separated: Yes / No
+- One paper treated as comparator rather than journal policy: Yes / No
+- Benchmark status: Complete / Partial / Unavailable / Not applicable
+
+| Domain | Benchmark-derived functional criterion | Exact source location | Evidence layer | Confidence | Existing score axis | Point effect inside axis | Manuscript gap / intentional divergence |
+|---|---|---|---|---|---|---:|---|
+| Scientific positioning |  |  |  |  |  |  |  |
+| Story architecture |  |  |  |  |  |  |  |
+| Writing style |  |  |  |  |  |  |  |
+| Figure form / layout |  |  |  |  |  |  |  |
+| Palette / visual grammar |  |  |  |  |  |  |  |
+| Captions / statistics |  |  |  |  |  |  |  |
+| Methods / SI |  |  |  |  |  |  |  |
+| References / positioning |  |  |  |  |  |  |  |
+
+- Existing total remains 100; axis maxima, calibrated bands, and caps unchanged: Yes / No
+- No benchmark bonus or eleventh axis: Yes / No
+- No more than half of any axis depends on benchmark-derived expectations: Yes / No
+- Similarity not credited as novelty, evidence, validation, or methods strength: Yes / No
+- No unsupported double-counting across axes: Yes / No
+- Inaccessible or low-confidence surfaces caused no benchmark-specific penalty: Yes / No
+- Exact palette/layout/wording imitation avoided: Yes / No
+- Score implication:
+
 ## High-impact adversarial audit
 - Desk-rejection memo: Pass / Partial / Fail / Not applicable
 - Claim-figure-source-data truth table: Pass / Partial / Fail / Not applicable
@@ -47,14 +83,36 @@
 - Score implication:
 
 ## Overall score
-- Current score:
+- Axis sum before caps:
+- Effective readiness score after caps:
+- Current gate: G0 / G60 / G70 / G80 / G90 / G100
+- Plain action label: 暂不投稿 / 最低投稿线 / 高风险投稿 / 建议正式投稿 / 投稿准备充分 / 理论满分
+- Label is readiness, not acceptance probability: yes
 - Score band: 0-59 not submission-ready / 60-69 barely submission-ready / 70-79 uncertain editorial handling / 80-89 likely review with many comments / 90-99 very strong (rare) / 100 near-perfect (effectively reserved)
 - Score band meaning:
 - Main reasons for the score: 3-6 bullets tied to inspected evidence
-- Target bar:
-- Gap to target:
+- Target score and gate:
+- Next gate:
+- Gap to target (effective-score basis):
+- Point gap to target:
+- Active cap and cap gap:
+- Fatal blockers:
+- Major blockers:
+- Mandatory next-gate checks passed / total:
+- Verified Goal progress: use templates/goal_progress_ledger.md when target score or Codex Goal context is active
+- Next proof:
 - Anti-inflation check: fluent writing not credited beyond the writing axis / unsupported claims earned no evidence credit / no compensation across axes / lowest cap applied / uncertain scores rounded down
 - Verdict:
+
+## Readiness ladder
+| Threshold | Gate | Label | Plain-language meaning | Status |
+|---:|---|---|---|---|
+| <60 | G0 | 暂不投稿 | Resolve fatal problems before submission. | current / passed |
+| 60 | G60 | 最低投稿线 | Barely ready; serious criticism and rapid rejection remain likely. | current / passed / blocked |
+| 70 | G70 | 高风险投稿 | Can submit, but rejection or major revision risk remains high. | current / passed / blocked |
+| 80 | G80 | 建议正式投稿 | No major unresolved flaw remains; credible for formal review. | current / passed / blocked |
+| 90 | G90 | 投稿准备充分 | Strict audits leave only a small number of minor issues. | current / passed / blocked |
+| 100 | G100 | 理论满分 | Calibration ceiling, not a routine target. | calibration ceiling |
 
 ## Research credibility and validation class gate
 - Central claim:
@@ -87,23 +145,23 @@
 - Score implication:
 
 ## Score history
-| Date | Score | Active cap | Changed dimensions | Top blocker | Next verification |
-|---|---:|---|---|---|---|
-|  |  |  |  |  |  |
+| Date | Axis sum | Effective score | Active cap | Gate | Goal progress | Changed dimensions | Top blocker | Next verification |
+|---|---:|---:|---|---|---:|---|---|---|
+|  |  |  |  |  |  |  |  |  |
 
 ## Score by dimension
-| Dimension | Max | Score | Evidence basis | Main gap | Repair priority |
-|---|---:|---:|---|---|---|
-| Problem significance and journal audience fit | 11 |  |  |  | High / Medium / Low |
-| Novelty and contribution clarity | 11 |  |  |  | High / Medium / Low |
-| Evidence depth and result strength | 15 |  |  |  | High / Medium / Low |
-| Methods, statistics, reproducibility and parameter provenance | 13 |  |  |  | High / Medium / Low |
-| Claim calibration and limitations | 10 |  |  |  | High / Medium / Low |
-| Literature positioning and reference adequacy | 9 |  |  |  | High / Medium / Low |
-| Figures, tables, source data and SI alignment | 8 |  |  |  | High / Medium / Low |
-| Figure quality and visual communication | 8 |  |  |  | High / Medium / Low |
-| Manuscript architecture and writing quality | 8 |  |  |  | High / Medium / Low |
-| Submission package cleanliness and journal format | 7 |  |  |  | High / Medium / Low |
+| Dimension | Max | Score | General evidence basis | Benchmark refinement and provenance | Main gap | Repair priority |
+|---|---:|---:|---|---|---|---|
+| Problem significance and journal audience fit | 11 |  |  |  |  | High / Medium / Low |
+| Novelty and contribution clarity | 11 |  |  |  |  | High / Medium / Low |
+| Evidence depth and result strength | 15 |  |  |  |  | High / Medium / Low |
+| Methods, statistics, reproducibility and parameter provenance | 13 |  |  |  |  | High / Medium / Low |
+| Claim calibration and limitations | 10 |  |  |  |  | High / Medium / Low |
+| Literature positioning and reference adequacy | 9 |  |  |  |  | High / Medium / Low |
+| Figures, tables, source data and SI alignment | 8 |  |  |  |  | High / Medium / Low |
+| Figure quality and visual communication | 8 |  |  |  |  | High / Medium / Low |
+| Manuscript architecture and writing quality | 8 |  |  |  |  | High / Medium / Low |
+| Submission package cleanliness and journal format | 7 |  |  |  |  | High / Medium / Low |
 
 ## Blocking caps
 | Cap | Severity | Cap value | Applies? | Why | Fix before rescore |
@@ -167,13 +225,24 @@ List only the rungs above the current score.
 ## Codex Goal next actions
 - codex_goal_context: none / supplied / inferred / unknown
 - External goal target:
-- Current gap:
+- Frozen target journal / content type / rubric / benchmark / artifact basis:
+- Target score and gate:
+- Current axis sum:
+- Current effective score and active cap:
+- Current gate:
+- Distance vector: point gap / active cap / fatal blockers / major blockers / mandatory checks / confidence
+- Goal progress ledger: none / templates/goal_progress_ledger.md
+- Verified Goal progress:
 - Next sprint objective:
+- Next acceptance test:
 - Stop condition:
+- Goal completion guard: target effective score reached / target gate passed / no cap below target / all mandatory items passed / confidence requirement passed
 - Checkpoint to preserve:
 
 ## Rescore conditions
 - Rescore only changed dimensions when:
 - Full rescore required when:
+- Rebuild benchmark when target journal or content type changes: Yes / No
+- If the benchmark changed, separate rubric-change score movement from manuscript-improvement score movement: Yes / No
 - Do not raise score until:
 - Band calibration kept unchanged across iterations: yes
