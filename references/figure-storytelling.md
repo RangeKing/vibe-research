@@ -10,6 +10,7 @@ Use this reference when **figures, panels, or captions** must support the manusc
 - High-impact figure argument gate
 - Main-figure scoring rubric
 - Journal-artwork text contract
+- Legend non-occlusion contract
 - Production layout contract
 - Geospatial Panels And Color Scales
 - Captions
@@ -117,6 +118,36 @@ Audit all three surfaces before delivery:
 
 Official production examples behind this default include the [Nature formatting guide](https://www.nature.com/nature/for-authors/formatting-guide), [PLOS figure guidance](https://journals.plos.org/plosmedicine/s/figures), [Elsevier artwork guidance](https://www.elsevier.com/en-gb/subject/next/guide-for-authors), [Wiley figure preparation guidance](https://authorservices.wiley.com/asset/photos/electronic_artwork_guidelines.pdf), and [Taylor & Francis artwork guidance](https://authorservices.taylorandfrancis.com/publishing-your-research/making-your-submission/submit-electronic-artwork/). Always let a named target journal's current instructions override the generic default.
 
+## Legend non-occlusion contract
+
+A legend is a decoding aid, not a cover layer. It must not obscure a curve, marker, bar, confidence band, error bar, contour, map symbol, data label, or panel annotation in the final exported figure. This is a rendered-geometry requirement, not a judgment inferred from the legend call in source code.
+
+Use this order of preference:
+
+1. Reduce redundant entries or directly label a small number of series at their endpoints when that stays readable.
+2. For dense line, trajectory, survival, response-curve, and uncertainty-band plots, reserve an external legend row or column, or a dedicated `GridSpec` legend cell. Keep that space inside the final canvas rather than pushing the legend beyond the saved bounding box.
+3. With a recent Matplotlib version and constrained layout, an `outside ...` figure-legend location may reserve space automatically. For older or mixed environments, use `bbox_to_anchor` together with an explicit margin or dedicated legend axes. `bbox_to_anchor` without reserved layout space can still clip or cover content.
+4. Use an in-axes legend only when compact format or journal design makes it materially better and the final renderer proves the chosen position has zero data overlap. `loc="best"` minimizes an internal placement cost; it is not proof that no curve or uncertainty band is covered.
+5. If no zero-overlap internal position exists, do not shrink the legend, lower its opacity, or accept partial occlusion. Move it outside, simplify/direct-label the series, split the panel, or enlarge the layout.
+
+Run the check after all artists, labels, limits, fonts, figure dimensions, and layout adjustments are final:
+
+```python
+from scripts.figure_legend_overlap_check import assert_no_legend_data_overlap
+
+fig.canvas.draw()
+assert_no_legend_data_overlap(fig)
+fig.savefig(output_path, dpi=300, bbox_inches="tight")
+```
+
+Alternatively, keep the generator structured around a no-argument `build_figure()` that returns the final `Figure`, then run `python scripts/figure_legend_overlap_check.py path/to/generator.py --factory build_figure`. When the plotting project should not depend on the installed skill at runtime, copy the small helper into the project's own QA utilities or use it only in the validation path. Returning the `Figure` lets the checker inspect the real final canvas before saving or closing it.
+
+Audit all three legend surfaces:
+
+- **Source**: run `scripts/figure_code_smoke_check.py`. An in-axes legend on data-bearing plots must be renderer-verified; an external legend must have a reserved layout zone. The checker intentionally warns on unverified defaults and `loc="best"`.
+- **Runtime geometry**: run `scripts/figure_legend_overlap_check.py` through `legend_overlap_report` or `assert_no_legend_data_overlap` after the final draw. Treat a hit as a failed production gate.
+- **Exported artwork**: visually inspect the PNG/SVG/PDF at the target aspect and manuscript scale. Confirm that the legend is not clipped, does not create an excessive blank band, and still maps every visual encoding unambiguously.
+
 ## Production layout contract
 
 When creating or editing figure files, treat visual legibility as part of the scientific contract. A figure that clips labels, overlaps text, or wastes most of its canvas is not ready even if the data are correct.
@@ -129,8 +160,8 @@ Use this workflow before delivery:
 4. Treat each panel rectangle as a hard text boundary. Every text node should belong to a panel, plot area, legend box, or essential annotation box. Global figure titles and caption-like footer nodes do not belong to ordinary journal artwork. Do not place text by fixed x increments when the label width is unknown; compute the label's container width first, wrap or shorten it, then place it.
 5. Keep text-density budgets explicit: short panel headers <= 45 characters, legend labels <= 32 characters or wrapped, data-linked annotations as brief as the evidence allows, and no single rendered text line wider than its panel.
 6. Balance whitespace by resizing panels or simplifying content. Do not solve overflow by shrinking all fonts below legible size; shorten labels, wrap them, move detail to captions, or split the figure.
-7. Render the final figure to a raster preview and inspect it at the target aspect ratio. Verify that no right/bottom edge is clipped, panel headers fit, axis tick labels do not collide, legends remain inside their zones, no global title or caption-like footer is embedded, and the plotted content is not stranded on one side of the canvas.
-8. Run smoke checks on the delivered visual format before delivery. For SVGs with direct text nodes, run `scripts/svg_layout_smoke_check.py`. For PNG previews or final raster figures, run `scripts/figure_whitespace_smoke_check.py` to detect large side margins, content bounding-box imbalance, and wasted canvas; add `--check-bottom-text` when footer text or x-axis collision is suspected. For plotting code, run `scripts/figure_code_smoke_check.py` when source files are available; it flags embedded figure titles and caption-like footers by default. For heatmaps or maps with semantic color scales, run `scripts/figure_scale_smoke_check.py` against the plotted source-data column. Treat the scripts as smoke tests: passing them does not replace visual inspection, but failing them means layout risk remains.
+7. Render the final figure to a raster preview and inspect it at the target aspect ratio. Verify that no right/bottom edge is clipped, panel headers fit, axis tick labels do not collide, every legend is inside its reserved zone and covers no plotted mark, no global title or caption-like footer is embedded, and the plotted content is not stranded on one side of the canvas.
+8. Run smoke checks on the delivered visual format before delivery. For SVGs with direct text nodes, run `scripts/svg_layout_smoke_check.py`. For PNG previews or final raster figures, run `scripts/figure_whitespace_smoke_check.py` to detect large side margins, content bounding-box imbalance, and wasted canvas; add `--check-bottom-text` when footer text or x-axis collision is suspected. For plotting code, run `scripts/figure_code_smoke_check.py` when source files are available; it flags embedded figure titles, caption-like footers, and unverified in-axes legends by default. For Matplotlib figures, run `scripts/figure_legend_overlap_check.py` after final layout to test legend-data geometry. For heatmaps or maps with semantic color scales, run `scripts/figure_scale_smoke_check.py` against the plotted source-data column. Treat the scripts as smoke tests: passing them does not replace visual inspection, but failing them means layout risk remains.
 
 ## Geospatial Panels And Color Scales
 

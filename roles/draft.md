@@ -22,6 +22,7 @@ Turn user-provided ideas, results, notes, or rough text into strong research wri
 - `references/submission-cleanliness-audit.md` when the rewrite is journal-targeted, near-submission, package-oriented, or includes Methods, figure legends, Supplementary Information, cover letters, or availability statements.
 - `references/journal-structure-audit.md` when the rewrite is journal-targeted, near-submission, package-oriented, or changes headings, section structure, equations, tables or figure legends.
 - `references/target-journal-scorecard.md` and `templates/target_journal_scorecard.md` when the rewrite is part of a Codex Goal-compatible loop or is intended to close a measured target-journal score gap.
+- `references/generated-paper-evaluation.md` and `templates/generated_paper_eval_contract.json` when generating a scored manuscript or making a score-moving agent revision.
 - `references/supplementary-information-audit.md` when drafting or repairing Methods, Supplementary Information, formulas, thresholds, sensitivity tests, validation logic, dataset provenance, or a Word submission package.
 - `references/research-credibility-story-kernel.md`, `templates/story_spine.md`, `templates/claim_boundary_card.md`, `templates/figure_table_claim_gate.md`, and `templates/score_cap_card.md` when drafting or rewriting around a central claim, result, figure/table, abstract, title, conclusion, or implication.
 - `references/claim_language_boundary.md` before rewriting titles, abstracts, captions, or cover letters for high-impact journals.
@@ -36,6 +37,8 @@ Turn user-provided ideas, results, notes, or rough text into strong research wri
 5. `Why the main changes help`
 
 For substantial work, use a `draft -> verify -> distill` loop and preserve reusable writing constraints when they emerge.
+
+When the draft will receive a readiness score, freeze `generated_paper_eval_contract.json` before drafting. After the draft and final renders are complete, move verification into an independent context, create `generated_paper_eval_result.json`, run `scripts/generated_paper_score.py`, and update `target_journal_scorecard.md`. The draft process, self-score, and validator logs are only evidence leads.
 
 ## Rules
 
@@ -60,7 +63,8 @@ For substantial work, use a `draft -> verify -> distill` loop and preserve reusa
 - When drafting or regenerating figure files, verify the delivered raster preview for content bounding-box balance and large side margins; do not accept a plot that fixes labels by leaving a third of the canvas blank.
 - When drafting or regenerating ordinary journal figures, keep the global figure title and any caption-like footer out of the artwork. Move the brief title, panel explanations, methods, caveats, and source notes into a separate manuscript legend; retain only panel labels, axes/units, concise keys, and compact data-linked annotations inside the figure. Treat graphical abstracts and journal-mandated schematics as explicit exceptions, not the default.
 - When drafting or regenerating map figures and heatmaps, preserve map aspect, check whether semantic palettes actually use their low/mid/high colors, and move caveats to the separate legend instead of placing bottom `fig.text` prose near tick labels.
-- Run `scripts/figure_code_smoke_check.py` on available plotting code and inspect the rendered top and bottom margins; do not solve embedded-title or footer prose by shrinking its font.
+- When drafting or regenerating dense line, response-curve, trajectory, survival, or uncertainty-band figures, reserve a legend row/column outside the data axes or use direct labels when they are clearer. Keep an in-axes legend only after the final canvas passes `scripts/figure_legend_overlap_check.py`; do not treat `loc="best"`, a translucent legend, or smaller type as proof of non-occlusion.
+- Run `scripts/figure_code_smoke_check.py` on available plotting code, run the renderer-level legend overlap check when legends are present, and inspect the rendered top and bottom margins; do not solve embedded-title, footer prose, or legend occlusion by shrinking its font.
 - Before treating rewritten journal-facing text as final, remove internal workspace paths, local filenames, code variables, commands, script/tool names and draft-management residue.
 - Before treating rewritten journal-facing text as final, check every heading against the target journal's section policy and convert overlong sentence-like subheadings into short topical labels.
 - If the evidence is incomplete, label the text as a structure, placeholder draft, or example wording instead of final copy.

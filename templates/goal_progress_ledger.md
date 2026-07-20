@@ -8,6 +8,8 @@
 - Target gate: G60 最低投稿线 / G70 高风险投稿 / G80 建议正式投稿 / G90 投稿准备充分 / G100 理论满分
 - Artifact identity and date/hash:
 - Rubric / scorecard version:
+- Generated-paper contract SHA-256:
+- Contract timing: pre_generation / post_hoc_existing_manuscript / not applicable
 - Reference benchmark:
 - Baseline axis sum:
 - Baseline effective readiness score:
@@ -67,6 +69,9 @@
 | Date | Axis sum | Effective score | Active cap | Gate | Score delta | Cap delta | Gate delta | Goal progress | Verified changes | New blockers |
 |---|---:|---:|---|---|---:|---:|---|---:|---|---|
 |  |  |  |  |  |  |  |  |  |  |  |
+
+- Cross-iteration contract hash unchanged: Yes / No / Not applicable
+- If no, score delta suppressed as rubric-changed: Yes / No / Not applicable
 
 ## Stop-condition audit
 - Effective readiness score >= target score: Pass / Fail

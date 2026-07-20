@@ -167,6 +167,7 @@ Freeze before the first repair cycle:
 - target score and target gate;
 - artifact identity and date/hash where practical;
 - rubric version and benchmark paper;
+- generated-paper evaluation contract SHA-256 when the manuscript or score-moving revision was agent-generated;
 - baseline axis sum, effective score, active caps, gate, and confidence;
 - repair ledger and acceptance tests.
 
@@ -178,6 +179,8 @@ At each iteration:
 4. recompute active caps before reporting any lift;
 5. record `score_delta`, `cap_delta`, `gate_delta`, and `goal_progress_delta` separately;
 6. distinguish manuscript improvement from rubric, benchmark, target-journal, or content-type changes.
+
+For generated-paper scoring, take `axis_sum`, `effective_readiness_score`, the active cap, gate and failed criteria only from `scripts/generated_paper_score.py`. A contract-hash change makes the old and new scores non-comparable; it is a rubric change, not verified Goal progress.
 
 Do not claim progress from a cleaner DOCX, more files, more tests, or a longer audit unless a defined acceptance check closes. Do not lift a score because the same evidence was described more confidently.
 

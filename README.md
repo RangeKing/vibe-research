@@ -82,6 +82,8 @@ See the route files in [roles/](./roles/) for the narrow behavior of each role.
 
 For score-driven work, use [references/target-journal-scorecard.md](./references/target-journal-scorecard.md) with [templates/target_journal_scorecard.md](./templates/target_journal_scorecard.md). The score is a structured readiness and gap diagnosis, not an acceptance probability. Scoring is deliberately strict: 0-59 means not submission-ready, 60 is barely submission-ready, 80-89 means likely review with many substantive comments, 90+ is rare, and 100 is effectively reserved for a manuscript reviewers would struggle to criticize.
 
+Generated-paper scoring uses a frozen criterion contract rather than freehand axis scores. Freeze [generated_paper_eval_contract.json](./templates/generated_paper_eval_contract.json), have an independent evaluator produce [generated_paper_eval_result.json](./templates/generated_paper_eval_result.json), then run [generated_paper_score.py](./scripts/generated_paper_score.py). The script validates evidence locators, rendered-image checks, weights, contract hash, inspectability and global caps, floors the displayed score, and writes the single readiness result into `target_journal_scorecard.md`. See [generated-paper-evaluation.md](./references/generated-paper-evaluation.md).
+
 ## Harness Behavior
 
 By default, the coordinator follows this lifecycle:
@@ -140,6 +142,8 @@ Key files:
 - [references/evolution-loop.md](./references/evolution-loop.md): EvoScientist-inspired campaign logic and lightweight memory philosophy
 - [references/prisma-systematic-review.md](./references/prisma-systematic-review.md): PRISMA-oriented systematic review structure and task-packet use
 - [references/figure-storytelling.md](./references/figure-storytelling.md): figures, captions, and claim alignment
+- [scripts/figure_legend_overlap_check.py](./scripts/figure_legend_overlap_check.py): renderer-level legend versus plotted-data non-occlusion check
+- [scripts/generated_paper_score.py](./scripts/generated_paper_score.py): deterministic criterion-level generated-paper scorer
 - [references/high-journal-expression.md](./references/high-journal-expression.md): direct, non-AI-sounding journal expression rules for polish work
 - [references/reference-adequacy-audit.md](./references/reference-adequacy-audit.md): citation-count, coverage, and sequence checks for journal-targeted work
 - [templates/research_task_packet.md](./templates/research_task_packet.md): compact control object for broad or multi-stage work

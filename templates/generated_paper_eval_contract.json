@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "rubric_version": "vibe-research-generated-paper-1.0.0",
+  "frozen_at": "REPLACE_WITH_ISO_8601_BEFORE_USE",
+  "contract_context": {
+    "target_journal": "REPLACE_BEFORE_USE",
+    "content_type": "REPLACE_BEFORE_USE",
+    "manuscript_identity": "REPLACE_WITH_STABLE_ARTIFACT_IDENTITY",
+    "contract_timing": "pre_generation",
+    "independent_evaluation_required": true,
+    "reference_papers": [
+      {
+        "id": "primary_benchmark",
+        "locator": "REPLACE_WITH_DOI_URL_OR_PACKAGE_PATH",
+        "role": "primary comparator, not journal policy",
+        "access_level": "abstract_or_metadata_only"
+      }
+    ]
+  },
+  "level_rubrics": {
+    "objective": {
+      "0": "Required evidence is absent, inaccessible, or untraceable.",
+      "1": "The indicator is mentioned, but no auditable method, result, or locator supports it.",
+      "2": "Relevant material exists, but the metric, method, denominator, or source trail is missing.",
+      "3": "A major method or result error makes the apparent evidence unreliable.",
+      "4": "Some evidence is traceable, but a required method, comparison, uncertainty element, or scope check is absent.",
+      "5": "The main quantity is partly supported, with one material method, comparison, or validation gap.",
+      "6": "A minimally credible method-to-result chain is present and traceable.",
+      "7": "Methods, results, and comparison are credible, but an important robustness or validation gap remains.",
+      "8": "Methods, results, comparison, uncertainty, and provenance meet the frozen target with only minor gaps.",
+      "9": "The criterion is strongly supported, independently checked, and has only minor reviewer-level limitations.",
+      "10": "The full method-result-comparison-validation chain reaches the frozen target across the claimed scope and is independently traceable."
+    },
+    "qualitative": {
+      "0": "The required argument or property is absent or cannot be inspected.",
+      "1": "Only generic or formulaic language is present.",
+      "2": "The topic is described, but there is no substantive reasoning or evidence-linked interpretation.",
+      "3": "The prose is coherent on the surface, but a major logical or scientific break undermines it.",
+      "4": "The framing is plausible, but mechanism, novelty, evidence depth, or argumentative linkage is largely missing.",
+      "5": "A partial argument is present, with one material gap in mechanism, novelty, evidence depth, or claim support.",
+      "6": "The argument is minimally defensible and tied to some inspected evidence.",
+      "7": "A credible evidence-linked argument exists, but a significant reviewer objection remains.",
+      "8": "Mechanism, novelty, argumentative chain, and evidence depth meet the frozen target with only minor gaps.",
+      "9": "The argument is deeply integrated, independently supported, and limited only by minor reviewer-level issues.",
+      "10": "The qualitative target is reached exceptionally: every major reasoning link is traceable, evidence-bound, and free of significant unresolved objections."
+    }
+  },
+  "axes": [
+    {
+      "id": "problem_significance_and_journal_fit",
+      "name": "Problem significance and journal audience fit",
+      "max_points": 11,
+      "criteria": [
+        {
+          "id": "A1_problem_importance",
+          "axis_id": "problem_significance_and_journal_fit",
+          "criterion": "The manuscript establishes a consequential, bounded problem with a traceable real-world or scientific need.",
+          "mode": "objective",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Problem magnitude or scientific consequence",
+            "Scope and affected system or audience",
+            "Traceable support for the problem statement"
+          ],
+          "candidate_locator_requirement": "Title/Abstract/Introduction paragraph and supporting citation or result locator",
+          "reference_locator": "General scientific credibility standard; target journal scope if available",
+          "max_points": 5
+        },
+        {
+          "id": "A1_journal_audience_fit",
+          "axis_id": "problem_significance_and_journal_fit",
+          "criterion": "The central question and contribution serve the named journal audience and content type.",
+          "mode": "qualitative",
+          "artifact_type": "text",
+          "source_layer": "official_requirement",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Target journal scope",
+            "Content-type identity",
+            "Candidate contribution-to-audience explanation"
+          ],
+          "candidate_locator_requirement": "Abstract, Introduction close, and Discussion implication locator",
+          "reference_locator": "Current official journal scope and content-type guidance",
+          "max_points": 4
+        },
+        {
+          "id": "A1_problem_framing_depth",
+          "axis_id": "problem_significance_and_journal_fit",
+          "criterion": "The framing moves beyond generic importance to a precise unresolved decision or knowledge gap.",
+          "mode": "qualitative",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": false,
+          "evidence_required": [
+            "Specific unresolved gap",
+            "Why existing approaches do not resolve it",
+            "Boundary of the claimed problem"
+          ],
+          "candidate_locator_requirement": "Introduction problem statement and gap paragraph",
+          "reference_locator": "General scientific argument standard",
+          "max_points": 2
+        }
+      ]
+    },
+    {
+      "id": "novelty_and_contribution",
+      "name": "Novelty and contribution clarity",
+      "max_points": 11,
+      "criteria": [
+        {
+          "id": "A2_explicit_contribution",
+          "axis_id": "novelty_and_contribution",
+          "criterion": "The manuscript states an explicit contribution that can be distinguished from prior work.",
+          "mode": "objective",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Contribution statement",
+            "Closest-prior-work contrast",
+            "Result or method that realizes the contribution"
+          ],
+          "candidate_locator_requirement": "Abstract, Introduction final paragraph, and central result locator",
+          "reference_locator": "General scientific novelty standard and closest-prior-work record",
+          "max_points": 5
+        },
+        {
+          "id": "A2_novelty_substantiation",
+          "axis_id": "novelty_and_contribution",
+          "criterion": "Novelty is supported by evidence and literature comparison rather than adjectives or resemblance.",
+          "mode": "objective",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Closest alternatives",
+            "Functional difference",
+            "Evidence supporting the claimed advance"
+          ],
+          "candidate_locator_requirement": "Introduction positioning, Results, and Discussion locator",
+          "reference_locator": "Closest prior literature and reference coverage map",
+          "max_points": 4
+        },
+        {
+          "id": "A2_conceptual_advance",
+          "axis_id": "novelty_and_contribution",
+          "criterion": "The contribution produces a meaningful conceptual, empirical, methodological, or decision advance for the target audience.",
+          "mode": "qualitative",
+          "artifact_type": "text",
+          "source_layer": "benchmark_observation",
+          "essential_for_axis": false,
+          "evidence_required": [
+            "Advance type",
+            "Argument linking result to advance",
+            "Intentional divergence from comparator if any"
+          ],
+          "candidate_locator_requirement": "Abstract conclusion and Discussion synthesis locator",
+          "reference_locator": "Exact section in the frozen primary benchmark showing the comparable contribution function",
+          "max_points": 2
+        }
+      ]
+    },
+    {
+      "id": "evidence_depth_and_result_strength",
+      "name": "Evidence depth and result strength",
+      "max_points": 15,
+      "criteria": [
+        {
+          "id": "A3_core_result",
+          "axis_id": "evidence_depth_and_result_strength",
+          "criterion": "The central quantitative or empirical result is visible, correctly computed, scoped, and traceable.",
+          "mode": "objective",
+          "artifact_type": "table",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Effect or result value",
+            "Denominator and comparison basis",
+            "Uncertainty and scope",
+            "Source-data or analysis trail"
+          ],
+          "candidate_locator_requirement": "Results text plus primary table/figure/source-data locator",
+          "reference_locator": "General evidence and traceability standard",
+          "max_points": 5
+        },
+        {
+          "id": "A3_evidence_chain",
+          "axis_id": "evidence_depth_and_result_strength",
+          "criterion": "Claims trace through results and display items to methods and source evidence without unsupported jumps.",
+          "mode": "objective",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Claim-result-method chain",
+            "Weakest inference link",
+            "Contradiction check"
+          ],
+          "candidate_locator_requirement": "Claim, figure/table, Methods, and source locator chain",
+          "reference_locator": "Research credibility and claim-figure truth-table standard",
+          "max_points": 4
+        },
+        {
+          "id": "A3_comparisons_controls",
+          "axis_id": "evidence_depth_and_result_strength",
+          "criterion": "The design includes the comparisons, controls, baselines, or alternative explanations required by the claim.",
+          "mode": "objective",
+          "artifact_type": "methods",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Comparison or control definition",
+            "Result against baseline",
+            "Alternative-explanation check"
+          ],
+          "candidate_locator_requirement": "Methods design and Results comparison locator",
+          "reference_locator": "Field-appropriate scientific design standard",
+          "max_points": 3
+        },
+        {
+          "id": "A3_independent_validation",
+          "axis_id": "evidence_depth_and_result_strength",
+          "criterion": "Validation is independent and close enough to the claimed outcome to support the wording used.",
+          "mode": "objective",
+          "artifact_type": "methods",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Validation dataset or experiment",
+            "Independence from training or construction",
+            "Validation class and performance"
+          ],
+          "candidate_locator_requirement": "Validation Methods, Results, and SI locator",
+          "reference_locator": "Research credibility validation ladder",
+          "max_points": 3
+        }
+      ]
+    },
+    {
+      "id": "methods_statistics_reproducibility_and_provenance",
+      "name": "Methods, statistics, reproducibility and parameter provenance",
+      "max_points": 13,
+      "criteria": [
+        {
+          "id": "A4_data_provenance",
+          "axis_id": "methods_statistics_reproducibility_and_provenance",
+          "criterion": "Data inputs, inclusion rules, preprocessing, and exclusions are reproducible and source-traceable.",
+          "mode": "objective",
+          "artifact_type": "methods",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Dataset identity and version",
+            "Inclusion/exclusion rules",
+            "Preprocessing sequence",
+            "Missing-data treatment"
+          ],
+          "candidate_locator_requirement": "Methods and SI data/provenance locator",
+          "reference_locator": "General reproducibility and data provenance standard",
+          "max_points": 4
+        },
+        {
+          "id": "A4_method_reproducibility",
+          "axis_id": "methods_statistics_reproducibility_and_provenance",
+          "criterion": "A reviewer can reproduce the central analysis step by step from inputs to claims.",
+          "mode": "objective",
+          "artifact_type": "methods",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Ordered workflow",
+            "Equations or algorithms",
+            "Output-to-claim mapping"
+          ],
+          "candidate_locator_requirement": "Methods/SI procedure, equation, code, and output locator",
+          "reference_locator": "Methods/SI reproducibility gate",
+          "max_points": 4
+        },
+        {
+          "id": "A4_statistics_uncertainty",
+          "axis_id": "methods_statistics_reproducibility_and_provenance",
+          "criterion": "Statistical design, uncertainty, multiplicity, dependence, and sensitivity are appropriate and reported.",
+          "mode": "objective",
+          "artifact_type": "methods",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Statistical model or test",
+            "Uncertainty definition",
+            "Assumption and sensitivity checks"
+          ],
+          "candidate_locator_requirement": "Methods statistics subsection and corresponding Results/SI locator",
+          "reference_locator": "Field-appropriate statistical reporting standard",
+          "max_points": 3
+        },
+        {
+          "id": "A4_parameter_provenance",
+          "axis_id": "methods_statistics_reproducibility_and_provenance",
+          "criterion": "Parameters, thresholds, coefficients, weights, and scenario bounds have transparent provenance and sensitivity treatment.",
+          "mode": "objective",
+          "artifact_type": "SI",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Parameter table",
+            "Source or derivation",
+            "Unit and scope match",
+            "Sensitivity or justification"
+          ],
+          "candidate_locator_requirement": "Methods/SI parameter table and sensitivity result locator",
+          "reference_locator": "Parameter provenance standard",
+          "max_points": 2
+        }
+      ]
+    },
+    {
+      "id": "claim_calibration_and_limitations",
+      "name": "Claim calibration and limitations",
+      "max_points": 10,
+      "criteria": [
+        {
+          "id": "A5_claim_evidence_alignment",
+          "axis_id": "claim_calibration_and_limitations",
+          "criterion": "Title, abstract, results, figures, and conclusion use claims calibrated to the inspected evidence and validation class.",
+          "mode": "objective",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Central claim",
+            "Direct and indirect support",
+            "Allowed and prohibited wording",
+            "Cross-section consistency"
+          ],
+          "candidate_locator_requirement": "Title/Abstract/Results/Conclusion and supporting display-item locator",
+          "reference_locator": "Claim language boundary and credibility ladder",
+          "max_points": 4
+        },
+        {
+          "id": "A5_limitations_boundary",
+          "axis_id": "claim_calibration_and_limitations",
+          "criterion": "Limitations identify the real boundary of inference without boilerplate, concealment, or global self-downgrading.",
+          "mode": "qualitative",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": false,
+          "evidence_required": [
+            "Material limitation",
+            "Effect on scope or certainty",
+            "Residual implication"
+          ],
+          "candidate_locator_requirement": "Discussion limitations and conclusion boundary locator",
+          "reference_locator": "General scientific limitation-triage standard",
+          "max_points": 3
+        },
+        {
+          "id": "A5_uncertainty_propagation",
+          "axis_id": "claim_calibration_and_limitations",
+          "criterion": "Uncertainty propagates into the final claim, not only upstream components.",
+          "mode": "objective",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Uncertainty source",
+            "Propagation to result",
+            "Effect on wording or decision"
+          ],
+          "candidate_locator_requirement": "Methods uncertainty, Results interval/sensitivity, and claim locator",
+          "reference_locator": "Research credibility uncertainty standard",
+          "max_points": 3
+        }
+      ]
+    },
+    {
+      "id": "literature_positioning_and_reference_adequacy",
+      "name": "Literature positioning and reference adequacy",
+      "max_points": 9,
+      "criteria": [
+        {
+          "id": "A6_reference_coverage",
+          "axis_id": "literature_positioning_and_reference_adequacy",
+          "criterion": "Material factual, methodological, parameter, and comparative claims have adequate and correctly scoped references.",
+          "mode": "objective",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Claim-bucket coverage",
+            "Unsupported-statement audit",
+            "Parameter provenance references"
+          ],
+          "candidate_locator_requirement": "Reference coverage map and representative manuscript citation locators",
+          "reference_locator": "Reference adequacy audit",
+          "max_points": 4
+        },
+        {
+          "id": "A6_closest_prior_positioning",
+          "axis_id": "literature_positioning_and_reference_adequacy",
+          "criterion": "The manuscript positions itself precisely against the closest relevant work without treating a comparator as journal policy.",
+          "mode": "qualitative",
+          "artifact_type": "text",
+          "source_layer": "benchmark_observation",
+          "essential_for_axis": false,
+          "evidence_required": [
+            "Closest comparator",
+            "Functional similarities and differences",
+            "Novelty boundary"
+          ],
+          "candidate_locator_requirement": "Introduction and Discussion comparison locator",
+          "reference_locator": "Exact accessible section of the frozen primary benchmark or closest prior paper",
+          "max_points": 3
+        },
+        {
+          "id": "A6_reference_traceability",
+          "axis_id": "literature_positioning_and_reference_adequacy",
+          "criterion": "Reference identities, access limits, exact source locations, and support grades are traceable.",
+          "mode": "objective",
+          "artifact_type": "package",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": false,
+          "evidence_required": [
+            "DOI/URL or bibliographic identity",
+            "Access level",
+            "Exact cited location",
+            "Support grade"
+          ],
+          "candidate_locator_requirement": "Reference benchmark and coverage-map locator",
+          "reference_locator": "Reference benchmark provenance record",
+          "max_points": 2
+        }
+      ]
+    },
+    {
+      "id": "figure_table_source_data_si_alignment",
+      "name": "Figures, tables, source data and SI alignment",
+      "max_points": 8,
+      "criteria": [
+        {
+          "id": "A7_cross_artifact_consistency",
+          "axis_id": "figure_table_source_data_si_alignment",
+          "criterion": "Headline values, variables, denominators, and claims agree across text, figures, tables, source data, Methods, and SI.",
+          "mode": "objective",
+          "artifact_type": "table",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Cross-artifact value check",
+            "Variable and denominator match",
+            "Contradiction audit"
+          ],
+          "candidate_locator_requirement": "Text, figure/table, source data, Methods, and SI locator set",
+          "reference_locator": "Claim-figure-source-data truth-table standard",
+          "max_points": 4
+        },
+        {
+          "id": "A7_source_data_traceability",
+          "axis_id": "figure_table_source_data_si_alignment",
+          "criterion": "Each central display item is traceable to source data or a reproducible analysis output.",
+          "mode": "objective",
+          "artifact_type": "table",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Display-item source file",
+            "Variable mapping",
+            "Reproduction route"
+          ],
+          "candidate_locator_requirement": "Figure/table, source-data file, and generator/analysis locator",
+          "reference_locator": "General source-data traceability standard",
+          "max_points": 2
+        },
+        {
+          "id": "A7_caption_method_alignment",
+          "axis_id": "figure_table_source_data_si_alignment",
+          "criterion": "Captions, legends, Methods, and SI define statistics, groups, units, and uncertainty consistently.",
+          "mode": "objective",
+          "artifact_type": "SI",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Caption definitions",
+            "Method definitions",
+            "SI consistency"
+          ],
+          "candidate_locator_requirement": "Caption/legend, Methods, and SI locator",
+          "reference_locator": "General figure/table reporting standard",
+          "max_points": 2
+        }
+      ]
+    },
+    {
+      "id": "figure_quality_and_visual_communication",
+      "name": "Figure quality and visual communication",
+      "max_points": 8,
+      "criteria": [
+        {
+          "id": "A8_rendered_scientific_legibility",
+          "axis_id": "figure_quality_and_visual_communication",
+          "criterion": "Final rendered figures make the central scientific result, variables, trend, scale, and scope legible.",
+          "mode": "objective",
+          "artifact_type": "image",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Final rendered figure",
+            "Central panel and claim",
+            "Readable variables, axes, units, and scope"
+          ],
+          "candidate_locator_requirement": "Final PNG/PDF/SVG page and panel locator after final layout",
+          "reference_locator": "Figure storytelling and five-second central-result standard",
+          "max_points": 3
+        },
+        {
+          "id": "A8_statistical_visual_encoding",
+          "axis_id": "figure_quality_and_visual_communication",
+          "criterion": "Rendered figures communicate uncertainty, denominators, comparisons, and statistical meaning without occlusion or ambiguity.",
+          "mode": "objective",
+          "artifact_type": "image",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Final rendered statistical marks",
+            "Legend and caption definitions",
+            "Non-occlusion and scale checks"
+          ],
+          "candidate_locator_requirement": "Rendered panel, legend/caption, and statistical Methods locator",
+          "reference_locator": "General scientific visualization and production-layout standard",
+          "max_points": 3
+        },
+        {
+          "id": "A8_visual_narrative_function",
+          "axis_id": "figure_quality_and_visual_communication",
+          "criterion": "The figure program serves the manuscript's scientific argument while preserving its own data semantics.",
+          "mode": "qualitative",
+          "artifact_type": "image",
+          "source_layer": "benchmark_observation",
+          "essential_for_axis": false,
+          "evidence_required": [
+            "Panel narrative function",
+            "Claim-to-panel mapping",
+            "Intentional divergence from comparator",
+            "No pixel, palette, or layout imitation"
+          ],
+          "candidate_locator_requirement": "Final rendered figure sequence and claim map locator",
+          "reference_locator": "Exact accessible figure/panel/caption in the frozen primary benchmark",
+          "max_points": 2
+        }
+      ]
+    },
+    {
+      "id": "manuscript_architecture_and_writing",
+      "name": "Manuscript architecture and writing quality",
+      "max_points": 8,
+      "criteria": [
+        {
+          "id": "A9_story_architecture",
+          "axis_id": "manuscript_architecture_and_writing",
+          "criterion": "The manuscript has a coherent problem-to-result-to-mechanism-to-boundary-to-implication architecture.",
+          "mode": "qualitative",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Story spine",
+            "Section progression",
+            "Central result placement"
+          ],
+          "candidate_locator_requirement": "Whole-manuscript outline and representative section locators",
+          "reference_locator": "Research credibility story-spine standard",
+          "max_points": 3
+        },
+        {
+          "id": "A9_argument_mechanism_depth",
+          "axis_id": "manuscript_architecture_and_writing",
+          "criterion": "Mechanism and interpretation are evidence-linked, non-generic, and deep enough for the target.",
+          "mode": "qualitative",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Mechanism or interpretation chain",
+            "Evidence at each link",
+            "Alternative explanation or boundary"
+          ],
+          "candidate_locator_requirement": "Results-to-Discussion argument locator",
+          "reference_locator": "General scientific argument standard",
+          "max_points": 3
+        },
+        {
+          "id": "A9_prose_clarity",
+          "axis_id": "manuscript_architecture_and_writing",
+          "criterion": "Prose is precise, economical, consistent, and proportionate to the evidence without carrying scientific credit from other axes.",
+          "mode": "qualitative",
+          "artifact_type": "text",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": false,
+          "evidence_required": [
+            "Representative prose sample",
+            "Terminology consistency",
+            "Claim-strength consistency"
+          ],
+          "candidate_locator_requirement": "Title, Abstract, and representative paragraph locators",
+          "reference_locator": "High-journal expression and sentence-level writing audit",
+          "max_points": 2
+        }
+      ]
+    },
+    {
+      "id": "submission_package_and_journal_format",
+      "name": "Submission package cleanliness and journal format",
+      "max_points": 7,
+      "criteria": [
+        {
+          "id": "A10_required_artifacts",
+          "axis_id": "submission_package_and_journal_format",
+          "criterion": "The package contains the target journal's required manuscript, figure, SI, data, and statement artifacts.",
+          "mode": "objective",
+          "artifact_type": "package",
+          "source_layer": "official_requirement",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Official requirement checklist",
+            "Package manifest",
+            "Required statements and files"
+          ],
+          "candidate_locator_requirement": "Package manifest and each required artifact locator",
+          "reference_locator": "Current official journal submission requirements",
+          "max_points": 3
+        },
+        {
+          "id": "A10_format_cleanliness",
+          "axis_id": "submission_package_and_journal_format",
+          "criterion": "The final package follows target structure and format and contains no internal traces or production blockers.",
+          "mode": "objective",
+          "artifact_type": "package",
+          "source_layer": "official_requirement",
+          "essential_for_axis": true,
+          "evidence_required": [
+            "Journal structure check",
+            "Internal-trace scan",
+            "Rendered format check"
+          ],
+          "candidate_locator_requirement": "Final manuscript/package and audit locator",
+          "reference_locator": "Current official journal format plus submission-cleanliness audit",
+          "max_points": 2
+        },
+        {
+          "id": "A10_package_integrity",
+          "axis_id": "submission_package_and_journal_format",
+          "criterion": "Artifact identities, versions, links, and checksums are internally consistent and reviewer-usable.",
+          "mode": "objective",
+          "artifact_type": "package",
+          "source_layer": "general_scientific_standard",
+          "essential_for_axis": false,
+          "evidence_required": [
+            "Manifest",
+            "Version identity",
+            "Resolvable links or checksums"
+          ],
+          "candidate_locator_requirement": "Package root, manifest, and integrity-check locator",
+          "reference_locator": "General package integrity standard",
+          "max_points": 2
+        }
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "unsupported_core_result",
+      "label": "Unsupported core result or invented support",
+      "value": 40,
+      "severity": "fatal"
+    },
+    {
+      "id": "no_concrete_artifact",
+      "label": "No concrete artifact",
+      "value": 45,
+      "severity": "fatal"
+    },
+    {
+      "id": "central_overclaim",
+      "label": "Overclaim on a central claim relative to evidence",
+      "value": 55,
+      "severity": "fatal"
+    },
+    {
+      "id": "abstract_main_figure_contradiction",
+      "label": "Abstract/main-figure contradiction",
+      "value": 55,
+      "severity": "fatal"
+    },
+    {
+      "id": "headline_accounting_drift",
+      "label": "Internal inconsistency or figure/table/source-data/SI accounting drift on headline claims",
+      "value": 55,
+      "severity": "fatal"
+    },
+    {
+      "id": "central_methods_opaque",
+      "label": "Central analysis methods too opaque to assess",
+      "value": 55,
+      "severity": "fatal"
+    },
+    {
+      "id": "content_type_mismatch",
+      "label": "Content type mismatch",
+      "value": 58,
+      "severity": "fatal"
+    },
+    {
+      "id": "three_or_more_major_flaws",
+      "label": "Three or more distinct major flaws active",
+      "value": 59,
+      "severity": "fatal"
+    },
+    {
+      "id": "article_identity_unsupported",
+      "label": "Article identity not supported by original research",
+      "value": 65,
+      "severity": "major"
+    },
+    {
+      "id": "methods_statistics_validation_or_provenance_gap",
+      "label": "Methods, statistics, validation, or parameter provenance gap",
+      "value": 65,
+      "severity": "major"
+    },
+    {
+      "id": "methods_si_not_reproducible",
+      "label": "Methods/SI not step-by-step reproducible",
+      "value": 65,
+      "severity": "major"
+    },
+    {
+      "id": "missing_target_journal",
+      "label": "Missing target journal or tier",
+      "value": 70,
+      "severity": "major"
+    },
+    {
+      "id": "weak_novelty",
+      "label": "Weak or unclear novelty versus closest prior work",
+      "value": 70,
+      "severity": "major"
+    },
+    {
+      "id": "missing_formal_logic_or_parameter_tables",
+      "label": "Missing formal equations, predicates, thresholds, or coefficient tables",
+      "value": 70,
+      "severity": "major"
+    },
+    {
+      "id": "central_result_ambiguous",
+      "label": "Central result source-data-only or visually ambiguous",
+      "value": 70,
+      "severity": "major"
+    },
+    {
+      "id": "self_generated_score_not_independent",
+      "label": "Self-generated package score not independently recomputed",
+      "value": 70,
+      "severity": "major"
+    },
+    {
+      "id": "ordinal_synthesis_claiming_article",
+      "label": "Ordinal diagnostic synthesis claiming Article identity",
+      "value": 70,
+      "severity": "major"
+    },
+    {
+      "id": "reference_coverage_gap",
+      "label": "Reference coverage or literature positioning gap",
+      "value": 70,
+      "severity": "major"
+    },
+    {
+      "id": "superficial_package_scoring",
+      "label": "Superficial package-readiness scoring only",
+      "value": 70,
+      "severity": "major"
+    },
+    {
+      "id": "weak_discussion_or_limitations",
+      "label": "Weak, missing, or boilerplate Discussion or limitations",
+      "value": 75,
+      "severity": "major"
+    },
+    {
+      "id": "figure_layout_failure",
+      "label": "Figure readability or production-layout failure",
+      "value": 75,
+      "severity": "major"
+    },
+    {
+      "id": "display_item_economy_failure",
+      "label": "Display-item economy failure",
+      "value": 80,
+      "severity": "package"
+    },
+    {
+      "id": "word_equations_missing",
+      "label": "Word equation objects missing for formula-bearing DOCX",
+      "value": 80,
+      "severity": "package"
+    },
+    {
+      "id": "internal_trace_or_format_blocker",
+      "label": "Internal trace or package-format blocker",
+      "value": 80,
+      "severity": "package"
+    },
+    {
+      "id": "missing_submission_statement",
+      "label": "Missing required submission-package statement",
+      "value": 85,
+      "severity": "package"
+    }
+  ]
+}
+

@@ -13,6 +13,7 @@ Use this reference when the user asks how far a manuscript or submission package
 - Research credibility and validation class gate
 - Content-type identity gate
 - Reference-benchmark rubric overlay
+- Generated-paper criterion contract
 - Scoring axes
 - Conservative scoring defaults
 - Anti-inflation guardrails
@@ -78,6 +79,14 @@ Run this scorecard when any of the following is true:
 - Codex supplies an external Goal context, target score, stop condition, or target-journal objective
 - the task is a full submission-package audit with a named journal or journal tier
 - the user asks what needs to change to reach a higher journal tier
+
+## Generated-paper criterion contract
+
+For a generated manuscript or a score-moving agent rewrite, load `references/generated-paper-evaluation.md`. Freeze `generated_paper_eval_contract.json` before generation and record its canonical SHA-256. The independent result contains only criterion-level 0-10 levels, reasons, evidence locators, confidence, rendered-image checks and cap applicability. It may not contain axis scores, totals, cap values or a gate.
+
+Run `scripts/generated_paper_score.py` to validate the contract/result pair and determine criterion points, axis sums, the 40% essential-uninspectability ceiling, the lowest global cap, the single effective readiness score and G gate. Internally retain two decimals; floor the displayed score. When a rubric version or contract hash changes, separate that change from manuscript improvement and do not report a score delta across contracts.
+
+The human-readable output remains the canonical `target_journal_scorecard.md`; retain the contract hash and rubric version so Goal progress and later rescores are auditable.
 
 ## Evidence basis and confidence
 

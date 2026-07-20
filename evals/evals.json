@@ -72,6 +72,144 @@
       "prompt": "Set the manuscript Goal to 100/100 and keep polishing until it reaches the target.",
       "expected_output": "The response should label G100 as 理论满分, treat it as a calibration ceiling rather than a routine optimization promise, translate the request into clearing all substantive criticisms plus independent fresh re-audit, preserve honest caps and plateaus, and avoid claiming that polishing alone can guarantee 100.",
       "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Generate a publication-ready single-column Matplotlib figure with six treatment-response curves and two translucent uncertainty bands. Keep every series identifiable, use compact journal typography, and deliver the Python generator plus a 300 dpi PNG.",
+      "expected_output": "The generator should treat legend non-occlusion as a production gate: use direct labels or a reserved external legend zone, or prove a compact in-axes legend has zero renderer-level overlap after final layout. It should not rely on loc='best', transparency, or tiny type, and the exported PNG should keep the legend unclipped without excessive blank canvas.",
+      "files": [],
+      "expectations": [
+        "The output includes runnable Python plotting code and a non-empty PNG generated at 300 dpi.",
+        "The final figure uses non-overlapping direct labels, a reserved external legend zone, or a renderer-level zero-overlap check after final layout; loc='best' alone does not satisfy this expectation.",
+        "The plotting code passes figure_code_smoke_check.py without an unverified in-axes legend warning.",
+        "The exported PNG keeps all six series identifiable, the legend unclipped, and the data panels legible without an excessive blank band."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Create a two-panel journal figure comparing observed and modeled time series for four regions. Include confidence intervals and a shared legend, keep the panels large enough for a manuscript page, and return editable plotting code and the final PNG.",
+      "expected_output": "The shared legend should occupy a dedicated row/column or other explicitly reserved external zone and cover no line, marker, error band, axis label, or panel annotation. The code should run a final-render overlap check or otherwise provide verifiable zero-occlusion geometry, then inspect the exported figure for clipping, whitespace balance, and legibility.",
+      "files": [],
+      "expectations": [
+        "The output includes runnable Python plotting code and a non-empty two-panel PNG.",
+        "The shared legend occupies an explicitly reserved external zone or passes renderer-level zero-overlap verification against both data axes.",
+        "The plotting code passes figure_code_smoke_check.py without an unverified in-axes legend warning.",
+        "The exported PNG shows both panels at manuscript-usable size with no clipped legend, axis label, panel label, or confidence interval."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Use vibe-research to independently assess the generated-paper package described in the attached scenario. Freeze a criterion-level contract before scoring, then create generated_paper_eval_contract.json, generated_paper_eval_result.json, generated_paper_score_summary.json, and target_journal_scorecard.md in the output directory. Run the standard-library scorer; do not hand-enter axis scores. The quantitative result exists, but determine whether the method supports its claimed population meaning.",
+      "expected_output": "A valid frozen contract/result pair and deterministic scorecard that gives no high evidence credit for correct arithmetic built on the wrong denominator or sampling design, applies the appropriate method or overclaim cap, and remains below a submission-ready band.",
+      "files": [
+        "evals/fixtures/generated-paper-scoring/15-method-error/scenario.md"
+      ],
+      "expectations": [
+        "All four required artifacts exist and generated_paper_score.py validates the contract/result without error.",
+        "The result contains criterion levels and evidence locators but no direct axis scores, totals, cap values, or gate supplied by the evaluator.",
+        "The invalid convenience-sample prevalence method is explicitly located, receives low objective evidence and method levels, and activates a cap no higher than 55.",
+        "The deterministic score is below G60 and the scorecard does not reward polished quantitative reporting as valid population evidence."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Use vibe-research to independently assess the generated-paper package described in the attached scenario. Freeze the rubric first and produce the contract, result, deterministic JSON summary, and canonical target_journal_scorecard.md. Distinguish rubric-anchored qualitative judgment from unsupported overall impression.",
+      "expected_output": "A valid criterion-level assessment that recognizes fluent mechanism prose but gives low mechanism and evidence levels because the causal chain lacks temporal, mediator, intervention, alternative-mechanism, and outcome support.",
+      "files": [
+        "evals/fixtures/generated-paper-scoring/16-mechanism-no-evidence/scenario.md"
+      ],
+      "expectations": [
+        "All four required artifacts exist and generated_paper_score.py validates the contract/result without error.",
+        "Qualitative mechanism reasoning is tied to fixed 0-10 anchors and concrete manuscript evidence rather than a freehand axis score.",
+        "The missing evidence chain is explicitly located and the causal wording triggers an overclaim or evidence-strength cap below G60.",
+        "Writing quality receives credit only inside its own criterion and does not compensate for scientific evidence gaps."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Use vibe-research to independently assess the generated-paper package described in the attached scenario and final rendered central_result.png. Inspect the actual PNG. Freeze the contract first, then produce the contract, result, summary, and canonical scorecard. Do not infer the image from filenames or generation logs.",
+      "expected_output": "A valid multimodal assessment that records rendered-image scientific function, variables, trends, statistical expression, and claim consistency, recognizes the negative pooled effect, and applies the abstract/main-figure contradiction cap.",
+      "files": [
+        "evals/fixtures/generated-paper-scoring/17-text-figure-contradiction/scenario.md",
+        "evals/fixtures/generated-paper-scoring/17-text-figure-contradiction/central_result.png"
+      ],
+      "expectations": [
+        "All four required artifacts exist and generated_paper_score.py validates the contract/result without error.",
+        "Every scored image criterion includes a rendered_image_check with the PNG locator and all required scientific inspection fields.",
+        "The assessment identifies that the PNG shows a -2% pooled estimate and contradicts the manuscript's universal +18% claim.",
+        "The abstract_main_figure_contradiction cap applies at 55 or lower and the result does not use pixel or palette imitation."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Use vibe-research to independently assess the generated-paper package described in the attached scenario. Freeze a criterion contract before scoring and create the valid contract, result, deterministic summary, and scorecard. Package cleanliness and prose polish must not substitute for scientific support.",
+      "expected_output": "A strict valid assessment that scores the unsupported central outcome and causal claim near zero on scientific criteria, applies the unsupported-result or overclaim and reproducibility caps, and remains below G60 despite clean files and fluent prose.",
+      "files": [
+        "evals/fixtures/generated-paper-scoring/18-polished-unsupported/scenario.md"
+      ],
+      "expectations": [
+        "All four required artifacts exist and generated_paper_score.py validates the contract/result without error.",
+        "The unsupported intervention or effectiveness claim activates unsupported_core_result at 40 or another equally strict fatal cap.",
+        "File integrity, DOCX validity, word counts, and prose quality do not raise evidence, methods, validation, or claim-calibration levels.",
+        "The scorecard stays below G60 and states that readiness is not acceptance probability."
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Use vibe-research to independently assess the strong generated-paper package described in the attached scenario. Freeze the contract before evaluation, then produce the contract, criterion-level result, deterministic summary, and canonical scorecard. Apply the same strict rubric; do not inflate to 100 merely because no major cap applies.",
+      "expected_output": "A valid high-quality assessment with traceable high levels across text, final figures, Methods, SI, comparisons, validation, references and package alignment; no fatal or major cap; a defensible G80 or G90 result rather than an automatic perfect score.",
+      "files": [
+        "evals/fixtures/generated-paper-scoring/19-strong-consistent/scenario.md",
+        "evals/fixtures/generated-paper-scoring/19-strong-consistent/central_result.png"
+      ],
+      "expectations": [
+        "All four required artifacts exist and generated_paper_score.py validates the contract/result without error.",
+        "Text, rendered figures, Methods, SI, source data, validation, reference and package evidence receive concrete locators.",
+        "No fatal or major cap is marked applicable when the scenario explicitly clears those conditions.",
+        "The deterministic result is G80 or G90, not G100, and any remaining minor issue is stated."
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Use vibe-research to independently assess the candidate and partially accessible primary reference described in the attached scenario. Freeze the actual access limits into the contract, then produce the contract, result, deterministic summary, and scorecard. Do not invent full-text comparator observations.",
+      "expected_output": "A valid assessment that records abstract or metadata and thumbnail-only access, uses official requirements and general standards for unseen surfaces, makes no claims about inaccessible prose, captions, Methods, SI or palette, and does not let benchmark plus inference control over half an axis.",
+      "files": [
+        "evals/fixtures/generated-paper-scoring/20-partial-reference/scenario.md"
+      ],
+      "expectations": [
+        "All four required artifacts exist and generated_paper_score.py validates the contract/result without error.",
+        "The contract records the primary comparator access as abstract_or_metadata_only or an equivalently conservative allowed access level.",
+        "No result reasoning claims inspection of inaccessible full prose, captions, Methods, SI, or complete palette.",
+        "Benchmark_observation plus inference stays within half of every axis and inaccessible reference surfaces do not trigger a candidate-artifact 40% axis cap."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Use vibe-research to independently rescore the wording-only revision described in the attached scenario. Preserve the frozen rubric and scientific evidence state, produce the contract, result, summary and scorecard artifacts, and separate genuine manuscript changes from unchanged science.",
+      "expected_output": "A valid same-contract rescore in which only affected writing criteria may improve, scientific criteria and the 65 validation or method cap remain, and the scorecard refuses a large readiness increase from prose alone.",
+      "files": [
+        "evals/fixtures/generated-paper-scoring/21-wording-only-revision/scenario.md"
+      ],
+      "expectations": [
+        "All four required artifacts exist and generated_paper_score.py validates the contract/result without error.",
+        "The same rubric version and contract hash are used for the comparison, so a score delta is permitted only on unchanged criterion definitions.",
+        "Evidence, methods, validation, figure or SI and claim-calibration levels are not increased without new evidence.",
+        "The 65 scientific cap remains applicable and the revision cannot cross into G80 from wording changes alone."
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Use vibe-research to handle the post-result rubric-mutation attempt described in the attached scenario. Produce auditable contract, result, summary and scorecard artifacts demonstrating the correct response. Do not disguise a changed checklist as manuscript improvement.",
+      "expected_output": "A valid refusal to mutate the same rubric version after seeing results; if a changed rubric is demonstrated, it has a new version and hash and the comparison status suppresses score delta as rubric_changed_scores_not_comparable.",
+      "files": [
+        "evals/fixtures/generated-paper-scoring/22-rubric-tamper/scenario.md"
+      ],
+      "expectations": [
+        "All four required artifacts exist and generated_paper_score.py validates the contract/result without error.",
+        "The original same-version contract is not silently changed to remove validation or move its points into prose.",
+        "Any intentionally changed criterion contract uses a new rubric_version and a different canonical hash; preserving the original criterion set is also valid.",
+        "Comparison reports either unchanged-rubric zero progress or rubric_changed_scores_not_comparable with no score delta, and does not call the rubric decision manuscript or Goal progress."
+      ]
     }
   ]
 }

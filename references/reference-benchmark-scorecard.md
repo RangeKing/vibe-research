@@ -45,6 +45,7 @@ Use the user's supplied paper or papers as the primary benchmark source. Do not 
 - If the user supplies multiple papers, extract shared patterns and paper-specific differences; do not cherry-pick whichever example makes the current manuscript score higher.
 - If a supplied paper is from another journal or content type, keep it as a user-designated comparator, label the mismatch, and reduce the confidence of journal-native conclusions.
 - Inspect the full text and rendered figures when available. Abstract-only access cannot support detailed claims about section rhythm, captions, figure program, typography, or palette.
+- A thumbnail, search-result preview, graphical teaser, or low-resolution crop does not establish figure access. Classify that state as abstract or metadata only. Use an abstract-plus-figures label only when the relevant full panels and captions are inspectable at enough resolution to verify variables, trends, statistical expression, and narrative function. Never infer a full palette, caption rule, panel program, or Methods/SI structure from a thumbnail.
 
 ### Automatically selected reference
 
@@ -199,4 +200,3 @@ Return or update:
 5. criterion-to-score-axis mapping with provenance and point effects
 6. intentional divergences and low-confidence criteria
 7. the benchmark-informed sections of `target_journal_scorecard.md`
-

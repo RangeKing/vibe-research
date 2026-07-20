@@ -102,6 +102,79 @@ def bottom_margin(context: str) -> float | None:
     return float(matches[-1])
 
 
+def has_data_plot_calls(text: str) -> bool:
+    return bool(
+        re.search(
+            r"\.(?:plot|step|stackplot|errorbar|scatter|fill_between|bar|barh|stem|eventplot|lineplot)\s*\(",
+            text,
+        )
+    )
+
+
+def has_runtime_legend_audit(text: str) -> bool:
+    return bool(re.search(r"assert_no_legend_data_overlap\s*\(", text))
+
+
+def last_subplot_margin(text: str, name: str) -> float | None:
+    matches = re.findall(
+        rf"subplots_adjust\s*\([^)]*\b{name}\s*=\s*([0-9.]+)",
+        text,
+        flags=re.DOTALL,
+    )
+    return float(matches[-1]) if matches else None
+
+
+def is_figure_legend_call(text: str, index: int) -> bool:
+    receiver = text[max(0, index - 32):index]
+    return bool(re.search(r"\b(?:fig|figure)\s*$", receiver))
+
+
+def has_reserved_external_legend_zone(text: str, block: str, index: int) -> bool:
+    normalized = re.sub(r"\s+", "", block)
+    if re.search(r"loc=['\"]outside(?:\s|[a-z])", block):
+        return bool(
+            re.search(
+                r"constrained_layout\s*=\s*True|layout\s*=\s*['\"]constrained['\"]",
+                text,
+            )
+        )
+
+    anchor = re.search(
+        r"bbox_to_anchor=\((-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)",
+        normalized,
+    )
+    if not anchor:
+        return False
+    x, y = (float(anchor.group(1)), float(anchor.group(2)))
+    anchor_is_outside = x <= -0.02 or x >= 1.02 or y <= -0.02 or y >= 1.02
+    layout_reserves_space = bool(
+        re.search(
+            r"constrained_layout\s*=\s*True|layout\s*=\s*['\"]constrained['\"]|"
+            r"subplots_adjust\s*\(|GridSpec\s*\(|add_axes\s*\(",
+            text,
+        )
+    )
+    if anchor_is_outside and layout_reserves_space:
+        return True
+
+    # A figure-level legend can also live safely inside a deliberately reserved
+    # outer margin even though its anchor remains within 0..1 figure coordinates.
+    if not is_figure_legend_call(text, index):
+        return False
+    loc_match = re.search(r"loc=['\"]([^'\"]+)['\"]", normalized)
+    loc = loc_match.group(1) if loc_match else ""
+    left = last_subplot_margin(text, "left")
+    right = last_subplot_margin(text, "right")
+    bottom = last_subplot_margin(text, "bottom")
+    top = last_subplot_margin(text, "top")
+    return bool(
+        ("lower" in loc and bottom is not None and bottom >= 0.12 and y <= bottom - 0.03)
+        or ("upper" in loc and top is not None and top <= 0.88 and y >= top + 0.03)
+        or ("left" in loc and left is not None and left >= 0.12 and x <= left - 0.03)
+        or ("right" in loc and right is not None and right <= 0.88 and x >= right + 0.03)
+    )
+
+
 def check_file(
     path: Path,
     *,
@@ -110,6 +183,7 @@ def check_file(
     caption_min_chars: int,
     allow_embedded_title: bool,
     allow_caption_footer: bool,
+    allow_unverified_inaxes_legend: bool,
 ) -> list[str]:
     text = path.read_text(encoding="utf-8")
     warnings: list[str] = []
@@ -187,6 +261,19 @@ def check_file(
                     "reserve a footer row or increase bottom margin so notes cannot collide with x tick labels"
                 )
 
+    if has_data_plot_calls(text) and not allow_unverified_inaxes_legend:
+        runtime_audit = has_runtime_legend_audit(text)
+        for index, block in call_blocks(text, ".legend"):
+            if runtime_audit or has_reserved_external_legend_zone(text, block, index):
+                continue
+            normalized = re.sub(r"\s+", "", block)
+            placement = "loc='best'" if ("loc='best'" in normalized or 'loc="best"' in normalized) else "in-axes"
+            warnings.append(
+                f"{path}:{line_number(text, index)}: unverified {placement} legend may cover curves, points, "
+                "bars, or uncertainty bands; reserve an external legend zone or call "
+                "assert_no_legend_data_overlap after the final canvas draw. loc='best' alone is not proof"
+            )
+
     return warnings
 
 
@@ -218,6 +305,11 @@ def main() -> int:
         action="store_true",
         help="allow long footer prose when an explicit target format requires it; collision checks still apply",
     )
+    parser.add_argument(
+        "--allow-unverified-inaxes-legend",
+        action="store_true",
+        help="allow an in-axes legend without renderer-level overlap verification for an explicit exception",
+    )
     args = parser.parse_args()
 
     warnings: list[str] = []
@@ -236,6 +328,7 @@ def main() -> int:
                 caption_min_chars=args.caption_min_chars,
                 allow_embedded_title=args.allow_embedded_title,
                 allow_caption_footer=args.allow_caption_footer,
+                allow_unverified_inaxes_legend=args.allow_unverified_inaxes_legend,
             )
         )
 

@@ -82,6 +82,8 @@ Vibe Research 是一个面向 Codex、Claude Code 和 OpenClaw 的跨平台 mana
 
 分数驱动的工作使用 [references/target-journal-scorecard.md](./references/target-journal-scorecard.md) 和 [templates/target_journal_scorecard.md](./templates/target_journal_scorecard.md)。这个分数是结构化 readiness / gap 诊断，不是录用概率预测。评分刻度刻意从严：0-59 表示不可投稿，60 仅是勉强可投，80-89 表示大概率送审但会收到大量实质性意见，90+ 应当罕见，100 基本只保留给审稿人挑不出实质性问题的稿件。
 
+生成论文不再凭整体印象填写十个轴分数。先冻结 [generated_paper_eval_contract.json](./templates/generated_paper_eval_contract.json)，再由独立评审填写 [generated_paper_eval_result.json](./templates/generated_paper_eval_result.json)，最后运行 [generated_paper_score.py](./scripts/generated_paper_score.py)。脚本会确定性校验证据定位、最终渲染图核查、权重、契约哈希、不可检查上限和全局 caps，并将唯一 readiness score 写入 `target_journal_scorecard.md`。详细规则见 [generated-paper-evaluation.md](./references/generated-paper-evaluation.md)。
+
 ## Harness 工作方式
 
 默认情况下，coordinator 会按照以下生命周期工作：

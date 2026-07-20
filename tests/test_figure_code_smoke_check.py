@@ -90,6 +90,75 @@ fig.text(
 
         self.assertEqual(result.returncode, 0, result.stdout)
 
+    def test_flags_default_or_best_inaxes_legend_for_line_plot(self) -> None:
+        for legend_call in ("ax.legend()", "ax.legend(loc='best')"):
+            with self.subTest(legend_call=legend_call):
+                result = self.run_checker(
+                    f"""
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots()
+ax.plot([0, 1, 2], [0.4, 0.8, 0.5], label="Observed")
+{legend_call}
+"""
+                )
+
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("legend may cover curves", result.stdout)
+                self.assertIn("loc='best' alone is not proof", result.stdout)
+
+    def test_accepts_reserved_external_legend_zone(self) -> None:
+        result = self.run_checker(
+            """
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(layout="constrained")
+ax.plot([0, 1, 2], [0.4, 0.8, 0.5], label="Observed")
+ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0))
+"""
+        )
+
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_accepts_figure_legend_in_reserved_bottom_margin(self) -> None:
+        result = self.run_checker(
+            """
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots()
+fig.subplots_adjust(bottom=0.225)
+ax.plot([0, 1, 2], [0.4, 0.8, 0.5], label="Observed")
+fig.legend(loc="lower center", bbox_to_anchor=(0.5, 0.035))
+"""
+        )
+
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_accepts_renderer_verified_inaxes_legend(self) -> None:
+        result = self.run_checker(
+            """
+import matplotlib.pyplot as plt
+from figure_legend_overlap_check import assert_no_legend_data_overlap
+fig, ax = plt.subplots()
+ax.plot([0, 1, 2], [0.4, 0.8, 0.5], label="Observed")
+ax.legend(loc="upper left")
+fig.canvas.draw()
+assert_no_legend_data_overlap(fig)
+"""
+        )
+
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_explicit_exception_can_allow_unverified_inaxes_legend(self) -> None:
+        result = self.run_checker(
+            """
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots()
+ax.plot([0, 1, 2], [0.4, 0.8, 0.5], label="Observed")
+ax.legend(loc="upper left")
+""",
+            "--allow-unverified-inaxes-legend",
+        )
+
+        self.assertEqual(result.returncode, 0, result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

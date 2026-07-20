@@ -23,6 +23,20 @@
 - Current evidence inspected: 5-10 bullets max; link or name detailed audits instead of pasting a work log
 - Meaningful change since prior score:
 
+## Generated-paper evaluation provenance
+- Applies: Yes / No
+- Rubric version:
+- Contract timing: pre_generation / post_hoc_existing_manuscript
+- Contract SHA-256:
+- Result artifact: generated_paper_eval_result.json
+- Deterministic summary artifact: generated_paper_score_summary.json
+- Independent evaluation context confirmed: Yes / No
+- Generation logs and self-scores treated only as evidence leads: Yes / No
+- Direct axis-level scoring absent: Yes / No
+- Display score floored rather than rounded: Yes / No
+- Prior contract SHA-256:
+- Comparison status: same_rubric_comparable / rubric_changed_scores_not_comparable / not applicable
+
 ## Content-type identity gate
 - Claimed content type: Article / Analysis / Review / Perspective / Resource / Other
 - Content type actually supported by inspected evidence:

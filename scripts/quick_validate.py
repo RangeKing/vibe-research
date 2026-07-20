@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
@@ -15,6 +17,7 @@ EXPECTED_FILES = [
     "system/guardrails.md",
     "references/high-journal-expression.md",
     "references/goal-progress-scoring.md",
+    "references/generated-paper-evaluation.md",
     "references/reference-adequacy-audit.md",
     "references/reference-benchmark-scorecard.md",
     "references/target-journal-scorecard.md",
@@ -27,6 +30,8 @@ EXPECTED_FILES = [
     "templates/goal_progress_ledger.md",
     "templates/target_reference_benchmark.md",
     "templates/target_journal_scorecard.md",
+    "templates/generated_paper_eval_contract.json",
+    "templates/generated_paper_eval_result.json",
     "templates/claim_boundary_card.md",
     "templates/credibility_validation_ladder.md",
     "templates/story_spine.md",
@@ -50,9 +55,14 @@ EXPECTED_FILES = [
     "scripts/docx_equation_smoke_check.py",
     "scripts/figure_whitespace_smoke_check.py",
     "scripts/figure_code_smoke_check.py",
+    "scripts/figure_legend_overlap_check.py",
     "scripts/figure_scale_smoke_check.py",
     "scripts/goal_progress_check.py",
     "scripts/high_impact_submission_gate.py",
+    "scripts/generated_paper_score.py",
+    "scripts/run_generated_paper_skill_evals.py",
+    "scripts/grade_generated_paper_evals.py",
+    "scripts/stage_generated_paper_review.py",
 ]
 
 
@@ -147,6 +157,89 @@ def validate_skill_md(root: Path) -> None:
         fail("SKILL.md `description` must start with `Use when ` per skill-creator guidance")
     if len(description) > 500:
         fail("SKILL.md `description` should stay at or below 500 characters")
+    if len(load_text(root / "SKILL.md").splitlines()) >= 500:
+        fail("SKILL.md must stay below 500 lines; move detail into load-on-demand references")
+
+
+def validate_generated_paper_evaluation_surface(root: Path) -> None:
+    """Exercise the frozen criterion contract and deterministic scorer in memory."""
+
+    required_terms = {
+        "SKILL.md": [
+            "references/generated-paper-evaluation.md",
+            "generated_paper_eval_contract.json",
+            "generated_paper_eval_result.json",
+            "scripts/generated_paper_score.py",
+            "fixed criterion levels 0-10",
+            "Floor the displayed score",
+        ],
+        "roles/assess.md": [
+            "independent context",
+            "generated_paper_eval_result.json",
+            "direct axis scores",
+            "final rendered artifact",
+        ],
+        "roles/draft.md": [
+            "freeze `generated_paper_eval_contract.json` before drafting",
+            "independent context",
+        ],
+        "references/generated-paper-evaluation.md": [
+            "Purpose and invariants",
+            "Freeze the contract",
+            "Fixed criterion levels",
+            "Independent result",
+            "Deterministic aggregation",
+            "Rendered-image inspection",
+            "rubric_changed_scores_not_comparable",
+            "A thumbnail, graphical preview, search-result image, or low-resolution crop is not inspectable figure access",
+        ],
+        "templates/target_journal_scorecard.md": [
+            "Generated-paper evaluation provenance",
+            "Contract SHA-256",
+            "Direct axis-level scoring absent",
+        ],
+        "templates/goal_progress_ledger.md": [
+            "Generated-paper contract SHA-256",
+            "score delta suppressed as rubric-changed",
+        ],
+    }
+    for rel, terms in required_terms.items():
+        text = load_text(root / rel)
+        missing = [term for term in terms if term not in text]
+        if missing:
+            fail(f"{rel} is missing generated-paper evaluation terms: {', '.join(missing)}")
+
+    module_path = root / "scripts/generated_paper_score.py"
+    spec = importlib.util.spec_from_file_location("_vibe_generated_paper_score", module_path)
+    if spec is None or spec.loader is None:
+        fail(f"cannot load generated-paper scorer: {module_path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    contract = json.loads(load_text(root / "templates/generated_paper_eval_contract.json"))
+    result = json.loads(load_text(root / "templates/generated_paper_eval_result.json"))
+    criteria = module.validate_contract(contract)
+    if len(criteria) < 10:
+        fail("generated-paper contract must use criterion-level scoring across all axes")
+    result["contract_sha256"] = module.contract_sha256(contract)
+    summary = module.score_contract_result(contract, result)
+    if summary["axis_sum_internal"] != "0.00" or summary["effective_score_display"] != 0:
+        fail("blank generated-paper result template must deterministically score zero")
+    if summary["gate"] != "G0":
+        fail("blank generated-paper result template must remain below G60")
+
+    eval_data = json.loads(load_text(root / "evals/evals.json"))
+    evals = eval_data.get("evals", [])
+    generated_evals = [item for item in evals if item.get("id") in range(15, 23)]
+    if [item.get("id") for item in generated_evals] != list(range(15, 23)):
+        fail("evals/evals.json must contain generated-paper scoring evals 15 through 22")
+    for item in generated_evals:
+        expectations = item.get("expectations")
+        if not isinstance(expectations, list) or len(expectations) < 4:
+            fail(f"generated-paper eval {item.get('id')} needs at least four formal expectations")
+        for rel in item.get("files", []):
+            if not (root / rel).exists():
+                fail(f"generated-paper eval {item.get('id')} references missing fixture: {rel}")
 
 
 def validate_openai_yaml(root: Path) -> None:
@@ -822,6 +915,9 @@ def validate_figure_layout_surface(root: Path) -> None:
             "embedded global title",
             "caption-like footer",
             "separate figure legend",
+            "legend-data non-occlusion",
+            "loc=\"best\"",
+            "scripts/figure_legend_overlap_check.py",
         ],
         "references/figure-storytelling.md": [
             "Journal-artwork text contract",
@@ -841,6 +937,10 @@ def validate_figure_layout_surface(root: Path) -> None:
             "caption-like footer",
             "graphical abstract",
             "separate caption",
+            "Legend non-occlusion contract",
+            "loc=\"best\"",
+            "legend-data geometry",
+            "scripts/figure_legend_overlap_check.py",
         ],
         "scripts/svg_layout_smoke_check.py": [
             "long unwrapped text",
@@ -862,6 +962,15 @@ def validate_figure_layout_surface(root: Path) -> None:
             "embedded figure title",
             "embedded caption-like footer",
             "allow-embedded-title",
+            "legend may cover curves",
+            "loc='best' alone is not proof",
+            "allow-unverified-inaxes-legend",
+        ],
+        "scripts/figure_legend_overlap_check.py": [
+            "legend-data overlap detected after final layout",
+            "legend_overlap_report",
+            "assert_no_legend_data_overlap",
+            "loc='best' alone is not proof",
         ],
         "scripts/figure_scale_smoke_check.py": [
             "unused_low",
@@ -876,6 +985,8 @@ def validate_figure_layout_surface(root: Path) -> None:
             "embedded global figure title",
             "caption-like footer",
             "separate figure legend",
+            "figure_legend_overlap_check.py",
+            "loc=\"best\"",
         ],
         "roles/draft.md": [
             "content bounding-box balance",
@@ -885,6 +996,8 @@ def validate_figure_layout_surface(root: Path) -> None:
             "global figure title",
             "caption-like footer",
             "separate manuscript legend",
+            "figure_legend_overlap_check.py",
+            "legend occlusion",
         ],
         "references/target-journal-scorecard.md": [
             "large rendered whitespace imbalance",
@@ -1258,6 +1371,7 @@ def main() -> None:
     validate_target_journal_scorecard_surface(root)
     validate_target_journal_scorecard_points(root)
     validate_reference_benchmark_surface(root)
+    validate_generated_paper_evaluation_surface(root)
     validate_goal_progress_scoring_surface(root)
     validate_score_calibration_surface(root)
     validate_editorial_viability_surface(root)
