@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "manuscript": {
+    "id": "EXAMPLE_ONLY",
+    "revision": "example-r1"
+  },
+  "scope": [
+    "claims"
+  ],
+  "sources": [
+    {
+      "id": "candidate",
+      "kind": "candidate",
+      "locator": "example-only manuscript; not supplied",
+      "access": "unavailable",
+      "inspected_surfaces": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "dimension": "claims",
+      "state": "unknown",
+      "severity": "none",
+      "basis": "scientific_standard",
+      "observation": "Example only: the manuscript has not been supplied, so its central claim cannot be assessed.",
+      "evidence": [],
+      "action": "Obtain the manuscript before assessing the central claim.",
+      "acceptance_check": "Inspect the actual claim and its evidence."
+    }
+  ],
+  "decisions": []
+}

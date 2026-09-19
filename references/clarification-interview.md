@@ -1,71 +1,35 @@
-# Clarification Interview
+# Research co-design discussion
 
-Use this gate when missing detail would materially change the scientific meaning, evidence boundary, route, or deliverable. The goal is shared understanding before consequential work, not a long intake questionnaire.
+## Trigger before a design is silently fixed
 
-## Classify the unknown first
+Use discussion when the user is exploring a paper's question, contribution, interpretation, narrative, analysis choice or visual argument. Missing design detail can be worth discussing even when the agent could choose a plausible default. Examples include “这篇文章到底应该讲哪个故事”, “主图放什么”, “怎么画才能说明这个结果” and “先和我聊清楚”. An explicit discussion request remains interactive until its scoped decisions are settled.
 
-Separate unknowns before asking the user:
+Read supplied material and prior decisions first. Separate discoverable facts, author-only evidence, author decisions and reversible presentation preferences. Find available facts yourself. Do not ask the author to restate supplied statistics, a known target, an established plotting language or a recorded decision.
 
-| Unknown type | Default action |
-|---|---|
-| Discoverable fact | Inspect the workspace, supplied artifacts, checkpoint, task packet, journal guidance, or other available source. Do not ask the user to repeat it. |
-| Author-only fact or missing evidence | Ask for the exact artifact, provenance, result, constraint, or commitment needed. Do not invent it. |
-| User decision | Ask the user and wait. Do not silently choose on their behalf. |
-| Low-impact reversible preference | Apply the safest project convention, state the assumption briefly, and continue. |
+## One useful decision per turn
 
-A user decision is material when different answers would change one or more of these:
+Choose the most consequential unsettled decision whose prerequisites are known. Explain what is at stake, offer two or three concrete options when they genuinely differ, recommend one with its scientific/design tradeoff, and ask the user to choose or amend it. If there are no defensible options yet, ask for the one necessary author-only fact without inventing a recommendation.
 
-- the central claim, claim strength, population, denominator, causal boundary, or interpretation
-- the canonical source artifact or which conflicting version governs
-- the target journal, content type, submission strategy, or reviewer-response position
-- the work scope, requested deliverable, modification authority, or definition of done
-- whether the author will add an analysis, experiment, dataset, citation search, or validation step
-- whether a missing parameter or assumption has defensible provenance
+Do not hide five questions inside one numbered item. Avoid “anything else?” or a generic questionnaire when the material supports a specific question. Wait for the answer before dependent final drafting, analysis commitments or plotting. A concise comparison, evidence inventory or explicitly provisional sketch plan can help the user decide; it must not preempt the answer.
 
-## Dependency-ordered interview
+After the answer, update the settled decision and reconsider what remains. Ask the next relevant question only if its answer changes the agreed deliverable. A direct answer is confirmation for that choice. Summarize linked choices before a consequential transition; request additional confirmation only for a genuinely new authorization or unresolved ambiguity.
 
-1. Inspect existing evidence before asking anything. Read the active instruction file, latest artifact, task packet, checkpoint, and user-provided sources that could settle the issue.
-2. Build the unresolved decision tree internally. Ask the highest-impact upstream question first because its answer may eliminate downstream questions.
-3. Ask exactly one question per turn. A list of simultaneous questions hides dependencies and makes partial answers hard to interpret.
-4. Make the question concrete. State the decision being made, give the recommended answer, and explain the consequence in one short block.
-5. Wait for the user's answer. Do not answer a user decision yourself or continue into work whose correctness depends on that answer.
-6. Record the answer in the task packet or checkpoint when the task is multi-stage, high-stakes, or likely to continue across sessions.
-7. Recompute the remaining decision tree after each answer. Do not mechanically ask questions that the new answer made irrelevant.
+## Paper discussion priorities
 
-Use the user's language. A concise Chinese form is:
+Discuss upstream choices first: scientific question and audience; strongest supported contribution; observation versus prediction or mechanism; governing manuscript version and target/content type; evidence/analysis commitments; narrative and display-item roles. These are prompts to choose from, not a mandatory interview sequence.
 
-```text
-需要确认：[one decision-critical question]
-建议：[recommended answer]
-影响：[what changes under the alternatives]
-```
+Example: “现有结果同时支持区域差异和跨区域协调两条线。主问题更希望回答 A：差异由什么约束产生，还是 B：协调能改善多少？我倾向 B，因为你已有直接量化的协调结果；A 可以承担解释部分。你希望哪条作为主线？”
 
-The recommendation reduces user effort, but it is not permission to decide for them.
+## Figure discussion priorities
 
-## Confirmation gate
+Settle the reader's take-home claim before panel layout or palette. Then consider the evidence and comparison basis, denominator/aggregation, uncertainty, inferential role of each panel, and usable size. Discuss an aesthetic choice only when it changes interpretation or the user asks to co-design it.
 
-For one narrow decision, the user's direct answer is enough confirmation. For several linked decisions or a high-impact manuscript/package change, summarize the shared understanding in a compact form before editing:
+Example: “这张主图需要让读者首先看到 A：限制分布在哪里，还是 B：替代方案改变了多少？A 适合地图主导；B 更适合差值或效应图主导。我建议 B，因为它更直接承载你当前的核心结果。你更希望哪个信息先被看到？”
 
-- canonical artifact
-- target and content type
-- scientific claim boundary
-- scope and excluded work
-- deliverable and acceptance condition
-- remaining assumptions or unavailable evidence
+If all inputs are specified, render directly. If the user says “你决定，不用问”, choose defensible reversible options and document assumptions. Never choose a statistical denominator for convenience, invent missing measurements or strengthen a causal claim under that delegation.
 
-Ask the user to confirm that summary before consequential execution. Do not require this ceremony for a tiny, reversible edit.
+## Stop and resume
 
-## What may continue before an answer
+End discussion when the decisions necessary for the current deliverable are settled or deliberately deferred. Do not explore every imaginable branch. If a user changes their mind, update the affected decisions and downstream artifacts; preserve why earlier choices were superseded. Use `templates/research_decisions.md` for multi-turn work, or maintain compact state in chat when file persistence is unavailable.
 
-Continue only work that cannot prejudge the unresolved decision, such as locating files, comparing versions, building an evidence inventory, checking official requirements, or preparing clearly separated options.
-
-Pause canonical manuscript edits, final scoring, claim strengthening, irreversible package changes, or reviewer commitments when they depend on the unanswered decision.
-
-A provisional v0 is appropriate only when the assumption is low-impact and reversible, or when the user explicitly accepts a provisional branch. Label the assumption and never present the branch as the confirmed author position.
-
-## Avoid both failure modes
-
-- **Silent assumption:** the agent chooses a target, source version, claim boundary, parameter, or author commitment and hides the choice inside polished output.
-- **Question dumping:** the agent asks for facts it could inspect, bundles unrelated questions, or delays useful work for preferences that do not affect correctness.
-
-The desired behavior is narrow and adaptive: inspect facts, surface material decisions, ask one recommended question, wait, then continue from the confirmed answer.
+When interaction is impossible, expose the unresolved decision and conditional branches without fabricating user approval. Continue only independent work. A model's persistence capability never overrides a decision that belongs to the author.
