@@ -1,39 +1,9 @@
-# OpenClaw Adapter
+# OpenClaw adapter
 
-Use the root `SKILL.md` as the source of truth. This adapter explains how to apply the same role system when subagent orchestration is available.
+Install the exported `vibe-research` runtime in the skill directory configured by this host. The root `SKILL.md` is the common instruction source. Use the host's explicit skill invocation or a research-specific natural-language request. Route aliases are interpreted by the skill; no additional slash-command registration is provided.
 
-## Recommended orchestration patterns
+Preserve the discussion-versus-execution decision. Open story/figure design should ask the next useful author question; a complete local edit should proceed directly. Do not route every invocation to assessment, require Goal mode or preload all references.
 
-### For early-stage research
+For a known continuing project, recover current artifacts and confirmed decisions. New projects start from the actual request. Use only tools and permissions the host really exposes. See `system/model-adaptation.md` for unavailable browsing, visual inspection, scripts, persistence or isolated review. A host without interactive replies should return the affected author decision and conditional alternatives instead of inventing approval.
 
-- Coordinator + `framing`
-- Optional parallel support from `de-risk`, `claim`, and `journal`
-
-### For manuscript assessment
-
-- Coordinator + `assess`
-- Optional follow-up from `claim` or `journal`
-
-### For submission preparation
-
-- Coordinator + `journal`
-- Follow with `draft` or `polish`
-
-### For revision
-
-- Coordinator + `revise`
-- Optional support from `claim` when reviewer criticism targets overclaim
-
-## Suggested spawn behavior
-
-- Keep one coordinator thread responsible for final synthesis.
-- Let the coordinator build a compact task packet before spawning specialist threads on broad tasks.
-- Spawn narrow specialist threads only when they materially reduce ambiguity and can return structured artifacts.
-- If the context is overloaded, compact first and parallelize second.
-- Wake from the latest checkpoint or session artifact before spawning new threads on continuation tasks.
-- Merge through the coordinator from packets, checkpoints, or other structured artifacts rather than agent-to-agent narration.
-- Use the same route names as the root skill: `framing`, `assess`, `de-risk`, `claim`, `draft`, `journal`, `polish`, `revise`.
-
-## Fallback rule
-
-If parallel sessions are unavailable, emulate the same role sequence in one thread and still produce the artifact. Do not answer with orchestration theory instead of the requested research output.
+The default is model-neutral. An explicit request for `guided` loads `profiles/guided.md`; there is no automatic model detector or verified model-specific preset. Host/API model settings remain outside this skill.

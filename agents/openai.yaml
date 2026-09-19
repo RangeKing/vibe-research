@@ -1,4 +1,4 @@
 interface:
   display_name: "Vibe Research"
-  short_description: "Manuscript research harness with bilingual prompts"
-  default_prompt: "Use $vibe-research to wake from the checkpoint or task packet below, recover the active frontier, and execute the highest-leverage next step. Resolve discoverable facts from available artifacts; when an author-only fact, missing evidence, or material user decision remains necessary, ask one recommended question at a time and wait before dependent work. If Codex supplies a Goal target or target journal score, treat it as external context and produce or refresh the target-journal scorecard first. 也可直接用中文发起，例如：评估距离目标期刊还有多少差距。"
+  short_description: "Discuss, assess, compare and improve research manuscripts"
+  default_prompt: "Use $vibe-research for this research task. Inspect the supplied evidence and confirmed decisions. For open manuscript or figure design, discuss the highest-impact unresolved choice with me before dependent execution. For a clear task, proceed directly. Assess concrete evidence and published-peer gaps without numerical readiness scores. Match my requested scope and deliverable."

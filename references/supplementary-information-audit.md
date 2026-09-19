@@ -1,52 +1,27 @@
-# Supplementary Information Adequacy Audit
+# Supplementary Information and reproducibility audit
 
-Use this reference when a task creates, edits, checks, or cites Supplementary Information, especially during revision or near-submission work.
+Use when creating, editing or checking SI or Methods details, or when reviewing a complete submission package. Preserve existing correct technical detail. A smoother narrative cannot substitute for promised evidence, equations or tables.
 
-## Failure Pattern
+## Establish what this study needs
 
-A short narrative supplement can look polished while failing the reviewer-facing job. If the main text promises dataset provenance, thresholds, formulas, sensitivity tests, validation tables, or variable definitions, the SI must contain those materials in a concrete, inspectable form. Do not solve an SI gap by making the prose smoother while leaving the promised evidence absent.
+Trace main-text, caption and reviewer references to supplementary notes, figures, tables, equations, datasets and validation results. Inventory actual items and compare with any prior detailed supplement. Identify omitted, renamed and stale entries. Match terminology and numbering after any reordering.
 
-## Minimum Contract
+For applicable technical analyses, check:
 
-For technical manuscripts, the SI should usually include:
+- **Inputs:** dataset identity, version/date, access/provenance, selection/exclusion rules and native resolution when relevant.
+- **Preprocessing:** transforms, joins, harmonization, unit conversion, spatial/temporal aggregation and missing-data treatment.
+- **Notation:** variables, units, source fields, transforms, normalization and class labels used in equations and figures.
+- **Mathematics:** displayed equations or logical predicates needed to reconstruct inclusion rules, models, indices, rankings, class assignments and uncertainty propagation. Scientific scores within a study remain legitimate quantitative results; the retired manuscript-readiness scoring system is separate.
+- **Parameters:** coefficients, weights, thresholds, overrides, sources/derivations and the reason for sensitivity ranges.
+- **Validation/sensitivity:** what varies, what stays fixed, evaluation data, controls, uncertainty, what an outcome would invalidate and the limits of the chosen checks.
+- **Output crosswalk:** which method and source-data locations generate each relevant panel, table and headline claim.
 
-- Source/provenance table: dataset, source or DOI/URL label, version or download date, native resolution, preprocessing, and role in the analysis.
-- Variable dictionary: every symbol used in main-text or SI formulas, its unit or spatial unit, source variable, transformation, normalization, and interpretation.
-- Formal equations: displayed equations for screening scores, benefit or penalty terms, pathway-entry scores, uncertainty or adequacy classes, project-level scores, and sensitivity variants. In `.docx`, formulas should be Word equation objects; in Markdown/LaTeX, they should render as equations rather than plain-text arithmetic.
-- Coefficient and threshold tables: all pathway/stage thresholds, weights, exclusion criteria, ranking/zoning labels, and any mode-specific overrides.
-- Sensitivity and validation tables: weight perturbations, threshold sweeps, bootstrap summaries, project-cell validation, source-data checks, and residual caveats when relevant.
-- Crosswalk to the main manuscript: every "Supplementary Note", "Supplementary Table", "Supplementary Figure", formula, threshold, and validation pointer in the main text resolves to an actual SI item with the same number and terminology.
-- Figure/table consistency: figure order, captions, panel labels, source-data table references, and numerical labels match the main text.
-- Reproducibility boundary: distinguish comparative screening, robustness checks, and policy-ready site design limits.
+These are applicability checks, not a demand for every manuscript to contain every table or analysis. Inspect whether a critical reader can reconstruct the actual reasoning without access to author chat history.
 
-## Reviewer-Reproducible Methods Gate
+## Repair and delivery
 
-For journal-targeted packages, especially Analysis or framework papers that use scoring, screening, classes, rankings, adequacy matrices, sensitivity readouts, or source-data audits, do not treat a short narrative Methods/SI as sufficient. The package should let a critical reader reconstruct the workflow without access to the author chat history.
+Restore required source tables, formulas and definitions before style edits. Resolve every promise or explicitly revise it within the authorized scope. Keep legitimate software, version, code/data identifiers and required citations; remove accidental local paths and workflow chatter from submission-facing prose.
 
-Minimum reviewer-reproducible structure:
+Use real equations and tables appropriate to the requested format. For DOCX, `scripts/docx_equation_smoke_check.py` can count Office Math/table objects; it cannot prove every formula is correct or legible. Inspect the delivered artifact when capable and report unavailable checks honestly.
 
-1. `Data inputs`: each dataset, table, version/date, access route, selection rule, and exclusion rule.
-2. `Preprocessing`: transformations, joins, filters, category harmonization, unit conversions, spatial/temporal aggregation, and missing-data handling.
-3. `Notation`: a symbol table covering every variable in equations and every class label used in figures or tables.
-4. `Equations`: formal displayed equations for each score, class assignment, ranking rule, adequacy metric, uncertainty penalty, and sensitivity variant. If the manuscript deliberately avoids a composite index, include the equations or logical predicates used for inclusion/exclusion and ordinal class assignment.
-5. `Thresholds and coefficients`: every threshold, weight, ordinal class boundary, penalty, override, or "screening-only" rule with provenance and sensitivity status.
-6. `Validation and sensitivity`: what was varied, what stayed fixed, how robustness was judged, and what would invalidate the claim.
-7. `Output crosswalk`: map each figure panel, source-data file, supplementary table, and headline claim to the exact method step that produced or justified it.
-
-High readiness scores require this gate to pass. If Methods are only a few narrative paragraphs, SI only points to source files, or formulas are absent despite value-bearing scoring/ranking claims, cap the score until the missing structure is built.
-
-## Workflow
-
-1. Extract every SI-facing promise from the main text, Methods, figure captions, and reviewer comments.
-2. Inventory the current SI by note/table/figure/formula and mark missing, vague, or renamed items.
-3. Compare against prior detailed supplements, checkpoints, response packages, or source-data tables when available. Restore lost detail instead of replacing it with generic prose.
-4. Build the missing material as formal tables and equations before sentence-level polish.
-5. Cross-check numbering, variables, thresholds, figure names, citation numbering, and dataset labels after any reference or figure-order change.
-6. Render or validate the final delivery format. For `.docx`, confirm equations are real Office Math objects and tables are Word tables, not pasted plain text. Use `scripts/docx_equation_smoke_check.py` for a quick Office Math/table count when `.docx` files are present.
-
-## Do Not
-
-- Do not cite absent SI content in the main manuscript.
-- Do not replace required tables with prose summaries unless the main text is also revised to avoid promising tables.
-- Do not expose local file paths, script names, or workspace logistics in reviewer-facing SI.
-- Do not leave older detailed SI material behind if it is still substantively correct and needed for the manuscript story.
+Record located problems, unknowns and acceptance checks in the current manuscript state. A missing equation needed for reproduction is a concrete finding. No numeric readiness cap is applied, and file existence alone cannot close a scientific issue.

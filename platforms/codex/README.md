@@ -1,38 +1,9 @@
-# Codex Adapter
+# Codex adapter
 
-Codex uses the root `SKILL.md` as the canonical instructions and `agents/openai.yaml` as the UI metadata layer.
+Install the exported `vibe-research` runtime in the skill directory configured by this host. The root `SKILL.md` is the common instruction source. Use the host's explicit skill invocation or a research-specific natural-language request. Route aliases are interpreted by the skill; no additional slash-command registration is provided.
 
-## Recommended invocation
+Preserve the discussion-versus-execution decision. Open story/figure design should ask the next useful author question; a complete local edit should proceed directly. Do not route every invocation to assessment, require Goal mode or preload all references.
 
-- Explicit: `$vibe-research`
-- Route-style prompts:
-  - `$vibe-research /assess this manuscript status`
-  - `$vibe-research /polish this abstract without changing the claims`
-  - `$vibe-research /revise these reviewer comments`
-- Chinese natural-language prompts:
-  - `$vibe-research 评估这篇稿子目前离投稿还有多远`
-  - `$vibe-research 从这个 checkpoint 继续，先找当前 frontier`
-  - `$vibe-research 回复这些审稿意见，并给出修改策略`
+For a known continuing project, recover current artifacts and confirmed decisions. New projects start from the actual request. Use only tools and permissions the host really exposes. See `system/model-adaptation.md` for unavailable browsing, visual inspection, scripts, persistence or isolated review. A host without interactive replies should return the affected author decision and conditional alternatives instead of inventing approval.
 
-## Notes
-
-- Let the coordinator run its internal preflight before committing to a route when the request is broad or messy.
-- If the input bundle is too long or mixed, compact into an evidence register or task packet before deep execution.
-- If the user provides a checkpoint, memory note, or session log, wake from that artifact before generating new prose.
-- Keep merge local to the coordinator and merge from structured artifacts, not from chat narration.
-- Keep Codex-specific logic out of the root skill body unless it changes the actual reasoning workflow.
-- If you update the skill name, description, or default prompt, regenerate `agents/openai.yaml`.
-
-## High-impact package generation note
-
-When Codex uses this skill to generate a manuscript package for Nature, Science, Cell, Nature Climate Change, Nature Sustainability, Nature Communications, PNAS, or a comparable selective venue, it must not stop after producing files. It must run the high-impact adversarial audit against its own output:
-
-- rendered figure inspection;
-- claim-figure truth table;
-- Article vs Analysis gate;
-- reviewer panel cards;
-- scorecard with caps;
-- desk-rejection memo;
-- revision roadmap.
-
-The audit must be allowed to lower the readiness score generated earlier by the same workflow. Package completeness, DOCX validation, source-data manifests, or a project AGENT.md cannot prove high-impact readiness without this audit.
+The default is model-neutral. An explicit request for `guided` loads `profiles/guided.md`; there is no automatic model detector or verified model-specific preset. Host/API model settings remain outside this skill.
