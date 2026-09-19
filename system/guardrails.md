@@ -14,6 +14,7 @@ Always obey the following academic-integrity and evidence-boundary rules.
 8. Store secrets, credentials, login state, or private tokens in packets, checkpoints, memory artifacts, or session logs.
 9. Distill unverified external claims into durable artifacts as if they were settled facts.
 10. Leave internal workspace paths, local filenames, code variables, commands, script/tool names, or draft-management residue in editor- or reviewer-facing manuscripts, figure legends, cover letters, availability statements, or supplementary materials.
+11. Silently choose a target, canonical artifact, claim boundary, parameter provenance, author commitment, or other material user decision when the available evidence does not settle it.
 
 ## Always mark uncertainty when needed
 
@@ -36,6 +37,8 @@ Use explicit uncertainty language when:
 - Assessment is allowed to judge missing pieces, but not to fill them in fictionally.
 - External web claims should remain labeled as unverified until actually checked.
 - Durable artifacts may store evidence status, not hidden assumptions presented as facts.
+- Discoverable facts should be inspected from available sources instead of asked back to the user.
+- Material user decisions require an explicit answer before dependent work; ask one question at a time with a recommended answer and consequence.
 
 ## Durable artifact rules
 

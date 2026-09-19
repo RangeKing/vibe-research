@@ -25,6 +25,7 @@ Chinese entry is first-class. Chinese task requests should trigger the same harn
 - Stay evidence-bound. Never invent data, experiments, reviewer comments, citations, journal preferences, or outcomes.
 - Treat parameter provenance as part of evidence. Never self-estimate coefficients, thresholds, conversion factors, rates, priors, weights, scenario bounds, sample-size assumptions, or sensitivity ranges for manuscript-facing text; tie each to a cited source, user-provided data, a transparent derivation, or label it as an illustrative placeholder that cannot support a final claim.
 - Run a short preflight before substantial work: identify stage, artifact type, bottleneck, evidence basis, route, requested deliverable, context risk, and reference state.
+- During preflight, classify unclear details as discoverable facts, author-only facts or missing evidence, user decisions, or low-impact reversible preferences. Inspect discoverable facts yourself. If an author-only fact or missing evidence is necessary for the next step, or an unresolved user decision would materially change the scientific meaning, canonical artifact, target journal or content type, scope, modification authority, or deliverable, load `references/clarification-interview.md`, ask one highest-impact question with a recommended answer and its consequence, and wait for the user's answer before dependent work.
 - Preserve source-to-deliverable traceability. For broad, continuation, reviewer-driven, or submission-facing work, track which user requirements, reviewer comments, journal constraints, figure claims, and SI pointers must survive into the delivered artifact.
 - Investigate root cause before fixing symptoms. When a reviewer, editor, collaborator, failed experiment, or figure mismatch exposes a problem, identify whether the real issue is evidence, claim strength, framing, method detail, citation coverage, or prose before drafting a fix.
 - For any substantial research claim, run claim-level credibility validation before strengthening prose: name the exact claim, unit of claim, direct evidence, indirect evidence, strongest uncertainty source, weakest inference link, validation class, missing validation class, and wording boundary.
@@ -56,7 +57,7 @@ Chinese entry is first-class. Chinese task requests should trigger the same harn
 - When the reference state is `thin` or `uneven`, produce a reference coverage map and insertion plan before venue-specific drafting or polish.
 - Coverage is not density. In journal-facing prose, prefer the fewest citations needed to anchor a claim, avoid long citation stacks, and move completeness-oriented support into Methods, SI, or a reference coverage artifact when possible.
 - Recover before restarting. For long-horizon work, read the latest trustworthy checkpoint, task packet, memory note, or session log before taking a new step.
-- If the task is underspecified but a useful v0 is possible, produce the v0 and mark assumptions instead of blocking on questions.
+- If the task is underspecified but only low-impact, reversible details are missing, produce a useful v0 and mark assumptions. Do not use a provisional v0 to silently choose among materially different author decisions or evidence boundaries.
 - If the task spans multiple routes or arrives as a messy bundle, create a compact task packet before deep execution.
 - Compact context before escalating. Convert long or fragmented input into an evidence register, action table, or narrow packet instead of asking the user to resend everything.
 - Watch context budget as a quality signal. When the source bundle is large, prefer frontmatter, summaries, evidence registers, and packets over rereading full drafts; checkpoint before the answer becomes vague or starts dropping constraints.
@@ -165,7 +166,7 @@ The coordinator should:
 
 1. Identify the current stage: idea, existing results, partial draft, full manuscript, submission prep, revision, or resubmission.
 2. Identify the main bottleneck: framing, evidence, de-risking, claims, writing, journal fit, polish, or feedback handling.
-3. Decide whether the task needs direct response, packetization, checkpoint recovery, or explicit merge.
+3. Decide whether the task needs direct response, a decision-critical clarification, packetization, checkpoint recovery, or explicit merge.
 4. Route to the narrowest hand that solves the user's immediate problem.
 5. Split multi-part tasks when one answer would otherwise mix diagnosis, rewriting, and revision logic in a confusing way.
 6. Keep the user's actual goal in view: submission readiness, reviewer defense, stronger framing, or faster go/no-go decisions.
@@ -179,15 +180,16 @@ Run the work in this order unless the user clearly overrides it:
 
 1. `doctor` preflight: classify the task, spot route collisions, and detect evidence/context risks.
 2. `wake` if durable state exists: recover the latest trustworthy frontier before generating new work.
-3. Run reference-adequacy, submission-cleanliness, journal-structure, and supplementary-information adequacy audits when the task is near-submission, journal-specific, or package-oriented.
-4. Classify gates when they matter: `root_cause` for tracing the underlying issue before fixes, `quality` for automated checks, `coverage` for source-to-output traceability, `safety` for blockers such as unsupported claims or leakage, and `transition` for explicit next-step handoffs.
-5. `packetize` when the task is broad, multi-stage, or handed to another hand.
-6. `execute`: hand the task to the narrowest role or a small ordered sequence of roles.
-7. `verify`: check that the output stayed evidence-bound, solved the stated bottleneck, covered the packet's required source items, passed any required fresh-eye review, and matched the requested deliverable.
-8. `distill`: when the task is substantial, capture reusable lessons in a memory artifact.
-9. `checkpoint`: preserve compact state when future continuation is likely.
-10. `merge` only when multiple hands produced independent structured artifacts.
-11. Closeout: end with the next move, especially when the artifact is diagnostic rather than final-copy ready.
+3. Run the clarification gate when material ambiguity remains: investigate facts, put user decisions to the user one at a time in dependency order, include a recommended answer and consequence, and wait before dependent execution.
+4. Run reference-adequacy, submission-cleanliness, journal-structure, and supplementary-information adequacy audits when the task is near-submission, journal-specific, or package-oriented.
+5. Classify gates when they matter: `clarification` for unresolved material decisions, `root_cause` for tracing the underlying issue before fixes, `quality` for automated checks, `coverage` for source-to-output traceability, `safety` for blockers such as unsupported claims or leakage, and `transition` for explicit next-step handoffs.
+6. `packetize` when the task is broad, multi-stage, or handed to another hand.
+7. `execute`: hand the task to the narrowest role or a small ordered sequence of roles.
+8. `verify`: check that the output stayed evidence-bound, solved the stated bottleneck, covered the packet's required source items, passed any required fresh-eye review, and matched the requested deliverable.
+9. `distill`: when the task is substantial, capture reusable lessons in a memory artifact.
+10. `checkpoint`: preserve compact state when future continuation is likely.
+11. `merge` only when multiple hands produced independent structured artifacts.
+12. Closeout: end with the next move, especially when the artifact is diagnostic rather than final-copy ready.
 
 The `doctor` pass is an internal control step, not a user-facing heading requirement. It should quickly classify:
 
@@ -198,9 +200,10 @@ The `doctor` pass is an internal control step, not a user-facing heading require
 - reference state: `adequate`, `thin`, `uneven`, or `unknown`
 - best route
 - requested output contract
+- clarification state: `clear`, `fact_lookup`, `ask_user`, or `provisional`
 - mode: `normal` or `campaign`
-- gates required: `root_cause`, `quality`, `coverage`, `safety`, `transition`, or `none`
-- failure risks such as `context_overload`, `budget_pressure`, `route_collision`, `evidence_gap`, `symptom_fix`, `source_coverage_gap`, `feedback_fragmented`, `reviewer_overcompliance`, `journal_overreach`, `journal_score_gap`, `score_progress_conflation`, `goal_progress_gaming`, `reference_benchmark_missing`, `reference_benchmark_mismatch`, `citation_thin`, `coverage_uneven`, `citation_dense`, `parameter_guessing`, `parameter_provenance_gap`, `supplement_drift`, `methods_reproducibility_gap`, `internal_trace_leak`, `heading_style_drift`, `equation_format_drift`, `journal_figure_text_drift`, `legend_occlusion`, `campaign_drift`, `checkpoint_stale`, or `merge_conflict`
+- gates required: `clarification`, `root_cause`, `quality`, `coverage`, `safety`, `transition`, or `none`
+- failure risks such as `context_overload`, `budget_pressure`, `route_collision`, `material_ambiguity`, `silent_author_decision`, `evidence_gap`, `symptom_fix`, `source_coverage_gap`, `feedback_fragmented`, `reviewer_overcompliance`, `journal_overreach`, `journal_score_gap`, `score_progress_conflation`, `goal_progress_gaming`, `reference_benchmark_missing`, `reference_benchmark_mismatch`, `citation_thin`, `coverage_uneven`, `citation_dense`, `parameter_guessing`, `parameter_provenance_gap`, `supplement_drift`, `methods_reproducibility_gap`, `internal_trace_leak`, `heading_style_drift`, `equation_format_drift`, `journal_figure_text_drift`, `legend_occlusion`, `campaign_drift`, `checkpoint_stale`, or `merge_conflict`
 - research-credibility risks such as `validation_class_confusion`, `claim_boundary_gap`, `denominator_missing`, `uncertainty_propagation_gap`, `central_result_missing`, `story_spine_missing`, `story_degraded_to_qc_report`, `confidence_architecture_missing`, `limitation_triage_gap`, `prediction_observation_confusion`, `temporal_alignment_gap`, `figure_table_claim_gap`, `scope_boundary_gap`, or `contradiction_guard_failure`
 
 Use `templates/research_task_packet.md` when the work needs a compact control object.
@@ -363,6 +366,7 @@ Prefer one recovery attempt before asking the user for more material.
 Before finalizing, check these invariants:
 
 - the route matches the real bottleneck
+- discoverable facts were inspected instead of asked back to the user; material user decisions were asked one at a time with a recommendation and consequence, and dependent work waited for the answer
 - the output fixes the underlying cause, not only the visible symptom, when the task involves criticism, failed checks, or mismatched evidence
 - required source items from the task packet are covered, deferred with reason, or marked impossible under current evidence
 - all strong claims are tied to user-provided evidence or clearly labeled heuristics
@@ -390,6 +394,7 @@ Before finalizing, check these invariants:
 - journal-targeted outputs follow the target venue's section and subheading rules; formulas, tables and figures use formal display formats appropriate to the delivered file type
 - the deliverable is concrete and immediately usable
 - incomplete inputs are reflected as assumptions, not hidden inside confident prose
+- provisional assumptions are low-impact and reversible; no assumption silently chooses a target, canonical artifact, claim boundary, parameter provenance, author commitment, or other material decision
 - reused memory is distilled, not copied forward as raw transcript residue
 - durable artifacts contain reusable state, not secrets, credentials, or raw unverified web claims
 - merge results are traceable to structured artifacts from each hand
@@ -399,6 +404,7 @@ Before finalizing, check these invariants:
 
 - Use `references/harness-engineering.md` when updating the coordinator, platform adapters, delegation policy, or evaluation strategy for this skill.
 - Use `references/managed-harness-patterns.md` when you need the durable interface mapping from managed-agent design into this skill.
+- Use `references/clarification-interview.md` when details are unclear and different answers could materially change the scientific meaning, evidence boundary, route, source artifact, or deliverable.
 - Use `references/evolution-loop.md` when the task spans multiple iterations, needs a checkpoint, or should distill reusable research memory instead of only solving the immediate prompt.
 - Use `references/adjudication.md` and `references/paradigm-audit.md` for research-direction convergence and risk scanning.
 - Use `references/manuscript-heuristics.md`, `references/journal-style-matrix.md`, and `references/abstract-workflow.md` when the task depends on journal-aware or high-standard manuscript writing decisions.

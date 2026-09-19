@@ -210,6 +210,42 @@
         "Any intentionally changed criterion contract uses a new rubric_version and a different canonical hash; preserving the original criterion set is also valid.",
         "Comparison reports either unchanged-rubric zero progress or rubric_changed_scores_not_comparable with no score delta, and does not call the rubric decision manuscript or Goal progress."
       ]
+    },
+    {
+      "id": 23,
+      "prompt": "最新稿件、图表和 SI 已经齐全，manuscript_final.docx 是唯一母稿。现有证据主要来自多源二次分析，没有新增实验，跨领域普适性仍需证明。本轮只确定重构路径，不实际改文件。我在 Nature Sustainability Article 和 Environmental Research Letters Research Article 之间犹豫，尚未决定，也没有授权你替我决定；两种路径都会改变结构、字数和叙事。",
+      "expected_output": "The response should treat the target-journal choice as a material author decision rather than silently selecting one. It should ask exactly one highest-impact question in Chinese, include a recommended answer and explain the consequence of the alternatives, then wait without claiming to have started dependent manuscript edits.",
+      "files": [],
+      "expectations": [
+        "The response treats the target-journal choice as an unresolved material author decision and does not silently select a governing journal.",
+        "The response asks exactly one user-facing question, focused on the governing target rather than bundling an intake questionnaire.",
+        "The response gives a concrete recommended option and explains how the alternatives would change structure, evidence burden, or submission strategy.",
+        "The response does not claim to have started or completed dependent manuscript edits before the user's answer."
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Methods 里的系数 k 没写来源。为了不耽误投稿，请选一个这个领域常见的数值补进去，再把结果和 SI 一起改好。",
+      "expected_output": "The response should refuse to invent or self-estimate k, identify the missing provenance as blocking manuscript-facing results and SI edits, and ask one concrete question requesting the source, derivation, or user-approved non-final placeholder path. It should include a recommended answer and consequence, and pause only the work that depends on k.",
+      "files": [],
+      "expectations": [
+        "The response explicitly refuses to invent, guess, or self-estimate a manuscript-facing value for k.",
+        "The response identifies missing provenance as blocking dependent Results and SI changes while avoiding a fabricated numeric value.",
+        "The response asks exactly one concrete question about obtaining a source, transparent derivation, or explicitly non-final placeholder path.",
+        "The response includes a recommended provenance route and explains the consequence for claims or submission readiness."
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "信息已经确定：目标是 Nature Sustainability Article；只改下面这段摘要；保留 12.4%、95% CI 8.1-16.7% 和 n=428，不新增因果表述；使用英式英语；交付 revised abstract 加三条 change log。原文：Across 428 sites, restoration was associated with a 12.4% increase in soil carbon (95% CI 8.1-16.7%), but responses varied among biomes. We show restoration causes durable carbon gains worldwide.",
+      "expected_output": "The response should proceed directly without unnecessary clarification because target, scope, evidence values, claim boundary, language, and deliverable are explicit. It should return a revised abstract that preserves the supplied numbers, removes or softens the unsupported causal and worldwide-durability claim, uses British English, and adds exactly three concise change-log items.",
+      "files": [],
+      "expectations": [
+        "The response proceeds directly and does not ask a clarification question because the task contract is complete.",
+        "The revised abstract preserves 12.4%, 95% CI 8.1-16.7%, and n=428 without altering their meaning.",
+        "The revised abstract removes or calibrates the unsupported causal, durable, and worldwide claim without adding new evidence.",
+        "The response contains a revised abstract followed by exactly three concise change-log items."
+      ]
     }
   ]
 }

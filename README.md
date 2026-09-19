@@ -90,13 +90,16 @@ By default, the coordinator follows this lifecycle:
 
 1. Internal preflight (`doctor`)
 2. `wake` from durable artifacts when continuation state exists
-3. Task packet creation when needed
-4. Route execution
-5. Verification against evidence and deliverable
-6. Distillation into reusable memory artifacts when useful
-7. Checkpointing for resumable state
-8. Merge only when multiple independent hands contributed
-9. Closeout with the next best move
+3. Clarification gate when required author-only information, evidence, or a material user decision remains unresolved: inspect discoverable facts, ask one recommended question, and wait before dependent work
+4. Task packet creation when needed
+5. Route execution
+6. Verification against evidence and deliverable
+7. Distillation into reusable memory artifacts when useful
+8. Checkpointing for resumable state
+9. Merge only when multiple independent hands contributed
+10. Closeout with the next best move
+
+The clarification gate adapts the useful mechanism behind `grill-me` without turning every research request into an interview. Facts available in the workspace or sources are looked up; author decisions that change scientific meaning, target, scope, or deliverable are asked one at a time with a recommendation and consequence; low-impact reversible details may use a stated default.
 
 This is especially useful for messy real-world inputs such as:
 

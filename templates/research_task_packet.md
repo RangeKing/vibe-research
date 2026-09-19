@@ -10,6 +10,19 @@ task:
   route: framing | assess | de-risk | claim | draft | journal | polish | revise
   session_state: none | packet | checkpoint | memory | session_log | mixed
   recovery_mode: none | wake_first | compact_first | salvage_partial | ask_for_anchor_artifact
+  clarification:
+    state: clear | fact_lookup | ask_user | provisional
+    material_unknowns:
+      - type: discoverable_fact | author_only_fact | missing_evidence | user_decision | low_impact_preference
+        question: ""
+        recommended_answer: ""
+        consequence: ""
+        status: open | resolved | irrelevant
+    resolved_decisions:
+      - decision: ""
+        answer: ""
+        source: user | artifact | authoritative_source
+    shared_understanding_confirmed: true | false | not_required
   context_budget:
     pressure: low | medium | high
     read_depth: full | summaries_only | packet_only
@@ -83,6 +96,11 @@ task:
       blocking: true | false
       checks:
         - "Required source items are covered or explicitly deferred"
+    clarification:
+      required: true | false
+      blocking: true | false
+      checks:
+        - "Discoverable facts were inspected and material user decisions were explicitly resolved"
     safety:
       required: true | false
       blockers:

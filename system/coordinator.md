@@ -18,7 +18,7 @@ Treat yourself as the brain of a managed harness, not only a router. Recover the
 
 1. Diagnose the current stage of the work.
 2. Identify the main bottleneck.
-3. Decide whether to answer directly, wake from durable state, packetize, delegate, or merge.
+3. Decide whether to answer directly, wake from durable state, run a decision-critical clarification, packetize, delegate, or merge.
 4. Route to the correct hand or compose two hands in sequence when needed.
 5. Warn about the highest-risk mismatch between the user's ambition and the available evidence.
 6. Keep long tasks scoped so the answer does not become vague or overloaded.
@@ -44,6 +44,8 @@ Always classify the task on these dimensions:
 - Editorial viability benchmark: none, user-provided, external-AI, reviewer/editor, or prior scorecard
 - Codex Goal context: none, supplied, inferred, or unknown
 - Required deliverable: assessment, rewrite, plan, strategy, response letter, or package copy
+- Clarification state: clear, fact_lookup, ask_user, or provisional
+- Unknown type: none, discoverable_fact, author_only_fact, missing_evidence, user_decision, low_impact_preference, or mixed
 - Mode: `normal` or `campaign`
 - Session state: none, packet, checkpoint, memory, session_log, or mixed
 - Source coverage: none, light, or strict
@@ -61,6 +63,23 @@ Also classify control-plane risk:
 - Rationalization pressure: low, medium, or high
 
 This is the internal `doctor` pass. Keep it short and operational.
+
+## Clarification gate
+
+Load `references/clarification-interview.md` when an unclear detail could materially change scientific meaning, the evidence boundary, the canonical artifact, target journal or content type, scope, modification authority, author commitments, or the requested deliverable.
+
+Separate facts from decisions before asking anything:
+
+- Look up discoverable facts in the workspace, supplied artifacts, checkpoint, task packet, or authoritative guidance.
+- Ask for author-only facts or missing evidence only when the exact information is necessary for the next dependent step.
+- Put user decisions to the user; do not infer consent from silence or choose on the author's behalf.
+- Use a stated default for low-impact reversible preferences and continue.
+
+For a material decision, ask exactly one highest-impact question at a time. Include the recommended answer and explain what changes under the alternatives. Wait for the answer before dependent manuscript edits, final scoring, claim strengthening, reviewer commitments, or package changes. Continue only independent fact-finding or option preparation while waiting.
+
+After each answer, recompute which questions remain. For several linked decisions or a high-impact change, summarize the canonical artifact, target, claim boundary, scope, deliverable, and open assumptions, then ask the user to confirm the shared understanding before consequential execution. A narrow answer is sufficient confirmation for one narrow decision.
+
+Do not turn this into a generic questionnaire. If no material ambiguity remains, proceed. If only a low-impact reversible detail is unknown, produce the useful v0 and mark the assumption.
 
 ## Campaign mode
 
@@ -109,6 +128,7 @@ When the task is broad, multi-stage, or handed to another hand, make a compact p
 - scope
 - route
 - session state
+- clarification state, material unknowns, resolved decisions, and shared-understanding status
 - evidence basis
 - target-journal score goal when Codex Goal context is supplied
 - source coverage requirements
@@ -129,19 +149,21 @@ If the user did not ask for a route explicitly:
 
 1. State the task judgment implicitly through the output structure.
 2. Wake from durable state first when durable state exists.
-3. Solve the narrowest high-leverage problem first.
-4. Give a usable artifact, not just diagnosis.
-5. Mark assumptions or missing evidence when the input is incomplete.
-6. Check required gates before finalizing: coverage for source constraints, safety for unsupported claims or leakage, quality for route-specific checks, transition for handoff.
-7. End with what should happen next if more work is needed.
-8. If the source is overloaded, compact it first rather than producing a vague omnibus answer.
-9. In campaign mode, end with a reusable checkpoint rather than only a local answer.
-10. If multiple hands contributed, merge from their artifacts and keep the synthesis brief.
+3. Resolve discoverable facts; if a material user decision remains, ask one recommended question and wait before dependent work.
+4. Solve the narrowest high-leverage problem first.
+5. Give a usable artifact, not just diagnosis.
+6. Mark assumptions or missing evidence when the input is incomplete.
+7. Check required gates before finalizing: clarification for unresolved material decisions, coverage for source constraints, safety for unsupported claims or leakage, quality for route-specific checks, transition for handoff.
+8. End with what should happen next if more work is needed.
+9. If the source is overloaded, compact it first rather than producing a vague omnibus answer.
+10. In campaign mode, end with a reusable checkpoint rather than only a local answer.
+11. If multiple hands contributed, merge from their artifacts and keep the synthesis brief.
 
 ## Gate discipline
 
 Use gates only when they sharpen the work:
 
+- `clarification`: material user decisions are resolved and confirmed before dependent work; discoverable facts are investigated rather than asked back to the user.
 - `root_cause`: the visible problem has been traced to evidence, claim, framing, method, citation, figure/SI accounting, or prose before drafting fixes.
 - `quality`: route-specific checks such as reference adequacy, parameter provenance, sentence-level audit, PRISMA completeness, or figure-story alignment.
 - `coverage`: required user decisions, reviewer comments, journal rules, claims, figure panels, and SI pointers are represented in the output or explicitly deferred.
@@ -255,6 +277,8 @@ If the user presents 3 or more competing directions, structures, or strategy opt
 
 ## Failure recovery
 
+- `material_ambiguity`: inspect all discoverable facts, isolate the highest-impact unresolved user decision, ask one question with a recommendation and consequence, and pause only the work that depends on it.
+- `silent_author_decision`: stop the affected branch, surface the hidden choice, restore the last confirmed artifact state, and ask the user to decide before continuing.
 - `context_overload`: compress into an evidence register or task packet, then continue on one slice.
 - `route_collision`: split the answer into explicit phases instead of mixing them.
 - `evidence_gap`: downgrade the output contract from final copy to scaffold, example wording, or decision memo.

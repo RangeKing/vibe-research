@@ -16,6 +16,7 @@ EXPECTED_FILES = [
     "system/routing.md",
     "system/guardrails.md",
     "references/high-journal-expression.md",
+    "references/clarification-interview.md",
     "references/goal-progress-scoring.md",
     "references/generated-paper-evaluation.md",
     "references/reference-adequacy-audit.md",
@@ -355,6 +356,68 @@ def validate_managed_harness_surface(root: Path) -> None:
     for field in ["Reusable heuristics", "Decision rules", "Killed patterns", "Do not repeat"]:
         if field not in memory_text:
             fail(f"templates/research_memory.md is missing `{field}`")
+
+
+def validate_clarification_interview_surface(root: Path) -> None:
+    """Keep material-ambiguity handling explicit across the runtime surface."""
+    required_terms = {
+        "SKILL.md": [
+            "references/clarification-interview.md",
+            "discoverable facts",
+            "one highest-impact question",
+            "recommended answer",
+            "wait for the user's answer",
+            "low-impact, reversible details",
+            "material_ambiguity",
+            "silent_author_decision",
+        ],
+        "system/coordinator.md": [
+            "Clarification gate",
+            "Separate facts from decisions",
+            "ask exactly one highest-impact question at a time",
+            "recommended answer",
+            "Wait for the answer before dependent manuscript edits",
+            "shared understanding",
+        ],
+        "system/routing.md": [
+            "clarification gate",
+            "one dependency-ordered question",
+            "material user decision",
+        ],
+        "system/guardrails.md": [
+            "Material user decisions require an explicit answer before dependent work",
+            "Discoverable facts should be inspected",
+        ],
+        "references/clarification-interview.md": [
+            "Classify the unknown first",
+            "Discoverable fact",
+            "User decision",
+            "Ask exactly one question per turn",
+            "recommended answer",
+            "Confirmation gate",
+            "provisional v0",
+            "Silent assumption",
+            "Question dumping",
+        ],
+        "templates/research_task_packet.md": [
+            "clarification:",
+            "material_unknowns",
+            "recommended_answer",
+            "resolved_decisions",
+            "shared_understanding_confirmed",
+        ],
+        "agents/openai.yaml": [
+            "Resolve discoverable facts",
+            "ask one recommended question at a time",
+            "wait before dependent work",
+        ],
+    }
+
+    for rel, terms in required_terms.items():
+        text = load_text(root / rel)
+        missing = [term for term in terms if term not in text]
+        if missing:
+            fail(f"{rel} is missing clarification-interview terms: {', '.join(missing)}")
 
 
 def validate_parameter_provenance_surface(root: Path) -> None:
@@ -1367,6 +1430,7 @@ def main() -> None:
     validate_long_markdown_navigation(root)
     validate_source_packaging_note(root)
     validate_managed_harness_surface(root)
+    validate_clarification_interview_surface(root)
     validate_parameter_provenance_surface(root)
     validate_target_journal_scorecard_surface(root)
     validate_target_journal_scorecard_points(root)

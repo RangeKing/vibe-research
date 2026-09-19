@@ -20,6 +20,8 @@ The harness should be expressible as:
 
 These are not slash commands. They are the stable orchestration interface around the existing routes.
 
+The clarification gate sits between diagnosis/recovery and dependent execution; it is not a new slash route. Resolve discoverable facts from available sources. When route selection or output correctness depends on an author-only fact, missing evidence, or material user decision, ask one dependency-ordered question with a recommended answer and consequence, then wait.
+
 ## Route table
 
 ### `framing`
@@ -223,6 +225,8 @@ Use this when Codex Goal context, a target score, a score request, a publication
 
 ## Conflict rules
 
+- If target, canonical artifact, content type, claim boundary, scope, modification authority, or author commitment remains materially ambiguous after fact lookup, run the clarification gate before choosing a route or editing the dependent artifact.
+- Ask one material question at a time. Do not bundle unrelated questions, ask the user for facts available in the workspace, or let a provisional assumption choose between materially different outcomes.
 - If the user asks for both assessment and rewriting, assess first unless they clearly want immediate text output.
 - If the user asks for style polish but the real problem is overclaim, route to `claim` before `polish`.
 - If the user asks for writing-quality review, clutter cleanup, passive voice cleanup, or terminology consistency without asking for conceptual judgment, route to `polish`.
