@@ -49,6 +49,7 @@ For mixed or ambiguous requests, see [routing guidance](system/routing.md).
 - Published-peer comparison: [journal comparison](references/journal-comparison.md)
 - Figure evidence architecture and visual review: [figure guidance](references/figure-storytelling.md)
 - Writing craft, main-text discipline, and modality: [writing guidance](references/writing.md)
+- Reviewer response strategy, blind isolation, and sync checks: [reviewer response](references/reviewer-response.md)
 - Whole-package submission readiness: [submission audit](references/submission-audit.md)
 - Systematic reviews: [PRISMA guidance](references/prisma-systematic-review.md)
 - Multi-step handoffs and parallel slices: [coordination](system/coordinator.md)
