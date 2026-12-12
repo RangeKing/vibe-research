@@ -1,28 +1,36 @@
 # Model and host portability
 
-The scientific contract, discussion decision rights and deliverable remain stable across models. Adapt only the amount of execution guidance and the available tools.
+Scientific standards, co-design decision rights, and deliverable quality stay constant across models. Adapt execution detail and tool use to the active model's behavior and the host's actual capabilities.
 
-## Default
+## Frontier execution principles
 
-Use the contract-first instructions in the root and active role. Do not guess the model from its self-description, writing style or product name. Unknown models use this default. No model-specific profile in this release has a measured performance advantage.
+The default contract-first instructions are tuned for modern frontier reasoning models — including **Gemini 4 (Neon / Carbon)**, **Claude (Opus 5.5 / Fable 5.2)**, and **GPT-6.3 Astra** — whose official guidance converges on five operating habits:
 
-If the user or trusted host explicitly selects `guided`, additionally read `profiles/guided.md`. The profile is an instruction overlay, not an Agent Skills standard field or automatic runtime detector. Without a host integration, a user can request it in plain text: “使用 guided 执行方式”. Do not read every profile to decide which one fits.
+1. **Leave reasoning depth to runtime controls.** Frontier models calibrate internal reasoning natively via host/API settings (`thinking_level` in Gemini 4, `effort` in Claude 5, extended/persistent reasoning in GPT-6.3 Astra). Match effort to task complexity at the host level rather than adding "think hard" or step-by-step prompt boilerplate.
+2. **Drive toward finished, verified deliverables.** When scope is settled, produce the requested artifact directly (rather than unnecessary intermediate outlines) and complete authorized edits plus verification scripts before ending the turn — avoiding both unnecessary scaffolding and premature report-only stops.
+3. **Separate clear autonomy from author-owned choices.** Carry routine, reversible decisions through execution and state key assumptions briefly (preventing approval-pause loops on clear tasks). Reserve pauses for genuinely open high-leverage scientific/figure choices or author-only facts — including during long-horizon or persistent autonomous runs.
+4. **Inspect visual and dense inputs directly.** When vision or file tools are available, examine rendered figures, PDFs, tables, and schematics directly at target scale rather than reasoning solely from plotting scripts or text summaries.
+5. **Keep context lean and prefix-stable.** Load only the active role and relevant references. Keep static skill instructions clean at the front and pass dynamic manuscript material after them so prompt-prefix caching works efficiently and layered rules stay free of conflicts.
 
-Model identity and host capability are separate. Use actual exposed tools to establish file, browsing, code-execution, visual-inspection, isolated-agent and persistence capability. Do not infer these from the model brand.
+## Default and optional `guided` overlay
 
-## Degrade honestly
+Use the root contract and active role by default for any model. Check actual exposed tools rather than inferring capabilities or selecting presets from a model's brand name.
 
-| Missing capability | Behavior |
+When the user or host explicitly requests a structured self-check pass (for example, “使用 guided 执行方式” or on smaller models that benefit from explicit scratchpad verification), additionally load `profiles/guided.md`.
+
+## Capability degradation
+
+Use the tools actually exposed by the host and state real limits concisely when they affect a conclusion:
+
+| Unavailable capability | Operating behavior |
 |---|---|
-| Browsing/full-text access | Assess available manuscript evidence; mark peer comparison or current policy unverified |
-| Visual inspection | Review data/code/captions only; leave rendered-figure conclusions unknown |
-| Code execution | Provide reproducible commands or inspection findings; do not claim checks passed |
-| Independent context | Perform labeled self-review; do not simulate independent endorsement |
-| Persistent files | Keep compact state and decisions in chat; do not claim they were saved |
-| User replies in a batch job | Emit `needs_author_decision` and conditional alternatives for affected work; continue independent work |
+| Browsing / full-text access | Assess supplied manuscript evidence; mark peer comparisons or current journal rules unverified |
+| Visual inspection | Audit data, scripts, and captions; mark rendered-figure appearance unknown |
+| Code execution | Supply reproducible inspection commands or findings; leave runtime checks unverified |
+| Isolated subagent context | Perform a labeled single-thread self-review rather than claiming blind independence |
+| Persistent file writes | Keep compact state, decisions, and handoff notes inline in chat |
+| Interactive user replies (batch / persistent run) | Emit `needs_author_decision` with clean conditional branches for blocked items; finish all independent work |
 
-A fast or highly autonomous model still needs author discussion when design intent is unresolved. A more guided model still executes a fully specified local edit without redundant questions.
+## Measuring future model adapters
 
-## Adding a measured adapter
-
-Record exact model identifier/version, host, reasoning settings, failed cases, proposed change, held-out results, cost and last test date. Change one factor at a time. Start with the common contract; add only a demonstrated missing cue or example. Re-test on model upgrades and remove unnecessary patches. Never weaken evidence standards, inject artificial urgency, require hidden chain-of-thought, mandate a fixed number of reviews, or impose a universal planning/subagent policy.
+Only introduce a model-specific override after verifying an empirical failure mode. Record exact model ID, host, reasoning/effort setting, failing cases, one isolated change, held-out results, and test date; re-test after model upgrades and prune obsolete overrides. Keep evidence standards intact and avoid injecting artificial urgency, hidden-CoT directives, or fixed review quotas.

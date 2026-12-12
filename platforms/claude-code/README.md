@@ -1,9 +1,12 @@
 # Claude Code adapter
 
-Install the exported `vibe-research` runtime in the skill directory configured by this host. The root `SKILL.md` is the common instruction source. Use the host's explicit skill invocation or a research-specific natural-language request. Route aliases are interpreted by the skill; no additional slash-command registration is provided.
+Install the exported `vibe-research` runtime in Claude Code's configured skills directory. `SKILL.md` serves as the single entry point and loads only the active role and on-demand references; route aliases (`/discuss`, `/assess`, `/figure`, etc.) are interpreted in context rather than registered as separate host commands.
 
-Preserve the discussion-versus-execution decision. Open story/figure design should ask the next useful author question; a complete local edit should proceed directly. Do not route every invocation to assessment, require Goal mode or preload all references.
+## Working well with Claude Opus 5.5 and Fable 5.2
 
-For a known continuing project, recover current artifacts and confirmed decisions. New projects start from the actual request. Use only tools and permissions the host really exposes. See `system/model-adaptation.md` for unavailable browsing, visual inspection, scripts, persistence or isolated review. A host without interactive replies should return the affected author decision and conditional alternatives instead of inventing approval.
+- **Calibrate via `effort`, not prompt hacks:** Use Claude Code's effort settings (`medium` for routine edits/polishing; `high` / `max` for full-manuscript audits, multi-panel figure builds, or deep framing) instead of adding "think carefully" instructions to `CLAUDE.md`.
+- **Keep `CLAUDE.md` lean:** Let `vibe-research` own manuscript workflow rules; keep project `CLAUDE.md` focused on repo paths, build commands, and manuscript-specific conventions so layered rules never conflict.
+- **Finish authorized work end-to-end:** For clear edits or plotting tasks, deliver the finished file and run applicable verification scripts before concluding rather than stopping at diagnosis.
+- **Isolated review via subagents:** When running pre-submission critique on a substantial draft, you may dispatch isolated subagent contexts on the same frozen manuscript packet for genuine multi-lens independence; otherwise label single-thread critique as self-review.
 
-The default is model-neutral. An explicit request for `guided` loads `profiles/guided.md`; there is no automatic model detector or verified model-specific preset. Host/API model settings remain outside this skill.
+Keep open paper or figure design interactive via `discuss`, recover latest artifacts and confirmed decisions in continuing manuscript projects, and adapt honestly to exposed tools (see `system/model-adaptation.md`). Use `guided` explicitly (`profiles/guided.md`) only when a structured pre-delivery working-note check is desired.

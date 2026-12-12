@@ -1,9 +1,11 @@
 # OpenClaw adapter
 
-Install the exported `vibe-research` runtime in the skill directory configured by this host. The root `SKILL.md` is the common instruction source. Use the host's explicit skill invocation or a research-specific natural-language request. Route aliases are interpreted by the skill; no additional slash-command registration is provided.
+Install the exported `vibe-research` runtime in OpenClaw's configured skills directory. `SKILL.md` provides one focused entry point and loads only the active role and needed references; route aliases are interpreted in context rather than registered as separate host slash commands.
 
-Preserve the discussion-versus-execution decision. Open story/figure design should ask the next useful author question; a complete local edit should proceed directly. Do not route every invocation to assessment, require Goal mode or preload all references.
+## Execution and capability notes
 
-For a known continuing project, recover current artifacts and confirmed decisions. New projects start from the actual request. Use only tools and permissions the host really exposes. See `system/model-adaptation.md` for unavailable browsing, visual inspection, scripts, persistence or isolated review. A host without interactive replies should return the affected author decision and conditional alternatives instead of inventing approval.
+- **Match effort to task complexity at the host layer:** Use your host's native model/thinking controls (e.g., Gemini 4 Neon `medium`/`high`/`xhigh`, Gemini 4 Carbon for deep multi-file synthesis, or equivalent frontier reasoning settings) rather than adding redundant reasoning boilerplate to prompts.
+- **Leverage prefix stability:** Keep static workspace instructions stable at the top and feed variable manuscript sections or reviewer packets afterward to preserve prompt caching and avoid rule conflicts.
+- **Handle interactive vs. unattended runs cleanly:** Interactive sessions enter `discuss` for open paper/figure design and execute clear local edits directly. Unattended or scheduled jobs emit `needs_author_decision` with conditional branches for author-owned choices while completing independent inspection and verification.
 
-The default is model-neutral. An explicit request for `guided` loads `profiles/guided.md`; there is no automatic model detector or verified model-specific preset. Host/API model settings remain outside this skill.
+Use only the tools and permissions OpenClaw actually exposes (see `system/model-adaptation.md`), recover latest artifacts and confirmed decisions in continuing projects, and request `guided` explicitly (`profiles/guided.md`) when an explicit pre-delivery working-note pass helps.

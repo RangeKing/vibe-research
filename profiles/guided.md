@@ -1,7 +1,11 @@
 # Guided execution overlay
 
-Load only when selected explicitly by the user or trusted host. This is a candidate execution style, not a verified recommendation for a named model.
+Load when explicitly requested by the user or host (e.g., for high-precision multi-constraint tasks or models that benefit from an explicit pre-delivery check).
 
-For the active task, record the evidence inputs, confirmed decisions, output and acceptance checks in a compact working note. Apply the chosen role. Before delivery, compare the result with that note: numerical invariants, supported claims, scope and requested format. Repair concrete mismatches, then finish. For discussion, track one unresolved decision and update it from the answer before moving downstream.
+Before writing or editing, capture four items in a compact working note:
+1. Inspected evidence inputs and key invariants (values, units, sample sizes, uncertainty).
+2. Confirmed author decisions and modification scope.
+3. Requested deliverable and format.
+4. Concrete acceptance checks to run before finishing.
 
-Keep the note internal unless useful as a handoff. Do not add an interview to a settled task, duplicate every checklist, expose private reasoning, or change scientific standards. Do not create extra artifacts for a trivial edit.
+Execute the active role, then compare the finished output item by item against that working note, fix any concrete mismatch, and deliver. In discussion turns, track the single active decision and carry the user's answer directly into downstream work. Keep the working note internal unless a handoff needs it, and skip extra artifacts on local edits.
