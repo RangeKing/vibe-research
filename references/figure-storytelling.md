@@ -1,25 +1,33 @@
 # Scientific figure design and verification
 
-## Settle the visual question
+## Start from the figure-level claim
 
-A figure should answer a scientific question with real evidence. Before final plotting, determine its take-home claim, data basis, comparison/denominator, uncertainty and panel roles. When these are open, use discussion to choose with the author. Do not start a palette interview when the important uncertainty is what the figure means. Use `templates/figure_brief.md` for substantial designs.
+Begin with one sentence (with a verb) stating what the figure establishes, plus what observation could overturn it — not with a list of datasets or metrics. Settle data basis, comparison/denominator, uncertainty, and panel roles before writing plotting code. When the visual message or panel story is genuinely open, use `discuss`; when specified or delegated, execute directly while reusing established language/backend, generator, and target dimensions. Use `templates/figure_brief.md` for substantial designs.
 
-Reuse choices already established in the task: language/backend, generator, dimensions, journal and content type. A fully specified request proceeds directly. For delegated design, choose reversible visual details and state assumptions. Commitments to new analyses or unsupported causal diagrams require separate discussion.
+## Multi-panel evidence architecture
 
-## Design around evidence
+Give panels **complementary inferential roles** rather than repeating the same finding across mirror metrics (e.g., `R² -> R² pairwise tests -> MAPE -> MAPE pairwise tests`). Pick the smallest set of distinct roles the claim needs:
 
-Give panels complementary inferential jobs. Prefer direct comparisons and legible uncertainty over decorative dashboards. Show units, effect sizes, denominators and sample/model/scenario basis where they are needed to interpret the result. Distinguish observations from predictions and mark extrapolated or evidence-insufficient regions.
+`setup/schematic` · `representative instance` · `primary quantitative evidence` · `baseline/control` · `decomposition` · `stratification` · `orthogonal validation` · `perturbation/stress test` · `boundary/failure case` · `mechanistic evidence`
 
-For maps, preserve geometry, scale semantics and scope. Use color for meaning and accessibility; never choose ranges to exaggerate effects. For trajectories and uncertainty bands, reserve space for legends or direct labels so they do not hide data. A reference paper's functional design can inspire an adaptation; copied pixels, palettes or layout do not establish scientific quality.
+Four portable figure archetypes:
+- **Validation envelope:** define capability -> establish it -> probe distinct failure modes -> attack and bound it.
+- **Scale-to-instance:** global map or distribution -> quantity/scale -> internal structure -> diagnostic concrete example.
+- **Discovery sequence:** hypothesis -> decisive test -> analysis -> refined test or mechanism.
+- **Capability ladder:** learned behavior -> fair baseline comparison -> stress-test under harder regimes -> generality boundary.
 
-Keep title, detailed explanation, caveats and attribution in a separate legend for ordinary manuscript figures unless the target format specifies otherwise. A graphical abstract or conceptual schematic may legitimately need an internal headline. Verify the exact journal/format requirements rather than hard-coding flagship rules.
+Apply two structural tests:
+- **Panel necessity test:** cover a panel mentally. If the figure-level inference stays intact, merge it, move it to Extended Data/SI, or remove it — while keeping conclusion-changing negative results or failure boundaries visible in the main figure.
+- **Across-figure claim escalation:** each successive figure should answer the deeper question created by the preceding figure rather than re-demonstrating that the method works well.
+
+## Visual hierarchy and scientific encoding
+
+Let evidence hierarchy drive visual hierarchy: give decisive evidence the hero position or largest area, keep baselines and controls quieter yet legible, and maintain consistent condition, color, and uncertainty mappings across panels. Show units, effect sizes, denominators, and sample/model/scenario basis wherever needed for interpretation. Clearly separate empirical observations, model predictions, extrapolated regions, and conceptual schematics.
+
+For maps, preserve projection geometry and scale semantics. For dense trajectories and uncertainty bands, reserve clean space for direct labels or legends. Keep global titles, narrative caveats, and full statistical details in editable manuscript legends for ordinary data figures; graphical abstracts and conceptual schematics may carry concise internal headlines. Adapt functional ideas from inspected peer figures without copying palettes or layouts blindly.
 
 ## Implement and inspect
 
-Edit the source generator when available. Preserve editable code, inputs and export settings. Do not invent data to make a convincing panel. Clearly label illustrative schematics and never substitute them for measured results.
+Modify the established source generator when present and keep editable code, source data, and export settings intact. Inspect the actual rendered figure at intended printed size whenever visual tools are available, verifying scientific agreement with text/data, statistical encoding, legibility, alignment, clipping, color semantics, and legend/data separation.
 
-Inspect the actual final rendered figure at intended physical size. Check scientific implication, figure-text-data agreement, statistical encoding, readable type, panel balance/alignment, clipping, aspect ratio, color scale, whitespace and legend/data overlap. Source-code inspection alone cannot establish rendered quality.
-
-Existing optional utilities remain available under `scripts/`: `figure_code_smoke_check.py`, `figure_legend_overlap_check.py`, `figure_scale_smoke_check.py`, `figure_whitespace_smoke_check.py` and `svg_layout_smoke_check.py`. Read a utility's usage before calling it; its output proves only its stated checks. Do not label a plot scientifically validated because a layout script passed. Record unavailable dependencies or visual access instead of claiming success.
-
-After a consequential change, rerender and recheck the affected figure. Close a recorded defect only against that final version. Deliver the requested source/export/legend or a design brief, according to scope; planning alone does not authorize production or paid image generation.
+Optional deterministic utilities live under `scripts/` (`figure_code_smoke_check.py`, `figure_legend_overlap_check.py`, `figure_scale_smoke_check.py`, `figure_whitespace_smoke_check.py`, `svg_layout_smoke_check.py`). Check usage before invoking and report both automated results and rendered visual inspection accurately. Rerender and recheck after any substantive layout or data edit.

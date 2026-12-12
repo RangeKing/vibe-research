@@ -1,33 +1,40 @@
-# Figure production details
+# Figure production and printed-size QA
 
-Load for an actual figure implementation or production audit, after the scientific brief is settled. Use checks applicable to the artifact; do not run an unrelated tool merely because it is listed here.
+Load for figure implementation or production QA after the scientific brief is settled. Run only checks applicable to the artifact.
 
-## Labels, captions and layout
+## Printed size, typography, and editable exports
 
-For ordinary manuscript artwork, keep the global title, narrative explanation and long caveats in editable manuscript legends unless the exact target format requires otherwise. Retain panel letters, axes, units, scale bars, decoding keys and interpretation-essential statistical annotations. Graphical abstracts and conceptual diagrams may need short internal headlines.
+Judge every font and stroke at **final printed manuscript size**, not by nominal `fontsize` in source code:
+- Keep rendered body/tick/legend text readable at target column width (typically 5–7 pt for dense multi-panel journal figures; enforce a rendered glyph floor of at least 5 pt, remembering that mathtext superscripts/subscripts scale ~0.7× — use Unicode like `R²` or increase parent size).
+- Draw at target physical width (converting TeX pt `1/72.27 in` to PDF pt `1/72 in` when matching LaTeX `\textwidth`) so placement avoids unintended rescaling (e.g., tight-cropped exports stretched by `\includegraphics[width=\textwidth]`).
+- Keep vector text editable (`svg.fonttype = "none"`, `pdf.fonttype = 42` in Matplotlib; `svglite` / `cairo_pdf` in R).
+- Keep global titles, narrative caveats, and long explanations in manuscript captions for ordinary data figures; retain panel letters, axes, units, scale bars, decoding keys, and essential statistical cues inside the artwork.
 
-Define panel rectangles, text bounds and reserved legend space before fixing coordinates. Wrap or shorten labels before shrinking type. Standard plot-layout engines and reusable SVG text/container helpers reduce clipping risk, but the final export still needs inspection. Reclaim space left by removed titles/footers; avoid wide blank margins and panels too small for their scientific job.
+## Panel alignment, layout, and legend geometry
 
-## Legend geometry
+- Align shared rows and columns by **final plot-area rectangles** and keep repeated gutters uniform (unequal tick-label widths must not shift inner axes boxes). Anchor outside bold panel letters with fixed physical point offsets rather than axes fractions so tall and short panels align cleanly.
+- Define panel bounds and reserved legend space before placing annotations; wrap or shorten labels before shrinking font size, and set explicit round tick steps after resizing.
+- For dense curves or uncertainty bands, prefer direct series labels or a reserved external legend row/column. Verify in-axes legends against final rendered curves, error bars, and intervals — derive annotation coordinates from `max(center + spread) + margin` rather than hardcoded constants, and avoid opaque white boxes that cut through data lines.
+- For Python/Matplotlib figures, `scripts/figure_legend_overlap_check.py` provides `assert_no_legend_data_overlap(fig)` and a factory interface; run it after final layout draw and also inspect the exported file.
 
-Prefer direct series labels or a reserved external legend row/column for dense trajectories and uncertainty bands. An external anchor without allocated space can still clip. An in-axes legend must be checked against the final curves, markers, bars, intervals and annotations. `loc="best"`, smaller fonts and a translucent background do not establish zero overlap.
+## Uncertainty, paired views, maps, and color semantics
 
-The retained `scripts/figure_legend_overlap_check.py` provides `assert_no_legend_data_overlap(fig)` and a generator-factory interface. Read its usage and import it from the actual installed skill path. Draw the final canvas after labels, fonts, limits and layout are settled, then run the check. Inspect the saved file as well: export-time layout or cropping may differ. Do not label unsupported artist types as tested without verifying the utility's coverage.
+- Encode consistent spread/uncertainty definitions across all comparable aggregate panels (seeds, folds, subjects, replicates) and document any deliberate exception.
+- When repeated units are matched and between-unit variance masks the within-unit effect, pair marginal summaries with a **paired-difference view**.
+- Preserve geographic projection and aspect ratio on maps, and align marginal histogram bins, axes, and totals with the map they summarize.
+- Match sequential/diverging palettes to variable semantics and reference points, keep comparable panels on shared scales when science requires it, and verify color-vision safety, grayscale legibility, and visual salience (hero evidence visually stronger than neutral baselines).
 
-## Maps, ranges and accounting
+## Quantitative and image-integrity minimums
 
-Preserve geographic projection/aspect and distinguish geographic coordinates from projected units. Avoid stretching a world map into an arbitrary panel rectangle. Marginal distributions must use compatible bins, axes and source totals where they are intended to describe the same map.
+- **Quantitative panels:** record `n` unit (biological vs. technical replicates), center and spread statistics, test/model, multiple-comparison correction, and source-data trace.
+- **Microscopy, gels, or image panels:** include calibrated scale bars (not magnification alone), keep adjustments global and transparent, and record raw-to-processed provenance, crops, stitching, and any reuse across figures.
 
-Keep scales comparable across panels when the science requires it. Do not automatically stretch a color scale to the observed range merely because part of the colorbar is unused; explain fixed reference ranges and observed coverage. Use sequential/diverging semantics appropriate to the variable and reference point. Check whether threshold colors imply categories actually supported by the data.
+## Utilities and closeout
 
-Verify that maps, histograms, totals, captions and source data use the same population/area/aggregation basis or clearly explain a deliberate difference. Label biological versus technical replicates, representative examples, error-bar definitions and statistical tests when needed. Check duplicated panels, unjustified exclusions, misleading axes, undisclosed processing and synthetic images presented as empirical data.
+- `scripts/figure_code_smoke_check.py`: Python source patterns (embedded titles, unverified legend placement).
+- `scripts/figure_legend_overlap_check.py`: Matplotlib legend-vs-data rendered geometry.
+- `scripts/svg_layout_smoke_check.py`: SVG text/container bounds and layout checks.
+- `scripts/figure_whitespace_smoke_check.py`: raster content bounds and excessive whitespace diagnostics.
+- `scripts/figure_scale_smoke_check.py`: source-data range-use diagnostics (interpret warnings scientifically).
 
-## Applicable tools and closeout
-
-- `scripts/figure_code_smoke_check.py`: common Python source patterns, including embedded titles and unverified legend placement.
-- `scripts/figure_legend_overlap_check.py`: supported legend/data rendered geometry.
-- `scripts/svg_layout_smoke_check.py`: supported SVG text/layout conditions.
-- `scripts/figure_whitespace_smoke_check.py`: raster content bounds and whitespace risks.
-- `scripts/figure_scale_smoke_check.py`: range-use diagnostics from source data; warnings require scientific interpretation.
-
-Record tool versions/options, checks actually run and remaining limitations. Rerender after substantive changes and inspect at intended physical size. Passing production checks establishes only those checks, never scientific validity or publication readiness. Preserve editable source, caption and data provenance in the authorized deliverables.
+Record checks run, tool options, and any uninspected surface or missing runtime. After any substantive change, rerender and visually inspect at final physical size; deliver editable source, exports, and caption notes matched to scope.
