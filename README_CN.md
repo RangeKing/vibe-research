@@ -25,16 +25,49 @@
 
 也可直接写 `/discuss`、`/assess`、`/compare`、`/figure`、`/polish`、`/revise` 等任务别名（由 skill 在上下文中识别，不依赖宿主注册命令）。在 Codex 中可用 `$vibe-research` 显式调用。
 
-## 安装与验证
+## 安装
 
-脚本仅需 Python 3.10+：
+内置校验脚本仅需 Python 3.10+。推荐使用导出脚本生成干净的运行时目录（只包含 `runtime-files.json` 中声明的文件，不带入 `.git/`、`tests/`、`evals/` 与维护文档）。
 
-```bash
-python3 scripts/quick_validate.py .
-python3 scripts/export_skill.py /你的技能目录/vibe-research
+### 方式一：通过 Claude Code / Codex / Antigravity 等 Agent 自动安装
+
+直接把下面这段提示词发给 **Claude Code**、**Codex**、**Antigravity** 或其他具备终端能力的 Agent 即可完成克隆、导出与校验：
+
+```text
+请从 https://github.com/RangeKing/vibe-research.git 为我安装 vibe-research skill 到我的技能目录（可按需指定为 ~/.agents/skills、~/.claude/skills 或 ~/.codex/skills）：
+1. 将仓库克隆到临时目录并运行 `python3 scripts/quick_validate.py .`。
+2. 使用 `python3 scripts/export_skill.py <技能目录>/vibe-research` 导出纯净运行时（如果目标目录已存在旧版本且无本地修改，请先导出到临时目录校验通过后再替换）。
+3. 运行 `python3 <技能目录>/vibe-research/scripts/quick_validate.py <技能目录>/vibe-research` 验证安装并输出 `VERSION`。
 ```
 
-导出目标必须是不存在的新目录且名为 `vibe-research`，只复制 `runtime-files.json` 声明的运行时文件，绝不覆盖已有安装。
+如果习惯使用 Node.js 18+ 的 `skills` CLI，也可以直接执行：
+
+```bash
+npx skills add RangeKing/vibe-research
+```
+
+### 方式二：手动安装（导出纯净运行时）
+
+```bash
+git clone https://github.com/RangeKing/vibe-research.git
+cd vibe-research
+python3 scripts/quick_validate.py .
+python3 scripts/export_skill.py ~/.agents/skills/vibe-research
+python3 ~/.agents/skills/vibe-research/scripts/quick_validate.py ~/.agents/skills/vibe-research
+```
+
+按你使用的宿主选择目标技能目录：
+
+| 宿主 / Agent | 全局技能目录 | 项目级目录 |
+|---|---|---|
+| 跨 Agent 通用（推荐） | `~/.agents/skills/vibe-research` | `.agents/skills/vibe-research` |
+| Antigravity | `~/.agents/skills/vibe-research` 或 `~/.gemini/config/skills/vibe-research` | `.agents/skills/vibe-research` |
+| Claude Code | `~/.claude/skills/vibe-research` | `.claude/skills/vibe-research` |
+| Codex | `~/.codex/skills/vibe-research` | `.agents/skills/vibe-research` |
+
+导出目标必须是不存在的新目录且名为 `vibe-research`，`export_skill.py` 不会覆盖已有安装。升级旧版本前请先备份本地改动，移除旧目录（或导出到临时目录校验后再替换），然后重新运行验证命令。
+
+## 开发与验证
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py'

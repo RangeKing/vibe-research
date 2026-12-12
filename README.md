@@ -30,16 +30,49 @@ In Codex, invoke explicitly with `$vibe-research`; other hosts expose their nati
 
 Local tasks finish cleanly in chat. Substantial or continuing projects can save optional artifacts using `templates/` (`manuscript_state.md`, `journal_comparison.md`, `research_decisions.md`, `figure_brief.md`, `review_reply.md`, `campaign_checkpoint.md`, and optional `research_state.json`).
 
-## Install a clean runtime
+## Installation
 
-Python 3.10+ is needed only for the bundled verification scripts. From the repository:
+Python 3.10+ is required only for the bundled validation and verification scripts.
 
-```bash
-python3 scripts/quick_validate.py .
-python3 scripts/export_skill.py /path/to/your/skills/vibe-research
+### Option 1: Automatic installation via AI agent (Claude Code / Codex / Antigravity)
+
+Paste the following prompt directly into **Claude Code**, **Codex**, **Antigravity**, or another shell-capable coding agent:
+
+```text
+Install the vibe-research skill from https://github.com/RangeKing/vibe-research.git into my skills directory (replace with your target path if needed, e.g. ~/.agents/skills, ~/.claude/skills, or ~/.codex/skills):
+1. Clone the repository into a temporary folder and run `python3 scripts/quick_validate.py .`.
+2. Export a clean runtime with `python3 scripts/export_skill.py <skills_dir>/vibe-research` (if an older copy exists without local edits, stage to a temp directory, validate it, and swap cleanly).
+3. Verify the installed copy by running `python3 <skills_dir>/vibe-research/scripts/quick_validate.py <skills_dir>/vibe-research` and confirm `VERSION`.
 ```
 
-The destination must be a new directory named `vibe-research`; the exporter never overwrites an existing installation and includes only files declared in `runtime-files.json`.
+If you prefer the Node.js `skills` CLI (Node.js 18+), you can also install via:
+
+```bash
+npx skills add RangeKing/vibe-research
+```
+
+### Option 2: Manual installation (clean runtime export)
+
+Clone the repository and export only the files declared in `runtime-files.json` (excluding `tests/`, `evals/`, `docs/`, and `.git/`):
+
+```bash
+git clone https://github.com/RangeKing/vibe-research.git
+cd vibe-research
+python3 scripts/quick_validate.py .
+python3 scripts/export_skill.py ~/.agents/skills/vibe-research
+python3 ~/.agents/skills/vibe-research/scripts/quick_validate.py ~/.agents/skills/vibe-research
+```
+
+Choose the skill directory used by your host:
+
+| Host / Agent | Global skills directory | Project-local directory |
+|---|---|---|
+| Shared cross-agent (recommended) | `~/.agents/skills/vibe-research` | `.agents/skills/vibe-research` |
+| Antigravity | `~/.agents/skills/vibe-research` or `~/.gemini/config/skills/vibe-research` | `.agents/skills/vibe-research` |
+| Claude Code | `~/.claude/skills/vibe-research` | `.claude/skills/vibe-research` |
+| Codex | `~/.codex/skills/vibe-research` | `.agents/skills/vibe-research` |
+
+The destination must be a new directory named `vibe-research`; `export_skill.py` intentionally refuses to overwrite an existing installation. When upgrading, back up any local edits, remove the old directory (or stage into a temporary path and swap), then re-run the export and validation commands.
 
 ## Develop and verify
 
