@@ -1,7 +1,7 @@
 # Systematic-review support
 
-Apply only to an actual systematic review or a request to plan one. Establish the review question, eligibility, information sources, search/screening scope, synthesis method and protocol status. Discuss consequential unresolved design choices; do not invent searches, exclusions or protocol registration.
+Apply when planning, drafting, or auditing an actual systematic review. Establish the review question, eligibility criteria, information sources, search/screening scope, synthesis method, and protocol registration status; surface genuinely open design choices to the author and keep all searches, exclusions, and registrations strictly grounded in real records.
 
-Use the relevant current reporting guidance for the review type and journal when available. Distinguish an official requirement from a recommended reporting practice. Check consistency among Methods, screening records, included studies, synthesis tables and any flow diagram. Every numerical flow count needs a traceable record; missing counts remain unknown until supplied or derived transparently.
+Verify current reporting guidance (e.g., PRISMA or the discipline-appropriate extension) for the target journal, separating binding requirements from recommended practice. Cross-check numerical consistency across Methods, screening logs, included studies, synthesis tables, and flow diagrams so every flow count traces to a supplied record (mark missing counts `unknown`).
 
-Assess evidence quality, heterogeneity, limitations and claim scope appropriate to the synthesis. Do not portray a narrative summary as a completed systematic review. Figure design, drafting and assessment use their normal routes with these domain checks added only when needed. A report should preserve the actual search date and coverage limits rather than imply an automatically comprehensive literature search.
+Assess evidence quality, heterogeneity, bias, and claim scope appropriate to the synthesis, preserving actual search dates and coverage boundaries. Route figure design, drafting, and general assessment through their normal modules with these domain checks layered on top.

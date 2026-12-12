@@ -1,7 +1,7 @@
 # De-risk
 
-Identify the strongest plausible failure of the current claim or plan. Use `references/research-credibility-story-kernel.md`. Distinguish missing evidence, flawed inference, implementation error, external-validity limits and unreasonable reviewer demands.
+Identify the strongest plausible failure modes of the current claim, design, or revision plan using `references/research-credibility-story-kernel.md`. Distinguish missing evidence, flawed inference, implementation errors, external-validity limits, and out-of-scope reviewer demands.
 
-Propose the smallest discriminating analysis, negative control, comparison or validation step. State what each possible outcome would change. Do not demand an experiment inappropriate to the study design. Discuss new data collection, costly work and author commitments before treating them as agreed.
+Propose the smallest discriminating analysis, negative control, robustness check, or comparison that matches the study design, and state explicitly what each outcome would change. Flag new data collection or costly commitments as author decisions rather than assumed actions.
 
-Deliver a short risk-to-test map with evidence, consequence, feasible action and acceptance condition. Preserve valid conclusions when a limitation affects only precision or scope.
+**Done when:** the author has a prioritized risk-to-test map linking each vulnerability to its evidence basis, consequence for the central claim (preserving conclusions unaffected by precision/scope limits), minimal discriminating test, and pass/fail condition.

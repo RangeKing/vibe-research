@@ -1,35 +1,39 @@
 # Comparison with published papers in the same journal
 
-## Start with scientific comparability
+## Establish scientific comparability
 
-Profile the candidate's question, study design/evidence type, scale, claim scope, content type and figure program. Preserve papers explicitly selected by the user. For a substantial venue-gap analysis, search the target journal for the closest published peers, usually a small set of two or three complementary papers when accessible. This is a practical default, not a quota. One defensible comparator with disclosed limits is better than padded matches.
+Profile the candidate's question, study design, scale, claim scope, content type, and figure program. Keep every comparator selected by the user. For a substantial venue-gap comparison, aim for two or three complementary same-journal published peers when accessible; one strong comparator with clear limits beats padded matches.
 
-Prefer same journal and content type, then question/method/evidence similarity, relevant scale and inspectability; use recency as a tie-breaker. An older close methodological peer can be more useful than a recent unrelated paper. Record search date, queries, candidates considered, selection reasons and important exclusions. Verify publication identity and distinguish published work from preprints. If only adjacent journals or mismatched types are accessible, label the comparison limited and explain exactly what can transfer.
+Rank candidate peers by: same journal and content type -> question/method/evidence similarity -> relevant scale and inspectability -> recency as tie-breaker. Record search date, queries, candidates considered, selection rationale, and notable exclusions. Verify publication status (published article vs. preprint, noting any corrections or retractions found). When only adjacent journals or different content types are accessible, label transfer limits explicitly.
 
-Do not select peers solely to favor a preconceived conclusion. Check for corrections or retraction notices when discovered during verification. Published examples are selected successes and may contain weaknesses; they do not estimate acceptance odds or define universal requirements.
+Select peers for scientific relevance rather than a predetermined verdict. Remember that published papers illustrate practice and may carry their own weaknesses; they never set binding quotas or acceptance odds.
 
-## Inspect the surfaces being compared
+## Inspect and separate sources
 
-Record access separately for abstract, body text, figures, captions, Methods, SI and source data. Metadata, thumbnails and filenames cannot support claims about unseen content. Follow actual figure and supplement links when available. A missing peer supplement is an unknown comparator surface, not a penalty against the candidate. If no adequate peer is accessible, deliver the candidate assessment and a transparent comparison limitation.
+Track actual access separately across abstract, body text, figures, captions, Methods, SI, and source data. Follow full figure and supplement links when accessible, and ground observations strictly in inspected surfaces. When a peer surface or full text is inaccessible, record it as a comparison limit rather than a candidate defect.
 
-Official current author instructions define binding format requirements. Peer observations illustrate practice. General scientific reasoning determines whether a pattern is necessary for this candidate. Keep these three sources and your inference visibly separate. Do not import flagship Nature rules into another journal or infer Article/Analysis identity from a title alone.
+Keep four bases visibly separate:
+- **Official requirement:** current author guidelines for the exact target journal and content type.
+- **Peer observation:** directly observed practice in an inspected published comparator.
+- **Scientific standard:** methodological or inferential necessity for this study's claim.
+- **Inference:** your judgment on whether a pattern transfers here.
 
-## Make the comparison concrete
+## Make each difference concrete
 
 For each meaningful dimension, record:
+- the candidate's exact passage, figure/panel, method, table, or source-data location;
+- the peer's exact location and observed practice;
+- classification (`gap`, `strength`, `justified_difference`, `optional`, or `unknown`);
+- why the difference matters for this study's scientific question;
+- the proposed change or design choice and its verifiable acceptance check.
 
-- the candidate's exact passage, figure/panel, method, table or source-data location;
-- the peer's exact location and directly observed practice;
-- the substantive difference and whether it is a gap, justified divergence, strength, optional improvement or unknown;
-- why the difference matters for this scientific question;
-- the proposed repair or design choice and its acceptance check.
+Focus on dimensions that affect scientific weight and reader comprehension: contribution and claim scope, study design and controls, validation and rival explanations, uncertainty and external validity, argument flow, figure inferential roles and statistical encoding, captions, Methods/SI detail, and claim-critical references.
 
-Compare contribution and claim scope; study design and controls; validation and alternative explanations; uncertainty and external validity; narrative structure; figure inferential roles and statistical encoding; captions; Methods/SI detail; and reference support only when relevant and inspectable.
-
-Examples of useful transfer: a peer exposes subgroup uncertainty that the candidate's main claim depends on; an effect plot reveals the relevant comparison more directly than the candidate's map; a Methods paragraph omits the transform needed to reproduce a headline result. Examples of weak transfer: copying colors, matching word count without a rule, adding panels or citations just to match a published count, or demanding the peer's experiment for a different estimand.
+**High-value transfer:** a peer exposes subgroup uncertainty that governs the claim; an effect plot communicates the core comparison more directly than a map; Methods specifies a transform required to reproduce a headline number.
+**Low-value imitation to skip:** copying palettes, matching unmandated word/panel/citation counts, or demanding a peer's experiment for a different estimand.
 
 ## Deliver and refresh
 
-Use `templates/journal_comparison.md` for substantial work. Connect actionable differences to stable finding IDs in the manuscript state; keep one authoritative issue record. Prioritize the few changes with the largest scientific or communication value. Preserve explicit reasons for intentional differences. Do not introduce a weighted sum, points, acceptance percentage or a mandatory imitation checklist.
+Use `templates/journal_comparison.md` for substantial comparisons and share stable finding IDs with `manuscript_state.md`. Prioritize the few changes with the largest scientific or communication payoff while preserving justified divergences.
 
-On revision, reinspect changed candidate locations and affected comparisons. Preserve the previous comparator basis for interpretation, or explain why it changed. Discuss choices that alter the central question, evidence program or governing target before implementation.
+On reassessment, reinspect changed candidate locations against the same comparator basis (or note explicitly why the comparator set changed). Discuss changes that alter the central question, evidence program, or target journal before implementing them.

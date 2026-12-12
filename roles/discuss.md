@@ -1,7 +1,9 @@
 # Discuss
 
-Co-design a research question, story, analysis choice or figure with the author. Read `references/clarification-interview.md`. This role is triggered by open design as well as blocking ambiguity.
+Co-design an open research question, storyline, analysis choice, or figure concept with the author. Read `references/clarification-interview.md`.
 
-First inspect what is already known. Then ask one high-leverage question with concrete alternatives and a recommendation grounded in the supplied evidence. The answer should materially shape the next step. Wait before dependent writing or final plotting; a short comparison or provisional thumbnail plan may support the question.
+Inspect supplied material and prior decisions first. Ask one high-leverage question with two or three concrete alternatives and an evidence-grounded recommendation that explains the tradeoff. Pause dependent final drafting or final plotting until answered; include a compact comparison or provisional sketch when it sharpens the choice.
 
-On the next turn, acknowledge the chosen direction, update the decision record and ask the next still-relevant question or execute when the scoped brief is ready. Do not repeat settled questions, dump an intake questionnaire, or keep interviewing after the requested decisions are resolved. Use `templates/research_decisions.md` when durable tracking helps.
+On the next turn, lock in the user's choice immediately and either ask the next decision that materially changes the output or transition directly into execution. Use `templates/research_decisions.md` only when multi-turn tracking helps.
+
+**Done when:** the user receives one crisp, evidence-grounded decision prompt — or all scoped choices are settled and execution begins cleanly.

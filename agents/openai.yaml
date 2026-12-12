@@ -1,4 +1,4 @@
 interface:
   display_name: "Vibe Research"
-  short_description: "Discuss, assess, compare and improve research manuscripts"
-  default_prompt: "Use $vibe-research for this research task. Inspect the supplied evidence and confirmed decisions. For open manuscript or figure design, discuss the highest-impact unresolved choice with me before dependent execution. For a clear task, proceed directly. Assess concrete evidence and published-peer gaps without numerical readiness scores. Match my requested scope and deliverable."
+  short_description: "Discuss, assess, compare, visualize, and revise research manuscripts"
+  default_prompt: "Use $vibe-research for this research task. Inspect supplied evidence and confirmed decisions first. For genuinely open manuscript or figure design choices, discuss the highest-leverage decision with concrete options and a recommendation before dependent work. For clear or delegated tasks, execute directly to a verified deliverable matched to my requested scope."

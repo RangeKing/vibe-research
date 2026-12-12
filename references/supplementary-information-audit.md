@@ -1,27 +1,25 @@
 # Supplementary Information and reproducibility audit
 
-Use when creating, editing or checking SI or Methods details, or when reviewing a complete submission package. Preserve existing correct technical detail. A smoother narrative cannot substitute for promised evidence, equations or tables.
+Load when creating, editing, or auditing Methods or Supplementary Information (SI), or reviewing a full submission package. Preserve accurate technical detail — smoother prose complements rather than replaces equations, tables, and protocols needed for reproduction.
 
-## Establish what this study needs
+## Reconstructability crosswalk
 
-Trace main-text, caption and reviewer references to supplementary notes, figures, tables, equations, datasets and validation results. Inventory actual items and compare with any prior detailed supplement. Identify omitted, renamed and stale entries. Match terminology and numbering after any reordering.
+Trace every main-text, caption, and reviewer reference to its corresponding supplementary note, figure, table, equation, dataset, or validation result. Compare against any prior detailed supplement to catch omitted, renamed, or stale pointers, and synchronize terminology and numbering after edits.
 
-For applicable technical analyses, check:
+Check the technical layers that apply to this study so an independent reader can reconstruct the reasoning without author chat history:
 
-- **Inputs:** dataset identity, version/date, access/provenance, selection/exclusion rules and native resolution when relevant.
-- **Preprocessing:** transforms, joins, harmonization, unit conversion, spatial/temporal aggregation and missing-data treatment.
-- **Notation:** variables, units, source fields, transforms, normalization and class labels used in equations and figures.
-- **Mathematics:** displayed equations or logical predicates needed to reconstruct inclusion rules, models, indices, rankings, class assignments and uncertainty propagation. Scientific scores within a study remain legitimate quantitative results; the retired manuscript-readiness scoring system is separate.
-- **Parameters:** coefficients, weights, thresholds, overrides, sources/derivations and the reason for sensitivity ranges.
-- **Validation/sensitivity:** what varies, what stays fixed, evaluation data, controls, uncertainty, what an outcome would invalidate and the limits of the chosen checks.
-- **Output crosswalk:** which method and source-data locations generate each relevant panel, table and headline claim.
+- **Inputs:** dataset identity, version/date, provenance, inclusion/exclusion rules, and native resolution.
+- **Preprocessing:** transforms, joins, harmonization, unit conversions, spatial/temporal aggregation, and missing-data handling.
+- **Notation:** variables, units, source fields, normalization, and class labels matched across equations, text, and figures.
+- **Mathematics:** formal equations or explicit logical predicates defining models, inclusion rules, indices, rankings, class assignments, and uncertainty propagation.
+- **Parameters:** coefficients, weights, thresholds, overrides, sources/derivations, and sensitivity-range rationale.
+- **Validation and sensitivity:** what varies, what stays fixed, controls, evaluation data, uncertainty, falsification criteria, and test limits.
+- **Output crosswalk:** which method steps and source data produce each main panel, table, and headline claim.
 
-These are applicability checks, not a demand for every manuscript to contain every table or analysis. Inspect whether a critical reader can reconstruct the actual reasoning without access to author chat history.
+Apply checks selectively by study design rather than treating every layer as a universal checklist.
 
-## Repair and delivery
+## Repair and verification
 
-Restore required source tables, formulas and definitions before style edits. Resolve every promise or explicitly revise it within the authorized scope. Keep legitimate software, version, code/data identifiers and required citations; remove accidental local paths and workflow chatter from submission-facing prose.
+Restore missing source tables, equations, and definitions before style edits, and align every main-text promise with its actual SI target. Keep legitimate software names, versions, code/data identifiers, and required citations while removing local filesystem paths and draft-management notes from submission-facing text.
 
-Use real equations and tables appropriate to the requested format. For DOCX, `scripts/docx_equation_smoke_check.py` can count Office Math/table objects; it cannot prove every formula is correct or legible. Inspect the delivered artifact when capable and report unavailable checks honestly.
-
-Record located problems, unknowns and acceptance checks in the current manuscript state. A missing equation needed for reproduction is a concrete finding. No numeric readiness cap is applied, and file existence alone cannot close a scientific issue.
+Use native equations and tables for the requested output format. For DOCX deliverables containing equations, run `scripts/docx_equation_smoke_check.py` to verify Office Math objects and table presence, then visually inspect the rendered pages when possible and note any checks you could not run. Link concrete reproducibility gaps (such as a missing formula needed to reproduce a headline figure) to `manuscript_state.md` with clear acceptance checks.

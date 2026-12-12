@@ -1,29 +1,29 @@
 # Claim-specific reference and parameter audit
 
-Use for a requested citation/provenance review, new factual or numerical claims, or a substantial submission-package assessment. A journal name in a local polish request does not trigger this audit. Apply checks to the active scope and avoid universal reference-count quotas.
+Load for a requested citation or provenance review, new factual/numerical claims, or a whole-package submission audit. Scope checks to the active passage or manuscript without imposing arbitrary bibliography quotas.
 
-## Coverage
+## Claim-bucket coverage
 
-Inspect the relevant claim buckets: scientific problem and significance; nearest competing and methodological work; population/region/system-specific context; data and measurement sources; methods and validation; alternative explanations and limitations; and quantitative parameter provenance. A citation to a broad report may provide context while leaving a specific causal, methodological or population claim unsupported.
+Check coverage across the buckets relevant to the text: scientific problem and significance; nearest competing and methodological precedents; population/region/system context; data and measurement sources; methods and validation; alternative explanations and limitations; and quantitative parameter provenance. Watch for broad review citations that provide background while leaving a specific causal, methodological, or population claim unbacked — and check for important contradictory or qualifying literature, not only confirming work.
 
-Record the specific claim and its candidate location, the cited source and inspected location, how their scope and evidential strength align, and the necessary repair. Check meaningful missing or contradictory work, not only supporting papers. Do not add same-journal references simply to signal affinity, or add citations to match a comparator's count.
+For each checked claim, record its location, the cited source and inspected location, alignment of scope and evidential strength, and any repair needed. Choose the minimum adequate, directly relevant source set rather than stacking citations for optics.
 
 ## Source support labels
 
-- `direct`: inspected evidence supports this claim at the stated scope.
-- `partial`: only part of the claim, population, method or interpretation is supported.
-- `background`: relevant context without direct support for the particular assertion.
-- `limiting_or_contradictory`: the source narrows or challenges the claim.
-- `unverified`: access or inspection is insufficient for the proposed use.
+- `direct`: inspected evidence supports the claim at its stated scope.
+- `partial`: supports only part of the claim, population, method, or interpretation.
+- `background`: useful context without direct support for the specific assertion.
+- `limiting_or_contradictory`: narrows or challenges the claim.
+- `unverified`: access or inspection was insufficient to judge support.
 
-A title match, citation count or thumbnail is not direct evidence. An abstract may support a narrow abstract-level statement; it does not establish inspection of Methods or results absent from that abstract. Record the actual access and source version.
+Match the label to what was actually inspected: an abstract supports narrow abstract-level facts, whereas Method or numerical verification requires inspecting the full text or data. Record access limits and source versions accurately.
 
 ## Parameter provenance
 
-For each material coefficient, threshold, conversion factor, weight, prior, scenario bound or sensitivity range, record value, unit, analytical role, source or transparent derivation, scope match, uncertainty and sensitivity rationale. Distinguish literature-backed quantities, author data, mathematical derivations and openly chosen design assumptions. A design choice must be disclosed and justified; it cannot be presented as an observed fact.
+For each material coefficient, threshold, conversion factor, weight, prior, scenario bound, or sensitivity range, verify: value, unit, analytical role, literature source or derivation, scope match, uncertainty, and sensitivity rationale. Separate literature-backed values, author measurements, mathematical derivations, and openly declared design assumptions.
 
-Do not fill missing manuscript-facing values with plausible guesses. Necessary author-only provenance is a discussion dependency. Non-final placeholders are allowed for planning when clearly labeled and excluded from final scientific claims.
+When a manuscript-facing parameter lacks provenance, ask the author for its source rather than guessing a plausible value; clearly labeled placeholders are fine during planning and kept out of final scientific claims.
 
 ## Deliver and verify
 
-Give a compact coverage map and prioritized insertion, removal or wording plan. Preserve the minimum adequate source set for each claim rather than long citation stacks. After authorized edits, check numbering, reference metadata and text/figure/SI pointers. Report unresolved access gaps separately from demonstrated unsupported claims. Connect substantial findings to `manuscript_state.md`; do not generate a reference score or claim completeness from the size of the bibliography.
+Return a compact coverage map with prioritized additions, removals, or wording calibrations. After authorized edits, verify citation numbering, bibliographic metadata, and text/figure/SI cross-references. Report access gaps separately from demonstrated unsupported claims, and link substantial findings to `manuscript_state.md`.

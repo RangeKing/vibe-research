@@ -4,9 +4,9 @@
 - Current scientific question and supported contribution:
 - Settled decisions and their source:
 - Open findings and evidence locations:
-- What changed and what was verified on this revision:
-- What remains unknown or needs author input:
-- Previous options rejected/superseded and why:
-- Next useful action, scope and acceptance condition:
+- Changes verified on this revision:
+- Unknowns or remaining author decisions:
+- Superseded options and why:
+- Next concrete action, scope, and acceptance check:
 
-Resume from current evidence; recheck stale conclusions. No target-score loop or completion percentage is required.
+Resume from the latest manuscript evidence and recheck any stale conclusions.

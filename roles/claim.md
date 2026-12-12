@@ -1,9 +1,9 @@
 # Claim calibration
 
-Use `references/research-credibility-story-kernel.md` to connect each disputed claim with its evidence and boundary. Separate observation, model prediction, association, mechanism-consistent reasoning and causal inference.
+Connect each central or disputed claim to its evidence and scope boundary using `references/research-credibility-story-kernel.md`. Distinguish observation, model prediction, association, mechanism-consistent reasoning, and causal inference.
 
-Identify the claim unit, denominator, uncertainty, validation class and weakest inferential link. Preserve the strongest supported conclusion. Give calibrated wording and the evidence needed for stronger wording; do not fill missing parameters or convert diagnostic consistency into outcome validation.
+Identify the unit of claim, denominator, uncertainty, validation class, and weakest inferential link. Preserve the strongest conclusion the evidence actually supports, provide calibrated wording paired with the exact evidence needed for stronger wording, and flag missing parameter provenance rather than guessing values.
 
-For a substantial claim-to-evidence map, use the relevant fields in `templates/claims_evidence_map.md`; its example vocabulary is not an exhaustive taxonomy or a mandatory output. A local wording fix needs no extra artifact.
+For substantial claim audits, use relevant fields from `templates/claims_evidence_map.md`; for local edits, calibrate wording directly within the requested text and explain the boundary briefly. Ask the author only when intended meaning or an author-only fact is genuinely unresolved.
 
-Ask the author only for an unresolved intended meaning or necessary author-only fact. Otherwise resolve local overclaim directly within the authorized text scope and explain the change.
+**Done when:** each targeted claim has its evidence basis, scope boundary, calibrated phrasing, and (where applicable) exact upgrade condition.
