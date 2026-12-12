@@ -1,21 +1,17 @@
 # Sentence-level writing audit
 
-Use when the requested task is editorial: clutter, voice, sentence structure, terminology or a prose review. Apply only the relevant checks to the supplied scope. For an abstract-specific task, `references/abstract-workflow.md` offers optional guidance; for journal-style expression use `references/high-journal-expression.md` only when needed.
+Load when the user requests an editorial review or prose tightening focused on clarity, voice, sentence structure, terminology, or numerical consistency. Match depth to scope: a targeted fix edits only the named issue, a section review stays within that section, and a full prose audit samples relevant editorial dimensions without drifting into a full-manuscript scientific audit.
 
-## Select a proportionate pass
+For abstract-specific structure load `references/abstract-workflow.md`; for journal expression, zh-to-en transfer, or anti-slop cleanup load `references/high-journal-expression.md`.
 
-A targeted edit examines the named issue. A section review stays within that section. A full writing review samples all relevant editorial dimensions without becoming a scientific readiness assessment. An interactive paragraph walkthrough shows the original, revision and brief rationale, then follows the user's feedback.
+## Five editorial checks
 
-## Five checks
+1. **Clutter and economy:** cut empty openers, redundant modifiers, wordy bridges, and sentences that merely restate the preceding sentence. Retain every detail that qualifies or supports the claim.
+2. **Voice and verbs:** use active voice when the actor matters and replace nominalized verbs (`conducted an analysis of` -> `analysed`). Keep passive voice where Methods convention or object focus reads more cleanly.
+3. **Sentence architecture:** keep the grammatical subject close to the main verb; untangle prepositional stacks, overloaded clauses, and dangling modifiers; vary sentence length according to conceptual load.
+4. **Terminology and interval precision:** keep entities, variables, assays, abbreviations, spelling variety (US vs. UK), and units uniform. Check technical distinctions such as `confidence interval` (parameter) versus `prediction interval` (observation).
+5. **Numbers and cross-references:** preserve values, sample sizes, precision, units, and uncertainty; flag any conflict with supplied tables, figures, or citations rather than smoothing over it.
 
-1. **Clutter:** remove dead-weight openers, redundant modifiers, vague filler and wordy bridges. Preserve information that supports the claim.
-2. **Voice and verbs:** reveal the actor when accountability matters; replace smothered verbs such as “conducted an analysis of” with a direct verb when appropriate. Passive voice remains useful when the actor is irrelevant, unknown or conventionally omitted in Methods.
-3. **Sentence architecture:** expose the main verb and controlling relation; resolve long prepositional stacks, overloaded coordination and ambiguous modifiers. Vary rhythm as the explanation requires, without a universal word-count threshold.
-4. **Terminology:** keep defined entities, groups, variables, assays and abbreviations consistent. Do not invent synonyms for a technical term simply to reduce repetition.
-5. **Numbers and citations:** preserve sample sizes, percentages, units, precision and uncertainty. Check accessible cross-references and source support when within scope. Missing primary material creates a verification item, not permission to invent a correction.
+## Delivery
 
-## Output and interpretation
-
-Follow the user's output format. For a review, locate each important issue and explain its reader impact, proposed change and any scientific meaning at risk. For direct editing, lead with revised text. Do not give editorial awkwardness the same severity as an unsupported central scientific claim. Use the manuscript-state severity scheme only for actual scientific findings; label prose observations as editorial.
-
-If numbers or citations conflict, state the conflict and inspect the relevant source where possible. Do not polish over it. An obvious local overclaim can be calibrated within authorized scope; a consequential author decision enters discussion. Do not turn every grammatical edit into an interview.
+Follow the user's requested format. For direct edits, lead with revised text and concise notes only where helpful. For reviews, locate each editorial issue with its reader impact, proposed edit, and any scientific meaning at risk — labeling prose observations as editorial so they stay distinct from scientific findings in `manuscript_state.md`. Calibrate obvious local overclaims directly; escalate only genuinely unresolved scientific choices.

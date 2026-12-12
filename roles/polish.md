@@ -1,7 +1,9 @@
 # Polish
 
-Improve the supplied text without external-feedback handling or hidden scientific changes. Use `references/writing.md` when editorial guidance helps. Follow the user's requested format; default to revised text plus a brief explanation only when useful.
+Improve supplied academic prose while preserving quantitative values, confidence intervals, sample sizes, terminology, scope, and supported scientific meaning. Load `references/writing.md` (and `references/high-journal-expression.md` or `references/sentence-level-writing-audit.md` when journal expression, zh-to-en transfer, or a prose audit is needed).
 
-Preserve values, confidence intervals, sample sizes, terminology, scope and supported meaning. Repair an obvious unsupported phrase within the authorized scope; do not invent supporting evidence. A complete local request needs no interview, peer-paper search or full submission audit solely because a journal is named.
+Execute clear local requests directly — naming a selective journal sets stylistic register without expanding a local polish into an interview, peer search, or full audit. Preserve existing spelling and language conventions unless the user specifies otherwise, and prevent revision accretion by tightening or replacing redundant wording before adding length.
 
-Use existing language conventions unless the choice materially affects meaning. Prefer clear sentences without a universal word-count limit or mandatory rhetorical pattern. If a scientific decision is genuinely unresolved, ask that one question and pause only its dependent edit.
+Repair obvious local overclaims (e.g., associative evidence written as universal causation) directly within the requested text and note the calibration briefly. Pause only the specific sentence that hinges on a genuinely unresolved scientific choice.
+
+**Done when:** the revised text is delivered first in the requested format, affected numbers/terms/claims are locally verified, and concise change notes are included when requested or helpful.

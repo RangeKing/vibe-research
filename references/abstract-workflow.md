@@ -1,24 +1,22 @@
-# Abstract Workflow
+# Abstract workflow
 
-Use this note when the task is abstract-specific rather than full-manuscript writing.
+Load for abstract-specific diagnosis, drafting, or compression.
 
-## Recommended order
+## Discovery-centered evidence chain
 
-1. Decide whether the main problem is structure, claim strength, significance framing, or language.
-2. If the diagnosis is unclear, run an abstract audit before rewriting.
-3. If the core finding is buried, change the order before changing the style.
-4. If the ending overclaims, soften it before polishing.
-5. If the core logic already works, then run a polish pass.
+Compress the paper into the shortest chain that makes the central advance clear and defensible (combining moves as journal word limits require):
 
-## Common output modes
+`precise unresolved gap -> answer-enabling design move -> main discovery -> decisive support or key boundary -> conceptual or practical payoff`
 
-- diagnostic audit first
-- one strong rewrite plus one safer rewrite
-- claim-softening options
-- polish-only pass
+Move rapidly past broad field throat-clearing into the specific unknown. Include only numbers and method details that carry the claim or materially affect interpretation; keep the center of gravity on what was found rather than an inventory of experiments run.
 
-## Boundary rules
+## Recommended repair order
 
-- Do not invent data, statistics, or mechanism support.
-- Do not silently expand an abstract task into full-manuscript service.
-- If the user asked only for an abstract, keep the scope there.
+1. Diagnose whether the bottleneck is structure, buried finding, claim strength, or language.
+2. If the core finding is buried, reorder the argument before polishing sentences.
+3. If the ending or verbs outrun the evidence, calibrate claim strength before wordsmithing.
+4. Once the logic holds, run a tight clarity and economy pass and verify consistency with main-text numbers and terminology.
+
+## Output modes
+
+Match the user's request: diagnostic audit first, one strong plus one conservative rewrite, claim-calibration options, or a direct polish pass. Keep scope strictly on the abstract unless broader changes are requested.

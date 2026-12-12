@@ -1,19 +1,34 @@
-# Scientific expression
+# Scientific expression and zh-to-en craft
 
-Use for an explicitly requested journal-style or AI-tone edit. These are editorial heuristics, not journal requirements. Preserve evidence-bearing nuance and the author's requested style; do not impose a universal sentence length or rhetorical sequence.
+Load for journal-style expression edits, AI-tone cleanup, or Chinese-to-English academic drafting. Treat these as editorial heuristics that preserve evidence-bearing nuance and the author's intended register.
 
-## Diagnose specific clutter
+## Clear prose and research anti-slop
 
-Remove openings that announce rather than state a point: “It is important to note that”, “It should be emphasized that”, and equivalent translation scaffolding. Remove an “In other words” restatement when it repeats a sentence that is already clear. Avoid summary labels, repeated significance claims, unsupported intensifiers and explanatory prose about the writing itself. Keep contrasts when the scientific distinction carries information.
+Cut announcements that delay the point (`It is important to note that`, `It should be emphasized that`), redundant restatements (`In other words` repeating an already clear sentence), and formulaic scaffolding (`首先/其次/再次/最后`, `在此基础上`). Replace empty significance tropes — such as `具有重要意义`, `填补空白`, `novel`, `unprecedented`, `pivotal`, `delve`, `comprehensive`, or unsupported `显著/深入/揭示机理` — with the concrete mechanism, comparison, condition, or practical advance supported by the data.
 
-Prefer concrete subjects and verbs, a visible controlling idea per paragraph, defined technical terms used consistently, and emphasis through placement and sentence rhythm. Do not replace precise terminology with synonyms merely to avoid repetition. Sentence length follows the scientific structure and reader load; split a sentence when its relationships become hard to follow, not because a fixed word count was exceeded.
+Prefer concrete subjects and direct verbs, one controlling idea per paragraph, and varied sentence rhythm matched to explanatory load rather than a rigid word-count ceiling. Keep technical terminology identical across repetitions instead of inventing synonyms.
+
+## Chinese-to-English academic drafting
+
+**Translate scientific intent, not Chinese syntax.** When working from Chinese drafts or lab notes, unpack each passage into `claim / evidence / condition / comparison / implication / limitation`, then re-order for the target English section before polishing sentences. Watch five frequent structural transfers:
+
+| Chinese-draft pattern | Idiomatic English repair |
+|---|---|
+| Unmarked tense | Choose tense explicitly: past for actions/findings; present for established facts and what figures show |
+| Bare singular count nouns | Decide singular vs. plural and article (`a`/`the`/zero) per noun (`sample` -> `samples` or `each sample`) |
+| Stacked `的…的` pre-modifiers | Unpack into a post-nominal phrase, relative clause, or second sentence |
+| Topic-comment opener (`关于X，…`) | Promote the core entity to grammatical subject in direct SVO order |
+| Every sentence opening with `本文 / 我们` | Vary openings by leading with the finding, comparison, or mechanism |
+
+When editing from Chinese notes, deliver clean English prose first plus brief Chinese notes explaining any structural or claim-strength adjustment.
 
 ## Respect each section's job
 
-For an abstract, make the supported finding and scope visible; retain method details that change interpretation. In an introduction, identify the actual gap and nearest relevant precedents. Results organize findings and quantitative comparisons rather than a laboratory diary. Discussion distinguishes supported interpretation, alternatives, limits and implications. Methods preserve datasets, software versions, controls, statistics and parameter provenance needed for reproducibility. A response letter addresses the comment and locates completed changes without defensive preambles or promises of work that was not done.
+- **Abstract:** surface the precise gap, answer-enabling design, supported finding, key boundary, and conceptual payoff.
+- **Introduction:** converge rapidly from domain context to the exact knowledge gap and nearest precedents.
+- **Results:** organize evidence into an escalating argument with local interpretation rather than a chronological log.
+- **Discussion:** synthesize meaning, position against prior literature, bound limitations to specific claims, and define discriminating next tests.
+- **Methods:** retain datasets, versions, controls, statistical units, and provenance needed for reproduction.
+- **Response letters:** answer directly with verified change locations, free of defensive preambles.
 
-These section jobs adapt to theory, synthesis, empirical, resource and methods papers. They are not a required template. A clear local edit can proceed without a whole-paper audit or journal comparison.
-
-## Guard the science
-
-Do not replace uncertainty with stronger adjectives, remove qualifiers to shorten prose, introduce an unverified mechanism, or turn an association into a causal claim. A direct sentence can still need cautious language. If a phrase exposes an unresolved scientific decision, surface that decision; otherwise perform the authorized edit and preserve the original evidence.
+Keep scientific fidelity intact through every polish pass: tighten wording without turning associations into causes, dropping meaningful qualifiers, or introducing unverified mechanisms.

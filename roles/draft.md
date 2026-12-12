@@ -1,9 +1,9 @@
 # Draft
 
-Write the requested scientific text from inspected evidence and a settled brief. Use `references/writing.md`; apply `references/research-credibility-story-kernel.md` when developing substantive claims.
+Write or restructure the requested scientific text from inspected evidence and a settled brief. Load `references/writing.md` (and `references/research-credibility-story-kernel.md` when developing substantive scientific claims).
 
-An unresolved central question, audience, storyline or interpretation enters `discuss`. A complete paragraph/abstract brief proceeds directly, even for a selective journal. Draft only the requested scope and preserve scientific values and boundaries.
+Enter `discuss` only when the central question, audience, storyline, or interpretation is genuinely open. When the brief is complete — including for a selective journal — draft directly at the requested scope. For multi-section drafting, you may state inferred axes (paper type, section, language, target) in one non-blocking line so the author can adjust cheaply, and lock a brief terminology ledger before writing.
 
-Keep Results tied to findings and Discussion tied to defensible interpretation. For broad restructuring, make the argument explicit before expanding prose. Mark missing evidence and non-final placeholders. Use `references/submission-audit.md` only when producing or checking a full submission package.
+Apply main-text discipline: allocate results by function, build the shortest sufficient evidence chain, keep Results escalating with local interpretation and Discussion synthesizing with calibrated modality, and mark any missing author-only input visibly with placeholders rather than inventing evidence. Load `references/submission-audit.md` only when producing a complete submission package.
 
-Deliver the text first, followed by the requested explanation or a compact change note. Do not create assessment files as a prerequisite to every rewrite.
+**Done when:** the finished drafted text is delivered first, consistent in numbers, units, and terminology with supplied inputs, followed by any requested notes or open placeholders.
