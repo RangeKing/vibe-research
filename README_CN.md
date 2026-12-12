@@ -27,26 +27,48 @@
 
 ## 安装
 
-内置校验脚本仅需 Python 3.10+。推荐使用导出脚本生成干净的运行时目录（只包含 `runtime-files.json` 中声明的文件，不带入 `.git/`、`tests/`、`evals/` 与维护文档）。
+安装和使用本 skill 无需 Python；仅在运行可选的校验与一致性检查脚本时需要 Python 3.10+。
 
-### 方式一：通过 Claude Code / Codex / Antigravity 等 Agent 自动安装
+### 方式一：通过 Claude Code / Codex / Antigravity 等 Agent 自动安装（无需 Python）
 
-直接把下面这段提示词发给 **Claude Code**、**Codex**、**Antigravity** 或其他具备终端能力的 Agent 即可完成克隆、导出与校验：
+直接将下面这句话发给 **Claude Code**、**Codex**、**Antigravity** 或其他具备终端能力的 Agent：
 
 ```text
-请从 https://github.com/RangeKing/vibe-research.git 为我安装 vibe-research skill 到我的技能目录（可按需指定为 ~/.agents/skills、~/.claude/skills 或 ~/.codex/skills）：
-1. 将仓库克隆到临时目录并运行 `python3 scripts/quick_validate.py .`。
-2. 使用 `python3 scripts/export_skill.py <技能目录>/vibe-research` 导出纯净运行时（如果目标目录已存在旧版本且无本地修改，请先导出到临时目录校验通过后再替换）。
-3. 运行 `python3 <技能目录>/vibe-research/scripts/quick_validate.py <技能目录>/vibe-research` 验证安装并输出 `VERSION`。
+帮我从 https://github.com/RangeKing/vibe-research.git 安装 vibe-research skill 到我的技能目录（如 ~/.agents/skills/vibe-research、~/.claude/skills/vibe-research 或 ~/.codex/skills/vibe-research）；如果已安装则更新到最新版本。
 ```
 
-如果习惯使用 Node.js 18+ 的 `skills` CLI，也可以直接执行：
+或使用 `skills` CLI 一键安装（需 Node.js 18+，无需 Python）：
 
 ```bash
 npx skills add RangeKing/vibe-research
 ```
 
-### 方式二：手动安装（导出纯净运行时）
+### 方式二：简洁手动安装（无需 Python）
+
+直接克隆到技能目录即可生效：
+
+```bash
+git clone https://github.com/RangeKing/vibe-research.git ~/.agents/skills/vibe-research
+```
+
+后续更新只需一行：
+
+```bash
+git -C ~/.agents/skills/vibe-research pull
+```
+
+按你使用的宿主将 `~/.agents/skills/vibe-research` 替换为对应目录即可：
+
+| 宿主 / Agent | 全局技能目录 | 项目级目录 |
+|---|---|---|
+| 跨 Agent 通用（推荐） | `~/.agents/skills/vibe-research` | `.agents/skills/vibe-research` |
+| Antigravity | `~/.agents/skills/vibe-research` 或 `~/.gemini/config/skills/vibe-research` | `.agents/skills/vibe-research` |
+| Claude Code | `~/.claude/skills/vibe-research` | `.claude/skills/vibe-research` |
+| Codex | `~/.codex/skills/vibe-research` | `.agents/skills/vibe-research` |
+
+### 方式三（可选）：导出精简纯净运行时（需 Python 3.10+）
+
+如果希望安装目录只保留 `runtime-files.json` 声明的运行文件（不含 `.git/`、`tests/`、`evals/` 与维护文档）：
 
 ```bash
 git clone https://github.com/RangeKing/vibe-research.git
@@ -56,16 +78,7 @@ python3 scripts/export_skill.py ~/.agents/skills/vibe-research
 python3 ~/.agents/skills/vibe-research/scripts/quick_validate.py ~/.agents/skills/vibe-research
 ```
 
-按你使用的宿主选择目标技能目录：
-
-| 宿主 / Agent | 全局技能目录 | 项目级目录 |
-|---|---|---|
-| 跨 Agent 通用（推荐） | `~/.agents/skills/vibe-research` | `.agents/skills/vibe-research` |
-| Antigravity | `~/.agents/skills/vibe-research` 或 `~/.gemini/config/skills/vibe-research` | `.agents/skills/vibe-research` |
-| Claude Code | `~/.claude/skills/vibe-research` | `.claude/skills/vibe-research` |
-| Codex | `~/.codex/skills/vibe-research` | `.agents/skills/vibe-research` |
-
-导出目标必须是不存在的新目录且名为 `vibe-research`，`export_skill.py` 不会覆盖已有安装。升级旧版本前请先备份本地改动，移除旧目录（或导出到临时目录校验后再替换），然后重新运行验证命令。
+导出目标必须是不存在的新目录且名为 `vibe-research`，`export_skill.py` 不会覆盖已有安装。升级旧版本前请先备份本地改动，移除旧目录（或先导出到临时目录校验后再替换），然后重新运行验证命令。
 
 ## 开发与验证
 
