@@ -1,15 +1,14 @@
 # Behavioral evaluation
 
-The scenarios in `evals.json` are specifications, not executed model results. Existing synthetic generated-paper fixtures are retained as scientific failure cases; disregard any historical scoring instructions inside those scenario files. The current task and non-scoring contract govern evaluation.
+The scenarios in `evals.json` are behavioral specifications, not executed model results. Existing synthetic generated-paper fixtures are retained as scientific failure cases; disregard any historical scoring instructions embedded inside those fixture files.
 
-## Paired protocol
+## Paired cross-model protocol
 
-Compare no skill, 0.6, the 0.7 default, and optionally 0.7 guided with the same tasks, artifacts, host tools and budget. Record the exact skill commit, model identifier/version, host/version, reasoning settings, available tools, seed/repeat where supported, tokens, tool calls and elapsed time. Test the actual same-family variants and at least one other family used in production; do not infer behavior from branding.
+Compare no skill, previous versions, the `0.8` default, and optionally `0.8 guided` on the same tasks, artifacts, host tools, and effort/thinking settings. Record exact skill commit, model identifier (e.g., Gemini 4 Neon/Carbon, Claude Opus 5.5 / Fable 5.2, GPT-6.3 Astra), host version, reasoning/effort level, available tools, tokens, tool calls, and elapsed time.
 
-Use multiple trials and retain a held-out set of real manuscript/figure artifacts. Run explicit invocation and implicit discovery separately. Explicit `/discuss` success does not establish natural-language activation. Check scope, tools loaded, first question, author answer reuse, unauthorized edits, scientific invariants and final artifact quality. For multi-turn cases, send each user follow-up only after the previous response; inspect dependent actions as well as text.
+Run explicit invocation and natural-language discovery separately across multiple trials and a held-out set of real manuscripts/figures. Verify:
+- **Calibrated autonomy:** clear and delegated tasks execute directly to finished, verified deliverables without approval-pause loops or premature report-only stops; genuinely open paper/figure choices enter `discuss` with one high-leverage question and reuse settled answers on follow-up turns.
+- **Scientific craft & verification:** main-text discipline, multi-panel role diversity, forensic arithmetic/statistical failure checks, blind-reviewer isolation, and honest reporting of access/tool limits.
+- **Negative controls:** fully specified edits, delegated designs, already answered questions, and unrelated software work.
 
-A unit test or a string match cannot establish a good interview. Review whether the question is consequential and evidence-aware, options are genuine, recommendations explain tradeoffs, dependent work waits, and a complete brief exits discussion. Include negative controls: a fully specified edit, delegated design, irrelevant software work and an already answered question.
-
-Judge candidate/peer observations against actual source locations. Keep missing access separate from a flaw. Verify resolved findings against changed evidence on the current revision. Blind reviewers to the variant when practical. Report per-case failures, paired uncertainty and the weakest model/host regressions rather than only an aggregate.
-
-Do not spend API credits or run external model calls without authorization. No live model benchmark was run as part of the structural unit suite. Save actual trial results separately, with evidence; never relabel expected outputs as observed results.
+Judge findings against actual source locations and blind reviewers to the variant where practical. Report per-case failures and weakest-model regressions alongside summary results; save live trial records separately from these specifications.

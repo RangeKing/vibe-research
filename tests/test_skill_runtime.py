@@ -1,4 +1,5 @@
 from __future__ import annotations
+from collections import deque
 import json
 from pathlib import Path
 import shutil
@@ -8,7 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from quick_validate import validate, runtime_files
+from quick_validate import LINK, validate, runtime_files
 from export_skill import export
 
 
@@ -84,6 +85,35 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(by_id[27]['expected_route'], 'discuss')
         self.assertEqual(by_id[25]['expected_route'], 'polish')
         self.assertEqual(by_id[29]['expected_route'], 'figure')
+
+    def test_no_orphan_runtime_markdown_files(self):
+        files = set(runtime_files(ROOT))
+        visited = {'SKILL.md'}
+        queue = deque(['SKILL.md'])
+        while queue:
+            current = queue.popleft()
+            text = (ROOT / current).read_text(encoding='utf-8')
+            for target in LINK.findall(text):
+                if target in files and target not in visited:
+                    visited.add(target)
+                    if target.endswith('.md'):
+                        queue.append(target)
+        expected_md = {
+            f for f in files
+            if f.endswith('.md') and f.split('/')[0] in {'roles', 'system', 'references', 'profiles'}
+        }
+        self.assertEqual(sorted(expected_md - visited), [])
+
+    def test_real_repo_validates_and_exports_cleanly(self):
+        self.assertEqual(validate(ROOT), [])
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / 'vibe-research'
+            export(ROOT, destination)
+            self.assertEqual(validate(destination), [])
+            self.assertTrue((destination / 'scripts/manuscript_consistency_check.py').is_file())
+            self.assertTrue((destination / 'references/reviewer-response.md').is_file())
+            self.assertFalse((destination / 'evals').exists())
+            self.assertFalse((destination / 'tests').exists())
 
 
 if __name__ == '__main__':

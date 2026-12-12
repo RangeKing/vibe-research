@@ -2,62 +2,58 @@
 
 [中文说明](README_CN.md)
 
-A research-manuscript skill for discussing scientific choices, assessing current evidence, comparing published peers, designing figures and revising text. One thin entry routes to focused modules. It works without Goal mode or a manuscript point target.
+A research-manuscript skill for scientific co-design discussion, evidence-based assessment, published-peer comparison, multi-panel figure design, drafting, polishing, and reviewer responses. One thin entry point routes to focused task modules and loads deep references only on demand.
 
-## What changed in 0.7
+## What's new in 0.8
 
-**Current-state assessment replaces the 100-point system.** Findings describe supported aspects, located problems, unknowns, justified differences and verified repairs. A same-journal comparison explains what a relevant published paper actually does, how your draft differs, whether that matters, and the concrete acceptance check for an improvement.
-
-**Discussion is a first-class route.** An open storyline or figure-design question triggers a conversation even when the agent could choose a plausible default. It asks one useful decision at a time, offers concrete alternatives and a recommendation, waits for the answer, and reuses confirmed decisions. Fully specified tasks still execute directly.
-
-**Common scientific contracts stay model-neutral.** A `guided` overlay is optional and explicitly selected; it is not assigned by model brand. File, browsing, visual, code and isolated-review capabilities are handled separately from model identity. Cross-model behavior must be measured; this release does not claim a model-specific improvement.
+- **Positive, outcome-driven execution:** Core contracts prioritize clear Deliverables and Definition of Done criteria over defensive prohibitions. Clear or delegated tasks execute straight through verification; genuinely open high-leverage scientific or figure-design choices trigger co-design in `discuss`.
+- **Tuned for 2026 frontier models:** Portability guidance (`system/model-adaptation.md`) aligns with official guidance for Gemini 4 (Neon / Carbon), Claude (Opus 5.5 / Fable 5.2), and GPT-6.3 Astra — leaving reasoning depth to native host effort controls, avoiding approval-pause loops on routine work, inspecting rendered figures directly, and keeping context lean and prefix-stable.
+- **Deeper scientific writing & revision craft:** Main-text discipline and anti-revision-accretion, paper-type lenses, reverse-funnel Discussion with evidence-calibrated modality, preventive terminology ledgers, Chinese-to-English structural transfer repairs, and bilingual anti-slop cleanup.
+- **Multi-panel figure architecture & printed-size QA:** Complementary inferential panel roles, four portable evidence-chain archetypes, panel necessity tests, printed glyph-size floors, plot-area alignment, paired-difference views, and legend statistics/image-integrity minimums.
+- **Forensic consistency & statistical audit:** High-impact statistical failure modes (pseudoreplication, interaction fallacy, multiplicity, interval conflation), Data/Code Availability route checks, optional isolated multi-lens pre-submission review, and a zero-dependency `scripts/manuscript_consistency_check.py` utility.
+- **Structured reviewer responses:** Dedicated `references/reviewer-response.md` separating response action from verified work status, enforcing mutual-blindness isolation across reviewers, reframing missed points as clarity signals, and synchronizing quotes and pointers across revised packages.
 
 ## Examples
 
 ```text
 Use vibe-research to discuss this paper's central story before drafting.
 Use vibe-research /figure: I have these results, but haven't decided what the main figure should communicate.
-Use vibe-research /assess to explain the current draft's scientific strengths and remaining gaps.
+Use vibe-research /assess to evaluate current evidence, run consistency checks, and locate priority gaps.
 Use vibe-research /compare to compare this draft with closely related published papers in the same journal.
 Use vibe-research /polish only this abstract. Preserve all values and uncertainty; return the revision and three change notes.
 Use vibe-research /revise for these actual reviewer comments.
 ```
 
-In Codex, the explicit skill invocation is `$vibe-research`; hosts may expose other invocation forms. `/discuss`, `/grill`, `/figure`, `/assess`, `/compare` and other route aliases are text understood by the skill, not separate registered commands.
+In Codex, invoke explicitly with `$vibe-research`; other hosts expose their native skill triggers. Route aliases (`/discuss`, `/assess`, `/compare`, `/figure`, `/polish`, `/revise`, etc.) are interpreted by the skill rather than registered as separate host commands.
 
 ## Useful outputs, only when needed
 
-A small task can finish entirely in chat. Substantial work can use `manuscript_state.md`, `journal_comparison.md`, `research_decisions.md`, `figure_brief.md` and a compact checkpoint. Templates live in `templates/`. An optional `research_state.json` supports structural validation; it is not mandatory paperwork for ordinary editing.
-
-Published-peer comparisons preserve source identity, access limits and exact locations on both sides. Official journal requirements, peer practice and scientific inference remain separate. No aggregate points, acceptance probability or cosmetic imitation target is generated.
+Local tasks finish cleanly in chat. Substantial or continuing projects can save optional artifacts using `templates/` (`manuscript_state.md`, `journal_comparison.md`, `research_decisions.md`, `figure_brief.md`, `review_reply.md`, `campaign_checkpoint.md`, and optional `research_state.json`).
 
 ## Install a clean runtime
 
-Python 3.10+ is needed only for the provided scripts. From the repository:
+Python 3.10+ is needed only for the bundled verification scripts. From the repository:
 
 ```bash
-python scripts/quick_validate.py .
-python scripts/export_skill.py /path/to/your/skills/vibe-research
+python3 scripts/quick_validate.py .
+python3 scripts/export_skill.py /path/to/your/skills/vibe-research
 ```
 
-Use the destination configured by your host. The destination must be new and named `vibe-research`; the exporter never overwrites an existing installation. Replace old installations through your host's normal update process after backing up local modifications. The explicit `runtime-files.json` manifest excludes source-only docs, tests and evaluation fixtures.
+The destination must be a new directory named `vibe-research`; the exporter never overwrites an existing installation and includes only files declared in `runtime-files.json`.
 
-Optional figure utilities are retained. Their dependencies vary: inspect each script's usage and provide the necessary plotting/image libraries. Passing a layout or equation smoke check does not establish scientific correctness.
-
-## Develop and evaluate
+## Develop and verify
 
 ```bash
-python -m unittest discover -s tests -p 'test_*.py'
-python scripts/quick_validate.py .
-python scripts/validate_research_state.py templates/research_state.example.json
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 scripts/quick_validate.py .
+python3 scripts/validate_research_state.py templates/research_state.example.json
+python3 scripts/manuscript_consistency_check.py path/to/manuscript.md
 ```
 
-The state checker verifies structural consistency, not source truth or manuscript quality. The unit suite includes existing figure checks and new state/export checks; visual tests need their existing dependencies. Behavioral prompts, multi-turn discussion cases and a cross-model protocol are in `evals/`. Static validation cannot demonstrate that a model will ask the right question.
+Optional figure and DOCX utilities remain in `scripts/` (`figure_code_smoke_check.py`, `figure_legend_overlap_check.py`, `figure_scale_smoke_check.py`, `figure_whitespace_smoke_check.py`, `svg_layout_smoke_check.py`, `docx_equation_smoke_check.py`). Behavioral and multi-turn evaluation scenarios live in `evals/`.
 
-See [migration notes](docs/migration-0.7.md), [design sources](docs/design-evidence.md) and [evaluation protocol](evals/README.md).
+See [design sources](docs/design-evidence.md), [specialist guidance map](docs/retained-specialist-guidance.md), [0.7 migration notes](docs/migration-0.7.md), and [evaluation protocol](evals/README.md).
 
-## Scope and layout
+## Repository layout
 
-The skill supports the research-decision and manuscript chain. It does not implement a background agent runtime, guarantee publication, generate missing experiments, or replace domain judgment. Long-running tasks use evidence and decision checkpoints without target-score loops.
-
-`SKILL.md` owns routing; `roles/` owns task outputs; `references/` contains scoped scientific guidance; `system/` owns coordination and portability; `templates/` defines optional artifacts; `scripts/` contains executable checks. All prompt and code changes in this release are authored for this project. Conceptual inspirations are credited in the design sources.
+`SKILL.md` owns routing and core contracts; `roles/` defines per-task outcomes and Definition of Done; `references/` holds on-demand scientific craft guides; `system/` owns coordination, portability, and integrity boundaries; `templates/` defines optional artifacts; `scripts/` provides deterministic checks.

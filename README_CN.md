@@ -2,49 +2,45 @@
 
 [English](README.md)
 
-面向科研论文的讨论、状态评估、同刊文献对照、图表设计与写作 skill。保留一个轻量入口，按任务加载模块，无需 Goal 模式或目标分数。
+面向科研论文的构思讨论、证据状态评估、同刊已发表文献对照、多面板科研绘图、写作润色与审稿意见回复 skill。单一轻量入口按任务路由到聚焦模块，仅按需加载专业参考。
 
-## 0.7 的主要变化
+## 0.8 的主要优化
 
-**评价当前论文状态。** 每个重要发现记录现稿位置、证据、影响、建议动作和验收条件。区分已有支持、需要修改、无法判断、不适用和已验证解决，不再输出百分制、投稿门槛分数或录用概率。
-
-**对照已发表的同刊类似论文。** 优先核实期刊、文章类型、科学问题与方法的可比性，查看实际可访问的正文、图、图注和补充材料。说明具体差距、合理差异与值得保留的优点，并落实为可检验的修改建议。官网要求、已发表论文中的做法、科学标准与推断分别标明。
-
-**主动讨论构思和绘图。** “主线还没想清楚”“这张图怎么画”“先和我聊清楚”等请求进入讨论路由。一次提出一个有价值的决策问题，给出可行选项、推荐及代价，等用户回答后推进。已有回答会被保留；范围和材料明确的任务直接执行。
-
-**跨模型保持科学标准一致。** 默认使用任务契约驱动的通用版本。需要更细执行提示时，可明确指定 `guided`。模型身份与联网、文件、视觉、脚本、独立审查等宿主能力分开处理。当前没有已验证的特定模型优选配置。
+- **减少过度防御，聚焦正面交付契约：** 将原本大量否定式限制和旧版遗留措辞重构为清晰的正面科学标准与完成标准（Definition of Done）。需求明确或已授权委托的任务直接执行并完成校验；主线、核心图表信息等高杠杆开放决策依然主动进入 `discuss` 协同讨论。
+- **适配 2026 前沿推理模型特性：** 结合 Gemini 4 (Neon / Carbon)、Claude (Opus 5.5 / Fable 5.2) 与 GPT-6.3 Astra 的官方提示词指南更新 `system/model-adaptation.md` 与平台指南——由宿主原生控制推理深度/effort，避免清晰任务上的反复停顿确认，直接进行多模态成图审查，并保持静态前缀稳定与按需加载。
+- **深化科研写作与主文压缩工艺：** 引入 5 类论文视角、主文结果按功能分配与防返修膨胀（anti-revision-accretion）纪律、Discussion 逆漏斗与证据标定语气阶梯、术语表、中译英结构改写及中英文去套话规则。
+- **升级多面板科研配图架构与印刷级 QA：** 以一句话核心结论驱动多面板互补推断角色（避免冗余指标镜像）、四种通用证据链原型、面板必要性与跨图递进检验、印刷物理字号底线、绘图区矩形对齐、配对差值视图及图注统计/图像完整性清单。
+- **新增取证级一致性审计、统计失误速查与可运行脚本：** 补齐常见统计失误模式（伪重复、交互推断谬误、多重比较、区间混淆等）、数据/代码可用性路线核查、可选独立多视角预审稿，以及零外部依赖的 `scripts/manuscript_consistency_check.py` 机械一致性检查脚本。
+- **完善审稿意见回复机制：** 新增 `references/reviewer-response.md`，区分回复动作与实际核验状态，规范互盲审稿人隔离、将审稿人漏读转化为清晰度信号重构、基于研究设计阐明范围边界，以及修改稿与回复信整包同步核查。
 
 ## 直接使用
 
 ```text
 使用 vibe-research，先和我讨论这篇论文应该围绕哪个核心问题展开。
 使用 vibe-research，这些结果适合画什么主图？先讨论信息结构，再写绘图代码。
-使用 vibe-research，评价现稿状态，并对照已经发表的同刊类似论文给出具体修改建议。
+使用 vibe-research，评价现稿状态并做一致性检查，对照已发表的同刊类似论文给出具体修改建议。
 使用 vibe-research，只润色这个摘要，保留数字和科学含义，返回改写和三条修改说明。
-使用 vibe-research，处理这些真实审稿意见，逐条对应到修改位置。
+使用 vibe-research，处理这些真实审稿意见，区分核验状态并逐条对应到修改位置。
 ```
 
-也可明确写 `/discuss`、`/grill`、`/figure`、`/assess`、`/compare` 等路由。它们由 skill 理解，不代表每个宿主都注册了独立命令。在 Codex 中可使用 `$vibe-research` 显式调用。
+也可直接写 `/discuss`、`/assess`、`/compare`、`/figure`、`/polish`、`/revise` 等任务别名（由 skill 在上下文中识别，不依赖宿主注册命令）。在 Codex 中可用 `$vibe-research` 显式调用。
 
-## 输出与安装
+## 安装与验证
 
-局部任务直接在对话中交付。复杂工作按需要保存论文状态、同刊对照、已确认决策、图表简报及 checkpoint。可选 JSON 状态文件仅用于结构校验，不要求每次润色都创建文件。
+脚本仅需 Python 3.10+：
 
 ```bash
-python scripts/quick_validate.py .
-python scripts/export_skill.py /你的技能目录/vibe-research
+python3 scripts/quick_validate.py .
+python3 scripts/export_skill.py /你的技能目录/vibe-research
 ```
 
-脚本需要 Python 3.10+。请使用宿主配置的安装目录；目标文件夹必须尚不存在且命名为 `vibe-research`。导出使用明确的运行文件清单，不带入维护文档、评测和历史素材，也不会覆盖现有安装。更新已有安装前请保留本地修改。
-
-## 验证
+导出目标必须是不存在的新目录且名为 `vibe-research`，只复制 `runtime-files.json` 声明的运行时文件，绝不覆盖已有安装。
 
 ```bash
-python -m unittest discover -s tests -p 'test_*.py'
-python scripts/quick_validate.py .
-python scripts/validate_research_state.py templates/research_state.example.json
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 scripts/quick_validate.py .
+python3 scripts/validate_research_state.py templates/research_state.example.json
+python3 scripts/manuscript_consistency_check.py path/to/manuscript.md
 ```
 
-保留原有图表与 Word 公式检查工具。可视化测试仍需要相应依赖；检查通过只说明覆盖的条件满足。新增行为用例包括主动提问、避免多问、继续上轮选择、参考文献不可访问、图文矛盾及措辞修改未解决科学问题等。结构测试不能证明模型在真实对话中一定正确执行，跨模型验证方法见 `evals/README.md`。
-
-旧项目文件不会被自动修改或删除。升级与退役命令见 [迁移说明](docs/migration-0.7.md)，设计依据见 [来源说明](docs/design-evidence.md)。
+完整设计依据见 [来源说明](docs/design-evidence.md)，专项参考索引见 [专项指南索引](docs/retained-specialist-guidance.md)，0.7 迁移说明见 [迁移说明](docs/migration-0.7.md)，行为评测协议见 [evals/README.md](evals/README.md)。

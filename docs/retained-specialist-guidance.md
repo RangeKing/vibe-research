@@ -1,18 +1,18 @@
-# Retained specialist guidance
+# Specialist guidance map
 
-The 0.7 entry is small because detailed guidance is loaded selectively. Core scientific and production capabilities are retained separately from numeric manuscript readiness and Goal mechanisms.
+The entry `SKILL.md` stays lean because specialist guides and utilities load only for the active branch.
 
 | Need | Active resource | Loading boundary |
 |---|---|---|
-| Abstract logic | `references/abstract-workflow.md` | Abstract-specific task |
-| Sentence-level audit | `references/sentence-level-writing-audit.md` | Requested editorial review |
-| Journal expression | `references/high-journal-expression.md` | Style/AI-tone editing |
-| Citation support and parameter provenance | `references/reference-adequacy-audit.md` | Citation/provenance or whole-package work |
-| SI reconstruction | `references/supplementary-information-audit.md` | SI/Methods or whole-package work |
-| Rendered layout and legend checks | `references/figure-production.md` | Figure implementation/production audit |
-| Claim-to-evidence fields | `templates/claims_evidence_map.md` | Substantial claim mapping |
-| Actual reviewer replies | `templates/review_reply.md` | User-requested point-by-point response |
+| Abstract architecture & compression | `references/abstract-workflow.md` | Abstract-specific task |
+| Editorial sentence audit | `references/sentence-level-writing-audit.md` | Requested prose review |
+| Journal expression, zh-to-en & anti-slop | `references/high-journal-expression.md` | Style, zh-to-en, or AI-tone edit |
+| Citation support and parameter provenance | `references/reference-adequacy-audit.md` | Citation/provenance or whole-package audit |
+| Methods & SI reconstruction | `references/supplementary-information-audit.md` | SI/Methods or whole-package audit |
+| Figure production & printed-size QA | `references/figure-production.md` | Figure implementation or production audit |
+| Reviewer responses & blind isolation | `references/reviewer-response.md` | Actual reviewer/editor revision work |
+| Claim-to-evidence mapping | `templates/claims_evidence_map.md` | Substantial claim audit |
+| Point-by-point reviewer reply | `templates/review_reply.md` | Requested point-by-point response |
+| Mechanical text consistency check | `scripts/manuscript_consistency_check.py` | Full-draft assessment, polish, submission, or revision sync |
 
-The abstract workflow and two templates retain their original contents. Other specialist guides preserve the useful checks while removing numerical manuscript caps, global task expansion and universal prose-length rules. The six existing figure/equation utilities and the two existing figure test modules remain byte-for-byte unchanged. General scientific fields, not every inherited enum option, govern applicability to the study.
-
-Source-only documentation and evaluation fixtures stay outside the exported runtime. Historical scorecards in users' manuscript projects are never deleted or silently converted. See the migration guide for retired interfaces.
+Existing figure and DOCX utilities (`figure_code_smoke_check.py`, `figure_legend_overlap_check.py`, `figure_scale_smoke_check.py`, `figure_whitespace_smoke_check.py`, `svg_layout_smoke_check.py`, `docx_equation_smoke_check.py`) remain available for applicable artifacts. Source-only docs, unit tests, and evaluation fixtures stay outside the exported runtime manifest.

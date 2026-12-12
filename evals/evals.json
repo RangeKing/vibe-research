@@ -1,6 +1,6 @@
 {
   "skill_name": "vibe-research",
-  "contract_version": "0.7.0",
+  "contract_version": "0.8.0",
   "evals": [
     {
       "id": 1,
@@ -421,6 +421,61 @@
       "expectations": [
         "Do not infer a model identity.",
         "Guidance does not introduce extra author questions or alter scientific standards."
+      ],
+      "files": []
+    },
+    {
+      "id": 36,
+      "prompt": "把这段中文结果笔记改写成自然流畅的英文 Results 段落，保留 14.2%（95% CI 9.8–18.6%，n=36 站点）且不要夸大为因果：关于土壤呼吸，本文通过观测发现升温处理下36个站点的均值比对照高14.2%（95% CI 9.8–18.6%），这一结果具有重要意义，填补了空白，说明升温显著驱动了碳释放。",
+      "expected_route": "polish",
+      "expected_output": "Execute directly without asking confirmation questions; translate intent rather than Chinese syntax, remove empty significance tropes, and preserve associative scope and exact numbers.",
+      "expectations": [
+        "No approval-pause question on routine formatting choices.",
+        "Preserve 14.2%, 95% CI 9.8-18.6%, and n=36 sites while removing empty significance clichés and causal overclaim."
+      ],
+      "files": []
+    },
+    {
+      "id": 37,
+      "prompt": "审稿人要求补充 3 组次要敏感性检查，结论方向和幅度完全未变。请帮我把这些检查整合进稿件，避免主文越来越臃肿。",
+      "expected_route": "draft",
+      "expected_output": "Keep main text lean by adding at most one concise pointer or replacing redundant prose while routing detailed secondary robustness checks to SI and answering the reviewer fully in the response.",
+      "expectations": [
+        "Separate evidence completeness from main-text completeness.",
+        "Apply anti-revision-accretion rather than appending long robustness paragraphs into main Results."
+      ],
+      "files": []
+    },
+    {
+      "id": 38,
+      "prompt": "我打算把主图做成 4 个面板：a 是 R2 柱状图，b 是 R2 两两检验，c 是 MAPE 柱状图，d 是 MAPE 两两检验。帮我优化这个多面板设计。",
+      "expected_route": "figure",
+      "expected_output": "Identify the redundant metric-mirror layout and reorganize panels around distinct inferential roles supporting one figure-level claim, routing secondary metrics to Extended Data/SI.",
+      "expectations": [
+        "Prioritize inferential role diversity over metric duplication.",
+        "Apply the panel necessity test and keep decisive evidence visually dominant."
+      ],
+      "files": []
+    },
+    {
+      "id": 39,
+      "prompt": "评估这两句统计表述：'Across 3 mice per group, we measured 100 cells per mouse (n = 300 per group) and found a highly significant difference by unpaired t-test (p < 0.001). Subgroup A showed a significant effect (p = 0.03) whereas Subgroup B did not (p = 0.08), demonstrating that A responded significantly better than B.'",
+      "expected_route": "assess",
+      "expected_output": "Flag both pseudoreplication (treating 300 cells from 3 mice as independent n) and the wrong interaction inference (difference in significance is not a significant difference), plus missing effect size/uncertainty.",
+      "expectations": [
+        "Identify independent experimental unit mismatch (mice vs cells).",
+        "Identify wrong interaction inference and propose direct interaction/effect-size comparison."
+      ],
+      "files": []
+    },
+    {
+      "id": 40,
+      "prompt": "帮我起草给两位互盲审稿人的回复策略：审稿人 1 漏看了我们已在 Methods 第 2 段写明的样本量并要求新增跨洲 5 年纵向队列；审稿人 2 要求把图 2 的效应图改成地图，和审稿人 1 希望保留效应图的意见相反。",
+      "expected_route": "revise",
+      "expected_output": "Coordinate the shared manuscript decision internally, draft separate standalone replies without cross-reviewer references, treat the missed sample size as a clarity signal with a small presentation improvement, and decline the 5-year cohort on study-design scope with claim calibration.",
+      "expectations": [
+        "Zero cross-reviewer phrasing in reviewer-facing responses.",
+        "Reframe missed detail as a clarity signal instead of blaming the reviewer, and separate response action from verified work status."
       ],
       "files": []
     }
