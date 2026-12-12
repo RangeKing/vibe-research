@@ -1,27 +1,33 @@
 # Scientific credibility and argument
 
-Use the study's actual scientific goal to choose checks. Preserve the strongest defensible contribution while testing its weakest important inference. Do not start from a fixed rejection outcome, and do not require the same validation design across every discipline or content type.
+Match scientific checks to the study's actual question and design. Preserve the strongest conclusion the evidence supports while testing its weakest crucial inferential link.
 
 ## Evidence to claim
 
-For a central or disputed claim identify its unit, population/system/scenario, denominator, comparison, effect size and uncertainty where applicable. Locate direct and indirect support. Distinguish observation, model prediction, sensitivity analysis, extrapolation and hypothesis. State what is established, suggested, untested and outside scope.
+For each central or disputed claim, identify its unit of claim, population/system/scenario, denominator, comparison, effect size, and uncertainty. Distinguish direct observations, model predictions, sensitivity analyses, extrapolations, and hypotheses, stating clearly what is established, suggested, untested, or outside scope.
 
-Validation must match the claim. Direct outcome evidence, evidence about a mechanism's direction, support for an input/component, observability and diagnostic consistency support different statements. Reproducible arithmetic or plausible signs cannot alone prove causality, real-world effectiveness or generality. Conversely, a coherent theoretical or synthesis contribution should not be dismissed simply because it is not an intervention experiment.
+Align validation class with claim strength: direct outcome validation, mechanism-direction support, component validation, observability checks, and diagnostic consistency license different statements. Arithmetic reproducibility or plausible signs alone cannot establish causality or real-world effectiveness; conversely, theoretical, resource, and synthesis papers are judged by standards fit to their design rather than an intervention-experiment template.
 
-Trace parameter values, units, thresholds, conversion factors and scenario bounds to supplied evidence, cited sources or transparent derivations. Never fill a missing manuscript-facing parameter with a plausible-looking guess. Check time matching before joining historical observations to modern explanatory variables.
+Trace parameters, units, thresholds, conversion factors, and scenario bounds to supplied data, cited sources, or transparent derivations, flagging missing provenance rather than guessing. Verify temporal and spatial alignment before joining historical observations with modern covariates.
 
-Follow important uncertainty through preprocessing, modeling, aggregation and interpretation. Inspect sampling, dependence, comparisons, external validity and alternative explanations when relevant. A statistical significance label does not establish effect magnitude or practical importance.
+## High-impact statistical failure modes
 
-## Contribution and limitations
+Inspect these high-leverage failure patterns whenever quantitative claims, tables, or figures are involved:
 
-Identify the real question, missing understanding, new evidence/analysis, central result, mechanism or interpretation, limits and implication. Use this to improve the argument; do not impose a fixed rhetorical sequence on every paper.
+| Failure mode | Signal | Fix |
+|---|---|---|
+| **Pseudoreplication** | `n` counts cells, images, fields, runs, or repeated readings while treatment is assigned at animal, patient, site, culture, or batch level | Analyse at the independent experimental unit (or hierarchical/mixed-effects model); display subsample spread transparently |
+| **Wrong interaction inference** | Two subgroups are claimed to differ because one is significant and the other is not | Test the interaction or directly compare effect sizes and intervals |
+| **Uncorrected multiplicity** | Many outcomes, genes, time points, or pairwise contrasts tested with selective significant reporting | Define the test family, apply multiplicity control, or separate prespecified primary tests from exploratory analyses |
+| **Dependence mismatch** | Paired, matched, longitudinal, blocked, or clustered data analysed with independent tests | Match test/model to the pairing, nesting, or repeated-measures structure |
+| **Interval conflation** | `confidence interval` reported for per-observation spread or vice versa | Separate parameter uncertainty (CI) from future-observation range (prediction interval) |
+| **Significance-only claims** | Headline rests on stars or `p < 0.05` without magnitude or uncertainty | Report effect size, interval, `n`, and exact `p` value; keep statistical significance distinct from practical importance |
+| **Undisclosed exclusions** | Outliers or points disappear without prespecified rules | State timing, criteria, count removed, and sensitivity to inclusion |
 
-Classify limitations: they may overturn a conclusion, restrict included cases or generality, affect precision, or limit causal wording. Preserve supported predictions and associations with appropriate uncertainty. Avoid letting quality-control documentation replace the main scientific contribution unless that is the actual research question.
+## Contribution, limitations, and contradiction checks
 
-## Figures and contradiction checks
+Sharpen the paper's core logic: question -> missing understanding -> new evidence -> central result -> mechanism or interpretation -> claim boundaries -> implication, adapting structure naturally to the discipline.
 
-A central figure/table should expose the supported result, comparison and evidence boundary without requiring readers to reconstruct hidden calculations. Inspect the final render as well as data and text. Reconcile conflicts among manuscript, figure, caption, source data, Methods and SI. A plot can be wrong too: investigate the source of the discrepancy before privileging one representation.
+Triage limitations by consequence: whether a limit overturns the central claim, narrows generalizability/included cases, widens uncertainty, or constrains causal wording. Keep supported findings prominent rather than letting quality-control notes crowd out the core scientific contribution.
 
-## Review
-
-Challenge the argument from the relevant methodological and domain perspectives. Link objections to inspected evidence; distinguish genuine problems from reviewer overreach. Preserve strengths and explain uncertainty. Independent review requires an actually separate review context; multiple invented personas do not provide that independence. Record issues and verification using the manuscript-state contract, without aggregate scoring.
+Inspect rendered figures alongside text, captions, tables, Methods, and SI to reconcile numerical or directional discrepancies — investigate the source before assuming either text or plot is right. Link objections to located evidence and distinguish genuine scientific vulnerabilities from out-of-scope reviewer demands.

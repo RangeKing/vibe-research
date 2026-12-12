@@ -36,6 +36,7 @@
     "scripts/figure_legend_overlap_check.py",
     "scripts/figure_scale_smoke_check.py",
     "scripts/figure_whitespace_smoke_check.py",
+    "scripts/manuscript_consistency_check.py",
     "scripts/quick_validate.py",
     "scripts/svg_layout_smoke_check.py",
     "scripts/validate_research_state.py",

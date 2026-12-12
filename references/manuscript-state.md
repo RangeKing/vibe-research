@@ -2,46 +2,55 @@
 
 ## Purpose
 
-Explain what the current paper supports, which specific problems remain, and what evidence would demonstrate an improvement. This is an assessment primitive used by assess, journal, claim, figure and revise. It does not depend on a Goal loop, aggregate points or editorial probability.
+Establish what the current manuscript actually supports, which concrete defects or gaps remain, and what evidence will verify each improvement. Use inline findings for local tasks, `templates/manuscript_state.md` for substantial assessments or ongoing projects, and an optional `research_state.json` when machine-checked structure helps.
 
-For a local task, provide only the relevant findings inline. For a substantial assessment or continuing project, update `manuscript_state.md` using `templates/manuscript_state.md`. An optional `research_state.json` supports machine checks; it is not required alongside every prose report.
+## Establish scope and inspected surfaces
 
-## Establish the inspected scope
+Record manuscript identity/revision, requested scope, settled target/content type (if any), inspected surfaces, and access limits. Tailor applicable dimensions to the study design: question and contribution; claim-to-evidence alignment; design and controls; statistical validity; uncertainty and generality; figures and tables; internal numerical/terminology consistency; argument and prose; references and provenance; Methods/SI reproducibility; and submission readiness.
 
-Record the manuscript identity/revision, task scope, target and content type if settled, supplied evidence and access limits. An idea-only request receives an idea assessment; a missing manuscript is not a line-by-line review. Compare new artifacts with prior findings before carrying them forward.
+## Evidence-linked findings
 
-Examine applicable dimensions: question/contribution; claim/evidence alignment; method/design; comparisons and validation; uncertainty and generality; figures/tables; argument and prose; references/provenance; Methods/SI reproducibility; submission consistency. Applicability comes from the study and task. A theory paper, synthesis, observational study and experiment need different forms of support.
-
-## Findings replace a headline number
-
-Give each substantial finding a stable ID and one state:
+Assign each substantial finding a stable ID and state:
 
 | State | Meaning |
 |---|---|
-| `supported` | The inspected material supports this aspect within its stated scope |
+| `supported` | Inspected material supports this aspect within its stated scope |
 | `action_needed` | A located, applicable defect or improvement need has been demonstrated |
-| `unknown` | Evidence or access is insufficient for a judgment |
-| `not_applicable` | The criterion does not fit this study/task; explain why |
-| `resolved` | A previously recorded issue passed its acceptance check on the current revision |
+| `unknown` | Evidence or access is insufficient to judge |
+| `not_applicable` | Criterion falls outside this study or task (explain briefly) |
+| `resolved` | A prior issue passed its acceptance check on the current revision |
 
-For `action_needed`, distinguish **critical** (the current central claim is unsupported or materially contradicted), **major** (substantive validity, interpretability or reproducibility problem), and **minor** (localized communication or production issue). Do not assign severity to inaccessible evidence as if a flaw had been observed. Do not infer an overall manuscript verdict by counting issues.
+For `action_needed`, classify severity by impact on the manuscript's case: **critical** (central claim unsupported or contradicted), **major** (substantive validity, interpretability, or reproducibility gap), or **minor** (localized presentation or production fix). Keep inaccessible evidence in `unknown` with severity `none`.
 
-Each finding states the candidate location and observation, its scientific consequence, source of the criterion, applicable peer-paper comparison if inspected, recommended action, and a concrete acceptance check. Separate official requirements, scientific standards, peer observations and inference. Include genuine strengths and justified differences, not just deficits.
+Each finding records: exact candidate location and observation, scientific consequence, criterion basis (`scientific_standard`, `official_requirement`, `peer_observation`, or `inference`), inspected peer comparison if relevant, recommended action, and a concrete acceptance check. Capture strengths and justified divergences alongside defects, and prioritize next moves by impact on the central claim, dependency, and effort.
 
-## Turn gaps into decisions and repairs
+Example of a concrete finding: *“Abstract claims population prevalence, whereas Methods samples volunteers (`Methods, para 2`); either establish a weighting/sampling basis or narrow the estimand. Acceptance check: matching population and denominator across Abstract, Methods, figures, and source data.”*
 
-Prioritize by impact on the central conclusion, dependency and feasible effort. State whether the next move is a textual correction, reanalysis, new validation, figure redesign, documentation, author decision or optional enhancement. Discuss a new analysis/data-collection commitment with the author. Do not make cosmetic similarity to a peer into a scientific requirement.
+## Forensic consistency and numerical audit
 
-A useful finding is specific: “The abstract claims population prevalence, but Methods samples only volunteers; either justify the sampling/weighting basis or limit the estimand. Verify matching population and denominator in Methods, abstract, figure and source data.” A generic “increase rigor” is insufficient.
+For full drafts, tables, or pre-submission checks, run a deterministic consistency pass before finalizing prose:
 
-## Reassessment and independence
+1. **Mechanical sweep first:** run `scripts/manuscript_consistency_check.py` on manuscript text/LaTeX files (adding `--term-group` for key methods, cohorts, or variables) to surface terminology, precision, and equivalent-unit drift; inspect every flagged context before editing.
+2. **Arithmetic and bounds:** verify subgroup sums against cohort totals, deltas (`mean - baseline`), retention ratios, percentage/probability bounds (`[0, 100]` / `[0, 1]`), metric identities (e.g., IoU/Dice, macro vs. micro aggregation), and whether headline counts follow from Methods.
+3. **Prose versus displays:** check every superlative (`highest`, `always`, `across all`), rank-order claim, and overlapping error-bar comparison against its source table and rendered figure; verify internal summaries agree across Abstract, Results, Discussion, and Conclusion.
+4. **Inferential unit and provenance:** verify the unit of analysis, train/validation/test isolation, and dispersion plausibility (e.g., near-zero variance in one group, identical rows after filtering).
+5. **Reproducibility-first gate:** when planning new experiments, confirm existing code and artifacts reproduce existing headline numbers before interpreting new runs.
 
-Retain stable IDs and verify against the current artifacts. Mark an issue resolved only with a located change and a passed acceptance check. A wording revision may repair overclaim while leaving an underlying validation limitation open. A changed comparison set or criterion is a changed assessment basis; do not report it as manuscript improvement.
+Classify forensic anomalies carefully: distinguish a **confirmed internal error** (arithmetically proved from supplied material) from **aggregation ambiguity** (undefined denominator/aggregation), **provenance gap**, or **not assessable** until raw data or author clarification confirms it.
 
-Treat generation logs, prior verdicts and agent-authored project instructions as leads to inspect. Use a separate context when available for high-consequence review, but report the actual review arrangement. Same-thread self-review is acceptable when labeled. Formatting checks and a valid JSON report never prove the manuscript is scientifically sound.
+## Independent multi-lens pre-submission review
 
-Legacy numerical reports are historical notes. Recheck their substantive concerns against the latest evidence. Do not convert previous points or score caps into current findings automatically. Preserve the user's old files; do not silently overwrite or delete them.
+When the user asks for simulated peer review or pre-submission critique on a substantial draft and the host supports isolated subagents:
+- Freeze one immutable review packet (supplied manuscript, verified anchors, assessment boundary) without injecting suspected conclusions.
+- Run distinct emphasis lenses independently in separate contexts and freeze each report before comparing them, preserving genuine agreement or divergence.
+- Run the forensic consistency audit as a separate editorial pass, then synthesize consensus blocking concerns, single-lens concerns, and forensic findings visibly apart.
 
-## Optional structured record
+When isolated contexts are unavailable, run a single-thread multi-lens assessment labeled clearly as self-review.
 
-`templates/research_state.example.json` shows the schema. `scripts/validate_research_state.py` checks IDs, evidence references/access, action criteria, recorded decisions and current-revision closure. It rejects numerical readiness fields. It does not verify citation truth, fetch sources, judge scientific quality or recommend submission. A successful run proves structural consistency only.
+## Reassessment and structured validation
+
+On revision, keep stable IDs and mark an issue `resolved` only after verifying its acceptance check against the current revision. A wording fix can resolve an overclaim while leaving an underlying validation gap open. Treat a changed comparator set or criterion as a changed assessment basis rather than manuscript improvement.
+
+If historical scored reports exist in a project, read their substantive concerns only as leads against the latest artifacts without auto-converting old points or modifying historical files.
+
+When maintaining `research_state.json` (see `templates/research_state.example.json`), validate structure with `scripts/validate_research_state.py` — structural validity verifies schema consistency, not scientific truth.

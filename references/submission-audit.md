@@ -1,23 +1,33 @@
 # Scoped submission-package audit
 
-Use for whole-package preparation or readiness review, not merely because a journal is named in a local editing request. Confirm the current manuscript, target journal, content type and actual delivery scope. Query current official requirements when available; disclose unverifiable policy. A published comparison paper is not binding journal policy.
+Load for whole-package submission preparation or readiness audits. Confirm the canonical manuscript, target journal, content type, and delivery scope; verify current official author guidelines for that exact journal when accessible and mark unverifiable rules transparently.
 
-## Scientific package
+## Scientific alignment and mechanical consistency
 
-Inspect central claims against the manuscript, figures, captions, source data and Methods. Check population/denominator, transformations, units, parameter provenance, uncertainty and consistency of headline values. Distinguish scientific validity from clean packaging. Apply validation appropriate to the study design; do not impose one experiment class on all research.
+Cross-check central claims across manuscript text, figures, captions, tables, source data, Methods, and SI for matching populations, denominators, units, precision, parameter provenance, and headline values. Run `scripts/manuscript_consistency_check.py` across manuscript text/LaTeX files to catch terminology, precision, and unit drift, then verify every flagged occurrence in context.
 
-## Reproducibility and supplementary material
+## Reproducibility, Methods, and Supplementary Information
 
-Check data sources and versions, preprocessing, equations, variable definitions, thresholds, model/ranking logic, sensitivity analyses and validation procedures where relevant. Resolve every main-text pointer to an actual supplementary note, table, figure, equation or dataset with matching terminology and numbering. Never replace a detailed SI with an unexplained narrative summary during rewriting. For SI/Methods work, load `references/supplementary-information-audit.md` for the detailed crosswalk.
+Verify data versions, preprocessing, equations, variable definitions, thresholds, validation procedures, and every main-text pointer to supplementary notes, figures, tables, equations, or datasets. Load `references/supplementary-information-audit.md` for detailed Methods/SI crosswalks.
 
-Use formal equations appropriate to the requested format. When creating DOCX and equations are required, verify usable equation objects; `scripts/docx_equation_smoke_check.py` is an optional structural check, not proof of mathematical correctness. Preserve legitimate software names, code/data identifiers and provenance needed for reproducibility; remove accidental local paths and draft-management residue from submission-facing prose.
+For DOCX deliverables containing equations, run `scripts/docx_equation_smoke_check.py` to check Office Math objects and tables, followed by visual inspection when available. Keep legitimate software versions and code/data citations while removing internal paths and draft chatter from submission-facing text.
 
-## Figures, structure and references
+## Data and Code Availability
 
-Inspect final figure renders for scientific meaning and production quality using figure guidance. Check display budgets, section/headings, captions, equation/table conventions, article-type identity, word/reference rules and stage-specific production requirements against the actual journal instructions. Do not transplant one Nature-family journal's rules into another.
+Inventory supporting datasets and central analysis code, classifying each item by its actual access route:
+- `public_repository` (persistent accession/DOI and license)
+- `controlled_access` (named committee/portal, eligibility criteria, expected timeline)
+- `within_paper` (Source Data / SI tables)
+- `reused_public` (original persistent identifier + citation)
+- `third_party_restricted` (named restriction and contact/application route)
+- `justified_request` (specific legal, ethical, or commercial constraint — flag bare “available upon request” as weak unless justified)
 
-For citation and parameter-provenance review, load `references/reference-adequacy-audit.md`. Audit support by claim type and important missing or contradictory work. Verify numbering, metadata and cross-references without adding citation stacks as decoration. Respect access limitations.
+Verify reviewer access to newly developed central code/data and keep planned deposits visibly distinct from verified public identifiers.
+
+## Figures, structure, and references
+
+Audit final figure renders using `references/figure-storytelling.md` and `references/figure-production.md`. Verify display-item budgets, section headings, article-type identity, word/reference limits, and stage-specific upload rules against the exact target journal's instructions. Load `references/reference-adequacy-audit.md` when auditing citation support or parameter provenance.
 
 ## Deliver
 
-Report inspected surfaces, concrete defects and unknowns separately. Use critical/major/minor findings only for observed applicable problems, with an action and acceptance check. Explain which changes are scientific, communication, production or author decisions. A readiness statement must name its scope and unresolved limitations; never derive it from a total score, file count or test count.
+Report inspected surfaces, located defects (with severity, action, and acceptance check), and access unknowns separately in `manuscript_state.md`, distinguishing scientific, communication, production, and author-decision actions.
