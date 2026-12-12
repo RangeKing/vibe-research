@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/readme-banner-en.jpg" alt="Vibe Research — Evidence-First Agent Skill for Research Manuscripts" width="100%">
+</p>
+
 # Vibe Research
 
 [中文说明](README_CN.md)

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/readme-banner-cn.jpg" alt="Vibe Research — 面向科研论文全流程的证据驱动 Agent Skill" width="100%">
+</p>
+
 # Vibe Research
 
 [English](README.md)
