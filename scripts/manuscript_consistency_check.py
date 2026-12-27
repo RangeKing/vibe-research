@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan manuscript text files for mechanical terminology, precision, and unit drift."""
+"""Scan manuscript files (Markdown, text, LaTeX, DOCX) for terminology, precision, unit, and hygiene drift."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 import re
 from typing import Iterable, Sequence
+import xml.etree.ElementTree as ET
+import zipfile
 
 DEFAULT_TERM_GROUPS: dict[str, tuple[str, ...]] = {
     'self-reference': ('this study', 'this work', 'this paper', 'this article'),
@@ -63,6 +65,39 @@ UNIT_RE = re.compile(
     r'(?:\s*\})?(?![A-Za-z])'
 )  # case-sensitive: avoids matching mM (millimolar), M (molar), or S (siemens)
 
+HYGIENE_PATTERNS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
+    (
+        'PSEUDO_SOURCE_DATA',
+        'pseudo Source Data archive alias in prose (use figure Source Data workbooks, visible Supplementary Tables, or repository Data Availability citations)',
+        re.compile(r'\bSource\s+Data\s+Tables?\s+D\d+(?:[–—-]\s*D?\d+)?\b', re.I),
+    ),
+    (
+        'REPO_ARTIFACT_LEAK',
+        'raw repository/binary artifact filename in submission prose (move file-level dictionaries to repository README / Data Availability)',
+        re.compile(
+            r'(?<![\w/])(?:data_dictionary\.json|[\w.-]+\.(?:parquet|npz|npy|pkl|pickle|feather|rds|rdata|shp|gpkg|sqlite))\b',
+            re.I,
+        ),
+    ),
+    (
+        'AUDIT_LOG_SMELL',
+        'pipeline QA or verification-log phrasing in academic prose (move checksum, byte, array-index, and assertion logs to repository README)',
+        re.compile(
+            r'\b(?:'
+            r'checksums?\s+match(?:es)?'
+            r'|sha-?256'
+            r'|embedded\s+figure\s+bytes'
+            r'|zero-based\s+(?:vector|array)\s+index'
+            r'|provenance\s+checks?,?\s+rather\s+than\s+fitted\s+parameters'
+            r')\b',
+            re.I,
+        ),
+    ),
+)
+
+DOCX_SKIP_CONTAINERS = {'del', 'moveFrom', 'instrText'}
+DOCX_TEXT_TAGS = {'t'}
+
 
 @dataclass(frozen=True)
 class Occurrence:
@@ -84,6 +119,37 @@ class Finding:
 LATEX_EXTENSIONS = {'.tex', '.ltx', '.sty', '.cls'}
 
 
+def _local_tag(tag: str) -> str:
+    return tag.rsplit('}', 1)[-1]
+
+
+def _extract_docx_elem_text(elem: ET.Element) -> list[str]:
+    tag = _local_tag(elem.tag)
+    if tag in DOCX_SKIP_CONTAINERS or tag == 'delText':
+        return []
+    chunks: list[str] = []
+    if tag in DOCX_TEXT_TAGS and elem.text:
+        chunks.append(elem.text)
+    elif tag == 'tab':
+        chunks.append('\t')
+    elif tag in {'br', 'cr'}:
+        chunks.append(' ')
+    for child in elem:
+        chunks.extend(_extract_docx_elem_text(child))
+    return chunks
+
+
+def extract_docx_text(path: Path) -> str:
+    """Extract accepted-display paragraph lines (1-indexed by w:p) from a DOCX file."""
+    with zipfile.ZipFile(path) as archive:
+        raw_xml = archive.read('word/document.xml')
+    root = ET.fromstring(raw_xml)
+    paragraphs: list[str] = []
+    for para in root.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p'):
+        paragraphs.append(''.join(_extract_docx_elem_text(para)))
+    return '\n'.join(paragraphs)
+
+
 def visible_lines(text: str, *, is_latex: bool = False) -> Iterable[tuple[int, str]]:
     """Yield (1-based line_number, line) outside fenced code blocks and LaTeX comments."""
     in_fence = False
@@ -98,7 +164,13 @@ def visible_lines(text: str, *, is_latex: bool = False) -> Iterable[tuple[int, s
 
 
 def read_sources(paths: Sequence[Path]) -> dict[Path, str]:
-    return {path: path.read_text(encoding='utf-8', errors='replace') for path in paths}
+    sources: dict[Path, str] = {}
+    for path in paths:
+        if path.suffix.lower() == '.docx':
+            sources[path] = extract_docx_text(path)
+        else:
+            sources[path] = path.read_text(encoding='utf-8', errors='replace')
+    return sources
 
 
 def _phrase_regex(phrase: str) -> re.Pattern[str]:
@@ -234,6 +306,28 @@ def check_unit_drift(sources: dict[Path, str]) -> list[Finding]:
     return findings
 
 
+def check_submission_hygiene(sources: dict[Path, str]) -> list[Finding]:
+    """Flag pseudo-Source-Data aliases, leaked binary filenames, and QA audit-log prose."""
+    findings: list[Finding] = []
+    for code, description, pattern in HYGIENE_PATTERNS:
+        hits: list[Occurrence] = []
+        for path, text in sources.items():
+            is_latex = path.suffix.lower() in LATEX_EXTENSIONS
+            for line_no, line in visible_lines(text, is_latex=is_latex):
+                sanitized = DOI_OR_URL_RE.sub(' ', line)
+                for m in pattern.finditer(sanitized):
+                    hits.append(Occurrence(str(path), line_no, m.group(0)))
+        if hits:
+            findings.append(
+                Finding(
+                    code=code,
+                    message=f'{description} ({len(hits)} hit{"s" if len(hits) != 1 else ""})',
+                    evidence=tuple(occ.format() for occ in hits[:5]),
+                )
+            )
+    return findings
+
+
 def parse_term_group(raw: str) -> tuple[str, tuple[str, ...]]:
     name, sep, body = raw.partition('=')
     variants = tuple(item.strip() for item in body.split('|') if item.strip())
@@ -247,19 +341,23 @@ def parse_term_group(raw: str) -> tuple[str, tuple[str, ...]]:
 def run_checks(
     paths: Sequence[Path],
     term_groups: dict[str, tuple[str, ...]] | None = None,
+    *,
+    include_hygiene: bool = True,
 ) -> list[Finding]:
     sources = read_sources(paths)
     findings = check_term_groups(sources, term_groups or {})
     findings.extend(check_precision_drift(sources))
     findings.extend(check_unit_drift(sources))
+    if include_hygiene:
+        findings.extend(check_submission_hygiene(sources))
     return findings
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description='Check manuscript text files for terminology, precision, and unit drift.'
+        description='Check manuscript files (Markdown, text, LaTeX, DOCX) for terminology, precision, unit, and hygiene drift.'
     )
-    parser.add_argument('paths', nargs='+', type=Path, help='Text, Markdown, or LaTeX files to scan')
+    parser.add_argument('paths', nargs='+', type=Path, help='Text, Markdown, LaTeX, or DOCX files to scan')
     parser.add_argument(
         '--term-group',
         action='append',
@@ -272,6 +370,11 @@ def build_parser() -> argparse.ArgumentParser:
         '--no-defaults',
         action='store_true',
         help='Disable built-in self-reference, dispersion-label, and interval-terminology groups.',
+    )
+    parser.add_argument(
+        '--no-hygiene',
+        action='store_true',
+        help='Disable submission-prose hygiene checks (pseudo Source Data aliases, binary filenames, QA audit logs).',
     )
     parser.add_argument('--json', action='store_true', dest='as_json', help='Emit JSON output')
     parser.add_argument(
@@ -286,7 +389,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     groups: dict[str, tuple[str, ...]] = {} if args.no_defaults else dict(DEFAULT_TERM_GROUPS)
     groups.update(dict(args.term_group))
-    findings = run_checks(args.paths, groups)
+    findings = run_checks(args.paths, groups, include_hygiene=not args.no_hygiene)
 
     if args.as_json:
         print(json.dumps([asdict(item) for item in findings], ensure_ascii=False, indent=2))

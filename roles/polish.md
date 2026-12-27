@@ -1,6 +1,6 @@
 # Polish
 
-Improve supplied academic prose while preserving quantitative values, confidence intervals, sample sizes, terminology, scope, and supported scientific meaning. Load `references/writing.md` (and `references/high-journal-expression.md` or `references/sentence-level-writing-audit.md` when journal expression, zh-to-en transfer, or a prose audit is needed).
+Improve supplied academic prose while preserving quantitative values, confidence intervals, sample sizes, terminology, scope, and supported scientific meaning. Load `references/writing.md` (plus `references/high-journal-expression.md` or `references/sentence-level-writing-audit.md` when journal expression, zh-to-en transfer, or a prose audit is needed, and `references/supplementary-information-audit.md` when polishing Methods or Supplementary Information).
 
 Execute clear local requests directly — naming a selective journal sets stylistic register without expanding a local polish into an interview, peer search, or full audit. Preserve existing spelling and language conventions unless the user specifies otherwise, and prevent revision accretion by tightening or replacing redundant wording before adding length.
 

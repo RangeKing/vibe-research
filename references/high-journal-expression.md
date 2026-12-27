@@ -24,11 +24,11 @@ When editing from Chinese notes, deliver clean English prose first plus brief Ch
 
 ## Respect each section's job
 
-- **Abstract:** surface the precise gap, answer-enabling design, supported finding, key boundary, and conceptual payoff.
-- **Introduction:** converge rapidly from domain context to the exact knowledge gap and nearest precedents.
+- **Abstract:** surface the precise gap, explicit baseline conditions/window when conclusions are scale-sensitive, answer-enabling design, supported finding anchored to endogenous bounds, key sensitivity boundary, and conceptual payoff.
+- **Introduction:** converge from domain context and real-world physical/policy tension to prior-work limits and explicit research questions — keeping operational filtering rules, percentile cutoffs, conversion factors, and scoring equations out of Introduction.
 - **Results:** organize evidence into an escalating argument with local interpretation rather than a chronological log.
-- **Discussion:** synthesize meaning, position against prior literature, bound limitations to specific claims, and define discriminating next tests.
-- **Methods:** retain datasets, versions, controls, statistical units, and provenance needed for reproduction.
+- **Discussion:** synthesize meaning, position against prior literature, bound limitations to specific claims (separating spatial/model exposure pressure from unmeasured downstream species or engineering outcomes), and define discriminating next tests.
+- **Methods & SI:** retain datasets, versions, controls, exact operational order, complete symbol-defined equations, and provenance needed for reproduction in clean academic prose rather than code-audit logs.
 - **Response letters:** answer directly with verified change locations, free of defensive preambles.
 
 Keep scientific fidelity intact through every polish pass: tighten wording without turning associations into causes, dropping meaningful qualifiers, or introducing unverified mechanisms.

@@ -8,7 +8,16 @@ For each central or disputed claim, identify its unit of claim, population/syste
 
 Align validation class with claim strength: direct outcome validation, mechanism-direction support, component validation, observability checks, and diagnostic consistency license different statements. Arithmetic reproducibility or plausible signs alone cannot establish causality or real-world effectiveness; conversely, theoretical, resource, and synthesis papers are judged by standards fit to their design rather than an intervention-experiment template.
 
-Trace parameters, units, thresholds, conversion factors, and scenario bounds to supplied data, cited sources, or transparent derivations, flagging missing provenance rather than guessing. Verify temporal and spatial alignment before joining historical observations with modern covariates.
+Trace parameters, units, thresholds, conversion factors, and scenario bounds to supplied data, cited sources, or transparent derivations, flagging missing provenance rather than guessing. Keep **statutory mandates and engineering design standards** cleanly separate from **study-defined scenario assumptions** (such as empirical percentile thresholds, buffer half-widths, or non-statutory conservation exclusions). Verify temporal and spatial alignment before joining historical observations with modern covariates, and keep spatial model pressure distinct from unmeasured downstream ecological or engineering outcomes.
+
+## Computational, spatial, and modelling fidelity
+
+Whenever a manuscript relies on simulation, optimization, geospatial processing, or custom analysis pipelines, audit four high-consequence implementation links alongside statistical checks:
+
+- **Code-to-equation & operation-order fidelity:** verify that written equations and Methods/SI prose match the actual executed code path — exact sequence of operations (e.g., grid-level deduplication before administrative clipping), coordinate reference system at each step (planar degree Euclidean distance vs. geodesic/equal-area projection, checking sensitivity across regional aggregation borders), nearest-neighbor fallback branches for unclipped/offshore remainders, bounding-box half-widths vs. circular radii, tie-breaking rules, and all active dual/constraint multipliers.
+- **Upstream root-cause tracing & quantized-boundary stability:** when continuous floating-point coordinates interact with quantized lattices (e.g., $0.1^\circ$ track or raster grids) or hard inequality cutoffs, check whether floating-point drift turns nominal closed neighborhoods into asymmetric half-open intervals. Trace any numerical anomaly **upstream to shared input tables** (e.g., grid centers) and check **all downstream consumers** (such as $k$-nearest station tie-breaking) rather than patching one function in isolation.
+- **Endogenous threshold anchoring:** when integer scenario targets sit close to an estimated capacity or feasibility limit, test open-versus-closed or neighborhood-scale sensitivity and anchor core claims on the **endogenous system threshold** (e.g., $Q_{\text{mod}}, Q_{\text{all}}$) rather than fragile round numbers whose qualitative status flips under small perturbations.
+- **Spatial & map provenance:** confirm authoritative, citable provenance for administrative and national boundary layers (flagging unverified local shapefiles before submission).
 
 ## High-impact statistical failure modes
 

@@ -8,14 +8,14 @@
 
 A research-manuscript skill for scientific co-design discussion, evidence-based assessment, published-peer comparison, multi-panel figure design, drafting, polishing, and reviewer responses. One thin entry point routes to focused task modules and loads deep references only on demand.
 
-## What's new in 0.8
+## What's new in 0.9
 
-- **Positive, outcome-driven execution:** Core contracts prioritize clear Deliverables and Definition of Done criteria over defensive prohibitions. Clear or delegated tasks execute straight through verification; genuinely open high-leverage scientific or figure-design choices trigger co-design in `discuss`.
-- **Tuned for 2026 frontier models:** Portability guidance (`system/model-adaptation.md`) aligns with official guidance for Gemini 4 (Neon / Carbon), Claude (Opus 5.5 / Fable 5.2), and GPT-6.3 Astra — leaving reasoning depth to native host effort controls, avoiding approval-pause loops on routine work, inspecting rendered figures directly, and keeping context lean and prefix-stable.
-- **Deeper scientific writing & revision craft:** Main-text discipline and anti-revision-accretion, paper-type lenses, reverse-funnel Discussion with evidence-calibrated modality, preventive terminology ledgers, Chinese-to-English structural transfer repairs, and bilingual anti-slop cleanup.
-- **Multi-panel figure architecture & printed-size QA:** Complementary inferential panel roles, four portable evidence-chain archetypes, panel necessity tests, printed glyph-size floors, plot-area alignment, paired-difference views, and legend statistics/image-integrity minimums.
-- **Forensic consistency & statistical audit:** High-impact statistical failure modes (pseudoreplication, interaction fallacy, multiplicity, interval conflation), Data/Code Availability route checks, optional isolated multi-lens pre-submission review, and a zero-dependency `scripts/manuscript_consistency_check.py` utility.
-- **Structured reviewer responses:** Dedicated `references/reviewer-response.md` separating response action from verified work status, enforcing mutual-blindness isolation across reviewers, reframing missed points as clarity signals, and synchronizing quotes and pointers across revised packages.
+- **Unidirectional SI craft & QA-log stripping:** Methods and Supplementary Information guidance (`references/supplementary-information-audit.md`, now wired directly into `draft`, `polish`, and `assess`) enforces define-before-use ordering (conversions before derived-unit analyses; ranking equations before threshold tables), three-part symbol-defined equations, scientific-name-first variable prose, visible `Supplementary Tables` for compact empirical benchmarks, and strict relocation of checksums, solver residuals, array indices, and byte checks to repository `README.md`s.
+- **Problem-driven Introduction, stage-distinct naming & endogenous thresholds:** Writing guidance (`references/writing.md`, `references/high-journal-expression.md`) keeps operational filters, percentiles, conversion factors, and scoring equations out of Introduction, replaces coined pipeline compounds (`capacity envelope`, `cumulative screening`) with distinct plain terms per pipeline stage, and anchors regime transitions on endogenous system bounds rather than fragile round-number targets.
+- **Whole-manuscript extrapolation from partial feedback:** Revision guidance (`references/reviewer-response.md`, `roles/revise.md`) extracts systemic defect classes when co-authors or referees stop annotating partway through, sweeps unannotated sections across the entire manuscript and SI, and escalates from point-patching to clean structural reorganization when flow or genre is broken.
+- **Computational/spatial forensics, Source Data hygiene & citation traps:** Added code-to-equation operation-order checks (CRS/distance metrics, offshore fallback assignment, tie-breaking tolerances, dual multipliers), upstream shared-input float-drift tracing on quantized lattices, single-run canonical version locks, statutory-vs-scenario boundaries, journal Figure `Source Data` workbook vs. Zenodo archive separation (eliminating `Source Data Table D*` prose callouts), and entity/denominator/dataset-errata citation checks.
+- **DOCX-native & submission-hygiene consistency checker:** `scripts/manuscript_consistency_check.py` now parses `.docx` accepted-display text directly (skipping tracked deletions) and flags `PSEUDO_SOURCE_DATA`, `REPO_ARTIFACT_LEAK`, and `AUDIT_LOG_SMELL` alongside terminology, precision, and unit drift.
+- **Built on 0.8 foundations:** Positive Definition-of-Done execution contracts, 2026 frontier model portability (Gemini 4 Neon/Carbon, Claude Opus 5.5 / Fable 5.2, GPT-6.3 Astra), multi-panel figure architecture & printed-size QA, statistical failure-mode checks, and mutual-blindness reviewer isolation.
 
 ## Examples
 
@@ -95,7 +95,7 @@ The destination must be a new directory named `vibe-research`; `export_skill.py`
 python3 -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/quick_validate.py .
 python3 scripts/validate_research_state.py templates/research_state.example.json
-python3 scripts/manuscript_consistency_check.py path/to/manuscript.md
+python3 scripts/manuscript_consistency_check.py path/to/manuscript.docx path/to/supplement.docx
 ```
 
 Optional figure and DOCX utilities remain in `scripts/` (`figure_code_smoke_check.py`, `figure_legend_overlap_check.py`, `figure_scale_smoke_check.py`, `figure_whitespace_smoke_check.py`, `svg_layout_smoke_check.py`, `docx_equation_smoke_check.py`). Behavioral and multi-turn evaluation scenarios live in `evals/`.

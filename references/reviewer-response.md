@@ -2,9 +2,13 @@
 
 Load when planning, drafting, auditing, or finalizing responses to actual reviewer, editor, or collaborator comments. Keep local edits to a single reply bounded; apply the full package workflow when building a complete revision strategy or point-by-point response set.
 
-## Intake and triage
+## Intake, partial-comment extrapolation, and structural triage
 
-Extract manuscript metadata, decision type (`Minor Revision`, `Major Revision`, `Revise & Resubmit`, `Transfer`, or `Appeal-like`), editor instructions (`E.1`, ...), and reviewer points (`R1.1`, `R2.1`, ...) from any supplied decision letter. Ask whether the decision is Major or Minor only when it governs a full package strategy and cannot be read from the letter. Treat appeal-like challenges to a rejection as a separate task governed by the journal's appeal rules.
+Extract manuscript metadata, decision type (`Minor Revision`, `Major Revision`, `Revise & Resubmit`, `Transfer`, `Collaborator / Advisor Review`, or `Appeal-like`), editor instructions (`E.1`, ...), and reviewer or inline margin comments (`R1.1`, `MC9`, `SC1`, ...) from supplied letters or annotated `.docx`/PDF drafts (filtering out automated tool markup when isolating human reviewer/co-author comments). Ask whether a journal decision is Major or Minor only when it governs a full package strategy and cannot be read from the letter. Treat appeal-like challenges to a rejection as a separate task governed by the journal's appeal rules.
+
+Before planning edits, test whether comments represent **exhaustively marked local items** or **partial-sample signals of systemic defects**:
+- **Extrapolate partial annotations across the entire package:** co-authors, advisors, and referees frequently stop annotating repetitive issues partway through a manuscript or SI (often signaling *"check the whole text for formula definitions and flow; I won't mark the rest"* or *"statements like this are unnecessary"*). Group comments into underlying **defect classes** (e.g., front-loaded Introduction mechanics, coined pipeline jargon, inverted unit definitions across SI notes, undefined equation symbols, QA/checksum audit-log prose, or missing pseudo-table aliases) and audit **all unannotated sections** (such as later Results, Methods, and SI Notes) for every instance of those classes.
+- **Escalate from point-patching to structural reorganization when architecture is at fault:** do not reduce genre mismatch, dependency inversion, or front-loaded framing to a "minimal local patch list" that inserts defensive explanation sentences onto a broken structure. Reorder sections/SI notes into a unidirectional flow, unify terminology across the whole manuscript, and replace repository audit logs cleanly while preserving local surgical edits for genuinely isolated issues.
 
 ## Separate action from verification status
 
@@ -42,4 +46,4 @@ Every manuscript edit can invalidate quoted excerpts, line/page numbers, and cle
 1. every quoted revised excerpt matches the final manuscript verbatim;
 2. clean and marked manuscripts agree once revision markup is stripped;
 3. section, figure, table, and SI pointers resolve cleanly;
-4. `scripts/manuscript_consistency_check.py` passes cleanly on updated text files.
+4. `scripts/manuscript_consistency_check.py` passes cleanly on updated Markdown, LaTeX, or `.docx` files.

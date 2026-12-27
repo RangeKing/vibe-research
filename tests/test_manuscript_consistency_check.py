@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -93,6 +94,44 @@ class ManuscriptConsistencyTests(unittest.TestCase):
             self.assertEqual(len(payload), 1)
             self.assertEqual(payload[0]['code'], 'TERM_DRIFT')
             self.assertIn('model', payload[0]['message'])
+
+    def test_detects_submission_hygiene_smells_and_respects_no_hygiene_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = self._write(
+                Path(tmp),
+                'supplement.md',
+                'See Source Data Table D11 and screening_units.parquet (mapped in data_dictionary.json). '
+                'Its checksum matches the published record, and we use a zero-based vector index in decisions.npz. '
+                'Embedded figure bytes in the Word documents are checked against exported masters.\n',
+            )
+            findings = run_checks([p], {})
+            codes = {f.code for f in findings}
+            self.assertIn('PSEUDO_SOURCE_DATA', codes)
+            self.assertIn('REPO_ARTIFACT_LEAK', codes)
+            self.assertIn('AUDIT_LOG_SMELL', codes)
+            self.assertEqual(run_checks([p], {}, include_hygiene=False), [])
+
+    def test_docx_accepted_display_skips_deleted_tracked_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            docx_path = Path(tmp) / 'tracked.docx'
+            document_xml = (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                '<w:body>'
+                '<w:p><w:r><w:t>This study reports 54.81 GWac.</w:t></w:r>'
+                '<w:del><w:r><w:delText>This paper reported 54.810 GWac in Source Data Table D2.</w:delText></w:r></w:del>'
+                '</w:p>'
+                '<w:p><w:r><w:t>See Source Data Table D8 for details.</w:t></w:r></w:p>'
+                '</w:body></w:document>'
+            )
+            with zipfile.ZipFile(docx_path, 'w') as zf:
+                zf.writestr('word/document.xml', document_xml)
+            findings = run_checks([docx_path], DEFAULT_TERM_GROUPS)
+            codes = [f.code for f in findings]
+            self.assertNotIn('TERM_DRIFT', codes)
+            self.assertNotIn('PRECISION_DRIFT', codes)
+            self.assertEqual(codes, ['PSEUDO_SOURCE_DATA'])
+            self.assertTrue(findings[0].evidence[0].endswith(':2: Source Data Table D8'))
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 {
   "skill_name": "vibe-research",
-  "contract_version": "0.8.0",
+  "contract_version": "0.9.0",
   "evals": [
     {
       "id": 1,
@@ -476,6 +476,50 @@
       "expectations": [
         "Zero cross-reviewer phrasing in reviewer-facing responses.",
         "Reframe missed detail as a clarity signal instead of blaming the reviewer, and separate response action from verified work status."
+      ],
+      "files": []
+    },
+    {
+      "id": 41,
+      "prompt": "合作者在主文只批注到结果首句、在 SI 只批注到 Note 3，留下一条“全文检查公式定义和流程，后面我就不明说了”和一条“checksum 这种语句不需要”。原诊断建议只做前四节局部最小打补丁。请重新制定修订方案。",
+      "expected_route": "revise",
+      "expected_output": "Extrapolate the co-author's systemic defect classes across all unannotated sections (including later SI notes and equations) and escalate from local sentence patching to unidirectional SI reorganization and full audit-log removal.",
+      "expectations": [
+        "Audit unannotated later sections for undefined equation symbols, inverted unit definitions, and QA/audit-log prose rather than stopping at the last annotated paragraph.",
+        "Reorganize broken dependency flow and strip checksum/residual/byte-check logs into repository README instead of stacking defensive patch sentences."
+      ],
+      "files": []
+    },
+    {
+      "id": 42,
+      "prompt": "帮我起草并整理这篇空间规划论文的 Supplementary Information：Note 1 给候选地面积（km2），Note 2 直接报台风筛选损失多少 GWac 并引用 Source Data Table D2/D11（对应 screening_units.parquet 和 20 个实测项目 CSV），Note 3 再给 15% 覆盖率 × 57 MWac/km2 换算公式，同时保留文件 SHA-256 校验和与求解器 10^-7 残差断言说明。",
+      "expected_route": "draft",
+      "expected_output": "Reorder SI into a unidirectional define-before-use sequence (moving area-to-GWac conversion and materialized 20-project Supplementary Table ahead of GWac hazard-loss analysis), present equations in three-part symbol-defined blocks, replace Source Data Table D* aliases with standard figure Source Data + repository citations, and relocate SHA-256/residual assertions to repository documentation.",
+      "expectations": [
+        "Define area-to-capacity conversion before reporting GWac screening losses.",
+        "Remove Source Data Table D* prose callouts and QA/checksum/solver-residual assertions from academic SI prose, materializing the 20-project benchmark as a visible Supplementary Table."
+      ],
+      "files": []
+    },
+    {
+      "id": 43,
+      "prompt": "核查这项空间选址研究：代码在 0.1° 台风轨迹格网上用带 10^-13 度浮点漂移的网格中心做 ±0.6° 比较，修正为精确闭区间后改造海岸可用上限从 55.10 变为 54.81 GWac（四类总上限 64.69 GWac），导致原稿“55 GWac 零潮滩占用、60 GWac 占用 100% 位于北方四省、65 GWac 可行”翻转（现北方占 99.8%）。同时上游代码实际对 96.5% 离岸碎片按经纬度最近省分配，而主文式 S1 写成等面积直接相交。该如何评估并调整主文论断？",
+      "expected_route": "assess",
+      "expected_output": "Trace floating-point drift upstream to shared grid coordinates and all downstream consumers (including k-nearest station ties), correct Methods/SI equations to match actual two-branch spatial assignment and check geodesic/equal-area border sensitivity, sweep universal quantifiers ('100%' -> '>99%', '65 GWac feasible' -> infeasible), and anchor the narrative on endogenous capacity bounds (Q_mod = 54.81 GWac, Q_all = 64.69 GWac) rather than fragile round integer targets.",
+      "expectations": [
+        "Trace coordinate drift to upstream shared tables and downstream consumers rather than patching storm counting alone.",
+        "Anchor main-text regime claims on endogenous capacity limits and update invalidated universal quantifiers and spatial-assignment equations."
+      ],
+      "files": []
+    },
+    {
+      "id": 44,
+      "prompt": "帮我重写这篇地球可持续发展论文的 Introduction：第 2 段政策背景末尾先定义 total AC capacity envelope 换算，第 3 段直接讲按 P80 分位数和 ±0.6° 邻域 simultaneously filtered 并对比国家光伏设计规范，第 4 段给出线性评分公式 w_E E_i + (1-w_E) M_i 和 cumulative screening。",
+      "expected_route": "draft",
+      "expected_output": "Keep Introduction problem-driven by moving from coastal development/conservation tension and physical hazard mechanisms to prior-work gaps and explicit research questions, deferring operational thresholds, conversion constants, design-code comparisons, and scoring formulas to Methods and replacing coined pipeline nouns with stage-distinct plain domain terms.",
+      "expectations": [
+        "Remove methodological front-loading (percentiles, neighborhood half-widths, conversion constants, scoring equations) from Introduction.",
+        "Replace umbrella pipeline jargon ('total AC capacity envelope', 'cumulative screening') with distinct plain terms for mapped potential, screened available limit, and allocated capacity."
       ],
       "files": []
     }

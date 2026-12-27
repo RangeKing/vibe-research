@@ -8,14 +8,14 @@
 
 面向科研论文的构思讨论、证据状态评估、同刊已发表文献对照、多面板科研绘图、写作润色与审稿意见回复 skill。单一轻量入口按任务路由到聚焦模块，仅按需加载专业参考。
 
-## 0.8 的主要优化
+## 0.9 的主要优化
 
-- **减少过度防御，聚焦正面交付契约：** 将原本大量否定式限制和旧版遗留措辞重构为清晰的正面科学标准与完成标准（Definition of Done）。需求明确或已授权委托的任务直接执行并完成校验；主线、核心图表信息等高杠杆开放决策依然主动进入 `discuss` 协同讨论。
-- **适配 2026 前沿推理模型特性：** 结合 Gemini 4 (Neon / Carbon)、Claude (Opus 5.5 / Fable 5.2) 与 GPT-6.3 Astra 的官方提示词指南更新 `system/model-adaptation.md` 与平台指南——由宿主原生控制推理深度/effort，避免清晰任务上的反复停顿确认，直接进行多模态成图审查，并保持静态前缀稳定与按需加载。
-- **深化科研写作与主文压缩工艺：** 引入 5 类论文视角、主文结果按功能分配与防返修膨胀（anti-revision-accretion）纪律、Discussion 逆漏斗与证据标定语气阶梯、术语表、中译英结构改写及中英文去套话规则。
-- **升级多面板科研配图架构与印刷级 QA：** 以一句话核心结论驱动多面板互补推断角色（避免冗余指标镜像）、四种通用证据链原型、面板必要性与跨图递进检验、印刷物理字号底线、绘图区矩形对齐、配对差值视图及图注统计/图像完整性清单。
-- **新增取证级一致性审计、统计失误速查与可运行脚本：** 补齐常见统计失误模式（伪重复、交互推断谬误、多重比较、区间混淆等）、数据/代码可用性路线核查、可选独立多视角预审稿，以及零外部依赖的 `scripts/manuscript_consistency_check.py` 机械一致性检查脚本。
-- **完善审稿意见回复机制：** 新增 `references/reviewer-response.md`，区分回复动作与实际核验状态，规范互盲审稿人隔离、将审稿人漏读转化为清晰度信号重构、基于研究设计阐明范围边界，以及修改稿与回复信整包同步核查。
+- **SI 与 Methods 单向递进叙事及去审计日志化：** 将 `references/supplementary-information-audit.md` 直接接入起草、润色与评估流程；强制“先定义后使用”的单向依赖顺序（先交代面积—容量等量纲换算与实测对照表，再报告派生量纲下的筛选损失；先讲加权百分位原理与公式，再列门槛总表）、公式“三段式”全符号就地定义、科学变量名优先于底层数据字段名，并将文件 SHA-256 校验和、求解器残差断言、零基数组索引、嵌图字节比对等程序验收日志剥离至代码仓 `README.md`。
+- **问题驱动的 Introduction、分阶段精确命名与内生阈值锚定：** 更新 `references/writing.md` 与 `references/high-journal-expression.md`，禁止在引言中前置筛选分位数、邻域半径、换算常数与评分公式；将内部流水线生造复合词（如 `capacity envelope`、`cumulative screening`）拆解为区分不同阶段（映射潜力、筛后可用上限、目标入选容量）的自然学术语言；当人为整点目标紧贴容量或可行性边界时，以系统内生边界（如 $Q_{\text{mod}}, Q_{\text{all}}$）作为核心叙事锚点。
+- **部分批注全篇外推与结构重构升级：** 更新 `references/reviewer-response.md` 与 `roles/revise.md`，针对合作者/导师/审稿人“只批前几页、声明全文同类问题不再逐一标出”的常见场景，先提炼系统性病灶类别并横扫全部未批注章节；当病灶属于体裁错位或叙事倒置时，主动从“局部逐条打补丁”升级为章节与 SI 结构重排。
+- **计算与空间建模取证、Source Data 规范分离与高发引文陷阱：** 补齐代码—公式与执行顺序一致性核查（投影与测地线距离度量、离岸余块最近邻归属、等距破平局容差、区域上限对偶乘子）、离散格网浮点漂移的上游共享输入溯源、单一运行版本锁定与重算后全称量词（`all`、`100%`、`feasible`）复核、法定红线与情景假设分离、期刊图表 Excel `Source Data` 与 Zenodo 代码台账分离（废除正文中的 `Source Data Table D*` 伪表格代号），以及引文对象错配、物理常数分母错位和上游数据集官方勘误归因核查。
+- **原生支持 `.docx` 与投稿卫生扫描的一致性脚本：** `scripts/manuscript_consistency_check.py` 现无需外部依赖即可直接解析 `.docx` 接受显示态文本（自动忽略修订删除内容），并在术语、精度、单位漂移之外自动检出 `PSEUDO_SOURCE_DATA`、`REPO_ARTIFACT_LEAK` 与 `AUDIT_LOG_SMELL`。
+- **延续 0.8 核心底座：** 正面完成标准契约、2026 前沿推理模型适配（Gemini 4 Neon/Carbon、Claude Opus 5.5 / Fable 5.2、GPT-6.3 Astra）、多面板互补推断配图与印刷级 QA、统计失误核查及互盲审稿人隔离机制。
 
 ## 直接使用
 
@@ -90,7 +90,7 @@ python3 ~/.agents/skills/vibe-research/scripts/quick_validate.py ~/.agents/skill
 python3 -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/quick_validate.py .
 python3 scripts/validate_research_state.py templates/research_state.example.json
-python3 scripts/manuscript_consistency_check.py path/to/manuscript.md
+python3 scripts/manuscript_consistency_check.py path/to/manuscript.docx path/to/supplement.docx
 ```
 
 完整设计依据见 [来源说明](docs/design-evidence.md)，专项参考索引见 [专项指南索引](docs/retained-specialist-guidance.md)，0.7 迁移说明见 [迁移说明](docs/migration-0.7.md)，行为评测协议见 [evals/README.md](evals/README.md)。
